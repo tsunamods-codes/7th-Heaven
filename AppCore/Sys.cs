@@ -246,14 +246,32 @@ namespace Iros.Workshop
         {
             if (
                 string.IsNullOrWhiteSpace(appLanguage)
-                || appLanguage.StartsWith("en")
+                || appLanguage.StartsWith("en", StringComparison.OrdinalIgnoreCase)
             )
             {
                 return Path.Combine(Sys._7HFolder, "Resources", "7H_GameDriver_UI.xml");
             }
             else
             {
-                appLanguage = (appLanguage == "pt-BR") ? "br" : appLanguage.Substring(0, 2);
+                appLanguage = appLanguage.Trim();
+                appLanguage = appLanguage.Equals("pt-BR", StringComparison.OrdinalIgnoreCase)
+                    ? "br"
+                    : appLanguage.Split('-')[0].ToLowerInvariant();
+                appLanguage = appLanguage == "el" ? "gr" : appLanguage;
+
+                if (
+                    appLanguage != "br"
+                    && appLanguage != "fr"
+                    && appLanguage != "es"
+                    && appLanguage != "de"
+                    && appLanguage != "gr"
+                    && appLanguage != "it"
+                    && appLanguage != "ja"
+                    && appLanguage != "zh"
+                )
+                {
+                    return Path.Combine(Sys._7HFolder, "Resources", "7H_GameDriver_UI.xml");
+                }
 
                 return Path.Combine(
                     Sys._7HFolder,

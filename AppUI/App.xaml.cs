@@ -47,8 +47,6 @@ namespace AppUI
                     argument.Equals("/BYPASSINTL", StringComparison.InvariantCultureIgnoreCase)
                 );
 
-                base.OnStartup(e);
-
                 // Enable Visual styles for Winform applications to support plugins that uses Winforms as a UI
                 System.Windows.Forms.Application.EnableVisualStyles();
                 System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
@@ -62,6 +60,8 @@ namespace AppUI
                 }
 
                 SetLanguageDictionary(defaultLang);
+
+                base.OnStartup(e);
                 SetupExceptionHandling();
             }
             else
@@ -490,78 +490,106 @@ namespace AppUI
         {
             ResourceDictionary dict = new ResourceDictionary();
 
-            if (string.IsNullOrWhiteSpace(cultureCode) || cultureCode.Length < 2)
-                cultureCode = "en";
+            cultureCode = NormalizeAppLanguage(cultureCode);
 
-            if (cultureCode == "pt-BR")
+            switch (cultureCode)
             {
-                dict.Source = new Uri(
-                    "Resources\\Languages\\StringResources.br.xaml",
-                    UriKind.Relative
-                );
-            }
-            else
-            {
-                cultureCode = cultureCode.Substring(0, 2);
-
-                switch (cultureCode)
-                {
-                    case "en":
-                        dict.Source = new Uri("Resources\\StringResources.xaml", UriKind.Relative);
-                        break;
-                    case "fr":
-                        dict.Source = new Uri(
-                            "Resources\\Languages\\StringResources.fr.xaml",
-                            UriKind.Relative
-                        );
-                        break;
-                    case "es":
-                        dict.Source = new Uri(
-                            "Resources\\Languages\\StringResources.es.xaml",
-                            UriKind.Relative
-                        );
-                        break;
-                    case "de":
-                        dict.Source = new Uri(
-                            "Resources\\Languages\\StringResources.de.xaml",
-                            UriKind.Relative
-                        );
-                        break;
-                    case "gr":
-                        dict.Source = new Uri(
-                            "Resources\\Languages\\StringResources.gr.xaml",
-                            UriKind.Relative
-                        );
-                        break;
-                    case "it":
-                        dict.Source = new Uri(
-                            "Resources\\Languages\\StringResources.it.xaml",
-                            UriKind.Relative
-                        );
-                        break;
-                    case "ja":
-                        dict.Source = new Uri(
-                            "Resources\\Languages\\StringResources.ja.xaml",
-                            UriKind.Relative
-                        );
-                        break;
-                    case "zh":
-                        dict.Source = new Uri(
-                            "Resources\\Languages\\StringResources.zh.xaml",
-                            UriKind.Relative
-                        );
-                        break;
-                    default:
-                        dict.Source = new Uri("Resources\\StringResources.xaml", UriKind.Relative);
-                        cultureCode = "en";
-                        break;
-                }
+                case "pt-BR":
+                    dict.Source = new Uri(
+                        "Resources\\Languages\\StringResources.br.xaml",
+                        UriKind.Relative
+                    );
+                    break;
+                case "fr":
+                    dict.Source = new Uri(
+                        "Resources\\Languages\\StringResources.fr.xaml",
+                        UriKind.Relative
+                    );
+                    break;
+                case "es":
+                    dict.Source = new Uri(
+                        "Resources\\Languages\\StringResources.es.xaml",
+                        UriKind.Relative
+                    );
+                    break;
+                case "de":
+                    dict.Source = new Uri(
+                        "Resources\\Languages\\StringResources.de.xaml",
+                        UriKind.Relative
+                    );
+                    break;
+                case "gr":
+                    dict.Source = new Uri(
+                        "Resources\\Languages\\StringResources.gr.xaml",
+                        UriKind.Relative
+                    );
+                    break;
+                case "it":
+                    dict.Source = new Uri(
+                        "Resources\\Languages\\StringResources.it.xaml",
+                        UriKind.Relative
+                    );
+                    break;
+                case "ja":
+                    dict.Source = new Uri(
+                        "Resources\\Languages\\StringResources.ja.xaml",
+                        UriKind.Relative
+                    );
+                    break;
+                case "zh":
+                    dict.Source = new Uri(
+                        "Resources\\Languages\\StringResources.zh.xaml",
+                        UriKind.Relative
+                    );
+                    break;
+                default:
+                    dict.Source = new Uri("Resources\\StringResources.xaml", UriKind.Relative);
+                    cultureCode = "en";
+                    break;
             }
 
             Sys.Settings.AppLanguage = cultureCode;
 
-            this.Resources.MergedDictionaries.RemoveAt(1); // remove the default string resources dictionary (second in merged dictionary in App.xaml)
+            for (int i = this.Resources.MergedDictionaries.Count - 1; i >= 0; i--)
+            {
+                Uri source = this.Resources.MergedDictionaries[i].Source;
+                if (
+                    source != null
+                    && source.OriginalString.Contains(
+                        "StringResources",
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                )
+                {
+                    this.Resources.MergedDictionaries.RemoveAt(i);
+                }
+            }
+
             this.Resources.MergedDictionaries.Add(dict);
+        }
+
+        internal static string NormalizeAppLanguage(string cultureCode)
+        {
+            if (string.IsNullOrWhiteSpace(cultureCode))
+                return "en";
+
+            cultureCode = cultureCode.Trim();
+            if (cultureCode.Equals("pt-BR", StringComparison.OrdinalIgnoreCase))
+                return "pt-BR";
+
+            string language = cultureCode.Split('-')[0].ToLowerInvariant();
+            return language switch
+            {
+                "en" => "en",
+                "fr" => "fr",
+                "es" => "es",
+                "de" => "de",
+                "el" or "gr" => "gr",
+                "it" => "it",
+                "ja" => "ja",
+                "zh" => "zh",
+                _ => "en",
+            };
         }
 
         public static string GetAppLanguage()

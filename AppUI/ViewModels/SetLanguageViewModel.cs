@@ -71,8 +71,20 @@ namespace AppUI.ViewModels
             }
             else if (defaultLang.Length >= 2)
             {
+                string normalizedLanguage = defaultLang.Equals(
+                    "pt-BR",
+                    StringComparison.OrdinalIgnoreCase
+                )
+                    ? "pt-BR"
+                    : defaultLang.Split('-')[0].ToLowerInvariant();
+
+                if (normalizedLanguage == "el")
+                    normalizedLanguage = "gr";
+
                 SelectedLanguage = LanguagesMap
-                    .Where(kv => kv.Value == defaultLang.Substring(0, 2))
+                    .Where(kv =>
+                        kv.Value.Equals(normalizedLanguage, StringComparison.OrdinalIgnoreCase)
+                    )
                     .Select(k => k.Key)
                     .FirstOrDefault();
             }
