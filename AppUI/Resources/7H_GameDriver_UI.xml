@@ -322,6 +322,15 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Advanced</Group>
+    <Name>PSX Mode</Name>
+    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <DefaultValue>ff7_psx_mode = false</DefaultValue>
+    <TrueSetting>ff7_psx_mode = true</TrueSetting>
+    <FalseSetting>ff7_psx_mode = false</FalseSetting>
+  </Setting>
+
+  <Setting xsi:type="Checkbox">
+    <Group>Advanced</Group>
     <Name>Show Debug Info</Name>
     <Description>Displays realtime information about the rendering process/performance on an overlay or in the title bar.</Description>
     <DefaultValue>show_stats = false</DefaultValue>

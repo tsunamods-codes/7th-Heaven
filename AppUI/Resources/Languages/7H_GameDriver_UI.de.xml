@@ -353,6 +353,14 @@
     <TrueSetting>enable_steam_achievements = true</TrueSetting>
     <FalseSetting>enable_steam_achievements = false</FalseSetting>
   </Setting>
+  <Setting xsi:type="Checkbox">
+    <Group>Erweitert</Group>
+    <Name>PSX Mode</Name>
+    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <DefaultValue>ff7_psx_mode = false</DefaultValue>
+    <TrueSetting>ff7_psx_mode = true</TrueSetting>
+    <FalseSetting>ff7_psx_mode = false</FalseSetting>
+  </Setting>
 
   <Setting xsi:type="Checkbox">
     <Group>Erweitert</Group>
