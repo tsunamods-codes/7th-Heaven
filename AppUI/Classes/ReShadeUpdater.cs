@@ -372,12 +372,12 @@ namespace AppUI.Classes
                 switch (Sys.FFNxConfig.Get("renderer_backend"))
                 {
                     // DirectX 11
-                    case "0":
                     case "3":
                         File.Copy(Sys.PathToReShade, Path.Combine(Sys.InstallPath, "d3d11.dll"));
                         break;
 
                     // DirectX 12
+                    case "0":
                     case "4":
                         File.Copy(Sys.PathToReShade, Path.Combine(Sys.InstallPath, "d3d12.dll"));
                         break;
