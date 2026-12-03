@@ -79,7 +79,7 @@ namespace AppUI.Windows
                 (Iros.Workshop.ConfigSettings.DropDown)
                     _spec.Settings.Find(item =>
                     {
-                        return item.DefaultValue == "window_size_x = 1280,window_size_y = 720";
+                        return item.DefaultValue == "window_size_x = 0,window_size_y = 0";
                     });
             // override it with OS reported suported resolutions
             ResolutionDD.Options = DigitalResolutions;

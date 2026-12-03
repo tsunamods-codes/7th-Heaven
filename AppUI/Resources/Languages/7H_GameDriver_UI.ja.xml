@@ -46,7 +46,7 @@
     <Group>グラフィック</Group>
     <Name>解像度</Name>
     <Description>ゲーム画面のウィンドウサイズを設定します。「自動」では、ウィンドウモードの場合はゲームの解像度、フルスクリーンモードの場合は現在のディスプレイの解像度が使用されます</Description>
-    <DefaultValue>window_size_x = 1280,window_size_y = 720</DefaultValue>
+    <DefaultValue>window_size_x = 0,window_size_y = 0</DefaultValue>
     <Option>
       <Text>自動</Text>
       <Settings>window_size_x = 0,window_size_y = 0</Settings>

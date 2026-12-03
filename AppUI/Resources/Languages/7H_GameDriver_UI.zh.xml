@@ -46,7 +46,7 @@
     <Group>画面</Group>
     <Name>分辨率</Name>
     <Description>设置游戏窗口大小。仅影响窗口模式的分辨率，不影响全屏模式。{0}全屏模式会自动使用当前桌面分辨率。{0}Auto选项会自动使用游戏默认窗口分辨率。</Description>
-    <DefaultValue>window_size_x = 1280,window_size_y = 720</DefaultValue>
+    <DefaultValue>window_size_x = 0,window_size_y = 0</DefaultValue>
     <Option>
       <Text>自动</Text>
       <Settings>window_size_x = 0,window_size_y = 0</Settings>
