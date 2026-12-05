@@ -934,6 +934,9 @@
     >MOD{0}は、インストールされている{1}のバージョンと互換性がありません。更新しますか？</system:String>
   <system:String x:Key="ModIsNotCompatibleWithYouWillNeedToDisableIt"
     >MOD{0}は{1}と互換性がありません。無効にする必要があります</system:String>
+  <system:String x:Key="ModVersionOrLater">{0}以降</system:String>
+  <system:String x:Key="ModVersionOrEarlier">{0}以前</system:String>
+  <system:String x:Key="ModVersionFromTo">{0}～{1}</system:String>
   <system:String x:Key="ModIsNotCompatibleAnotherModVariableUsed"
     >MOD{0}はMOD{1}と互換性がありません。変数「{2}」が両方で定義されています。どちらか一方を無効にする必要があります</system:String>
 
