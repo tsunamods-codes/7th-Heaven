@@ -1,6 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ConfigSpec xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-
+<ConfigSpec
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+>
   <!-- GRAPHICS TAB -->
   <Setting xsi:type="DropDown">
     <Group>画面</Group>
@@ -44,7 +46,7 @@
     <Group>画面</Group>
     <Name>分辨率</Name>
     <Description>设置游戏窗口大小。仅影响窗口模式的分辨率，不影响全屏模式。{0}全屏模式会自动使用当前桌面分辨率。{0}Auto选项会自动使用游戏默认窗口分辨率。</Description>
-    <DefaultValue>window_size_x = 1280,window_size_y = 720</DefaultValue>
+    <DefaultValue>window_size_x = 0,window_size_y = 0</DefaultValue>
     <Option>
       <Text>自动</Text>
       <Settings>window_size_x = 0,window_size_y = 0</Settings>
@@ -112,13 +114,32 @@
     </Option>
   </Setting>
 
+  <Setting xsi:type="DropDown">
+    <Group>画面</Group>
+    <Name>自动调整地图文本框大小</Name>
+    <Description>自动调整FIELD/WORLDMAP对话框。日语默认调整宽度和高度，MOD可覆盖。</Description>
+    <DefaultValue>ff7_field_autosize_text_box = 0</DefaultValue>
+    <Option>
+      <Text>关闭</Text>
+      <Settings>ff7_field_autosize_text_box = 0</Settings>
+    </Option>
+    <Option>
+      <Text>仅宽度</Text>
+      <Settings>ff7_field_autosize_text_box = 1</Settings>
+    </Option>
+    <Option>
+      <Text>宽度和高度</Text>
+      <Settings>ff7_field_autosize_text_box = 2</Settings>
+    </Option>
+  </Setting>
+
   <Setting xsi:type="Checkbox">
-	<Group>画面</Group>
-	<Name>垂直裁剪解除</Name>
-	<Description>解除画面裁剪，移除游戏画面顶部和底部的黑边。</Description>
-	<DefaultValue>enable_uncrop = true</DefaultValue>
-	<TrueSetting>enable_uncrop = true</TrueSetting>
-	<FalseSetting>enable_uncrop = false</FalseSetting>
+    <Group>画面</Group>
+    <Name>垂直裁剪解除</Name>
+    <Description>解除画面裁剪，移除游戏画面顶部和底部的黑边。</Description>
+    <DefaultValue>enable_uncrop = true</DefaultValue>
+    <TrueSetting>enable_uncrop = true</TrueSetting>
+    <FalseSetting>enable_uncrop = false</FalseSetting>
   </Setting>
 
   <Setting xsi:type="Checkbox">
@@ -138,7 +159,7 @@
     <TrueSetting>enable_vsync = true</TrueSetting>
     <FalseSetting>enable_vsync = false</FalseSetting>
   </Setting>
-  
+
   <Setting xsi:type="Checkbox">
     <Group>画面</Group>
     <Name>高级光照效果</Name>
@@ -157,15 +178,6 @@
     <FalseSetting>enable_ntscj_gamut_mode = false</FalseSetting>
   </Setting>
 
-  <Setting xsi:type="Checkbox">
-    <Group>画面</Group>
-    <Name>自动调整地图文本框大小</Name>
-    <Description>自动调整地图文本框大小以适应文本内容。</Description>
-    <DefaultValue>ff7_field_autosize_text_box = false</DefaultValue>
-    <TrueSetting>ff7_field_autosize_text_box = true</TrueSetting>
-    <FalseSetting>ff7_field_autosize_text_box = false</FalseSetting>
-  </Setting>
-
   <!-- CHEATS TAB -->
   <Setting xsi:type="DropDown">
     <Group>快捷键</Group>
@@ -177,7 +189,7 @@
       <Settings></Settings>
     </Option>
   </Setting>
-  
+
   <Setting xsi:type="DropDown">
     <Group>快捷键</Group>
     <Name>自动普通攻击</Name>
@@ -199,7 +211,7 @@
       <Settings></Settings>
     </Option>
   </Setting>
-  
+
   <Setting xsi:type="DropDown">
     <Group>快捷键</Group>
     <Name>软重启</Name>
@@ -260,7 +272,7 @@
       <Settings>speedhack_max = 12.0</Settings>
     </Option>
   </Setting>
-  
+
   <!-- CONTROLS TAB -->
   <Setting xsi:type="Checkbox">
     <Group>控制</Group>
@@ -307,7 +319,16 @@
     <TrueSetting>enable_steam_achievements = true</TrueSetting>
     <FalseSetting>enable_steam_achievements = false</FalseSetting>
   </Setting>
-  
+
+  <Setting xsi:type="Checkbox">
+    <Group>高级</Group>
+    <Name>PSX Mode</Name>
+    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <DefaultValue>ff7_psx_mode = false</DefaultValue>
+    <TrueSetting>ff7_psx_mode = true</TrueSetting>
+    <FalseSetting>ff7_psx_mode = false</FalseSetting>
+  </Setting>
+
   <Setting xsi:type="Checkbox">
     <Group>高级</Group>
     <Name>游戏内显示调试信息</Name>
@@ -343,7 +364,7 @@
     <TrueSetting>show_renderer_backend = true</TrueSetting>
     <FalseSetting>show_renderer_backend = false</FalseSetting>
   </Setting>
-  
+
   <Setting xsi:type="DropDown">
     <Group>高级</Group>
     <Name>内部分辨率放大倍数</Name>
@@ -374,5 +395,4 @@
       <Settings>internal_resolution_scale = 8</Settings>
     </Option>
   </Setting>
-
 </ConfigSpec>

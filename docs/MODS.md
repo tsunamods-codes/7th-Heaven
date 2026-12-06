@@ -41,7 +41,7 @@ Supported instruction forms include:
 | `ADDRESS:LENGTH` | Requests executable/read-write memory protection for the hexadecimal byte length; it does not write bytes. |
 | `Delay=MILLISECONDS` | Applies the patch after the given decimal delay. |
 
-An address may also use `BASE+OFFSET` or `BASE-OFFSET`; a base ending in `^` is dereferenced as a pointer. These forms are for advanced patches and must be validated against the target process. Do not include a `0x` prefix in hexadecimal values. Patch files contain executable-memory modifications, so distribute them only when you can verify their purpose and compatibility. Users may be warned when activating mods that contain HEXT patches or other code; recommend that they enable patches only from trusted sources.
+An address may also use `BASE+OFFSET` or `BASE-OFFSET`; a base ending in `^` is dereferenced as a pointer. These forms are for advanced patches and must be validated against the target process. Do not include a `0x` prefix in hexadecimal values. Patch files contain executable-memory modifications, so distribute them only when you can verify their purpose and compatibility. HEXT patches alone do not trigger the mod code warning; recommend that users enable patches only from trusted sources.
 
 ## Starter Manifest
 
@@ -214,6 +214,30 @@ Conditions can refer to mod configuration options or the selected game language.
 
 The condition is evaluated when the runtime profile is built for launch. Supported values are `EN`, `FR`, `DE`, `ES`, and `JA`; `ANY` and `*` match every language. `/BYPASSINTL` bypasses compatibility restrictions but does not change which language folder is selected.
 
+A condition can also check whether another mod is active in the profile, by its ID. This lets a mod ship the files it needs to work next to another mod, and use them only when that mod is enabled:
+
+```xml
+<ModFolder Folder="WithOtherMod">
+  <ActiveWhen>
+    <Mod>11111111-2222-3333-4444-555555555555</Mod>
+  </ActiveWhen>
+</ModFolder>
+```
+
+`Mod` is true while that mod is enabled, wherever it sits in the load order, and can be combined with `And`, `Or` and `Not` like the other conditions. Which of the two mods wins a file both of them ship still follows the load order.
+
+An `Option` with a `Mod` attribute reads a configuration option of that other mod, so a mod can follow a choice the player made there:
+
+```xml
+<ModFolder Folder="WithOtherModChoice2">
+  <ActiveWhen>
+    <Option Mod="11111111-2222-3333-4444-555555555555">Choice=2</Option>
+  </ActiveWhen>
+</ModFolder>
+```
+
+It is false while that mod is not enabled. Otherwise it compares the option the same way as an option of the mod itself; an option the player never changed counts as its `Default` in that mod's `mod.xml`. Options are matched by their `ID`, so a mod that reads another mod's option relies on that ID staying the same.
+
 ## Runtime-Conditioned Folders
 
 `<Conditional Folder="...">` is for selecting assets based on values read from game memory or runtime state. Its child condition nodes must include an `ApplyTo` attribute naming the game-relative path they control. The condition types are `And`, `Or`, `Not`, and `RuntimeVar`.
@@ -244,6 +268,23 @@ Replace the example address and game path with values verified for the supported
 ```
 
 `Versions` is optional and comma-separated. With no versions, `Require` accepts any version and `Forbid` conflicts with every version. With versions supplied, the rule applies only to the listed versions.
+
+Exact versions break each time the other mod is updated. To name a range instead, use `MinVersion` and/or `MaxVersion`. Both bounds are inclusive, and either can be left out:
+
+```xml
+<Compatibility>
+  <!-- Needs version 1.3 or later of the companion mod -->
+  <Require ModID="11111111-2222-3333-4444-555555555555"
+           MinVersion="1.3">Required companion mod</Require>
+  <!-- Conflicts with versions 2.0 to 2.4 of this mod -->
+  <Forbid ModID="aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+          MinVersion="2.0" MaxVersion="2.4">Conflicts with these releases</Forbid>
+</Compatibility>
+```
+
+Range versions are compared part by part, as numbers separated by dots: `1.10` comes after `1.9`, and `1`, `1.0` and `1.00` are the same version. Write versions the same way the other mod writes its own `<Version>` (`1.25` is read as minor version 25, which comes after `1.3`). A bound that is not a number, such as `1.3b`, is ignored.
+
+`Versions` can be combined with a range; the rule then applies to the listed versions and to every version in the range. A `Require` is met when the installed version of the other mod is in the list or in the range. A `Forbid` blocks only the versions in the list or in the range. When a rule is not met, 7th Heaven names the versions it needs, for example "Companion mod (1.3 or later)".
 
 `<Setting>` expresses constraints between configuration options in two mods:
 
@@ -277,6 +318,8 @@ Use GUIDs in `<OrderConstraints>` to express preferred relative order. `Before` 
 
 Each child under `<FFNxConfig>` names an existing key in `FFNx.toml`. Scalar children use text values; children with nested elements provide an array of values. 7th Heaven only applies a setting if that key exists in the user's FFNx configuration.
 
+Integer settings also accept `false` as `0` and `true` as `1` (case-insensitive). For example, `ff7_field_autosize_text_box` accepts `false`, `true`, or numeric modes `0`, `1`, and `2`. Japanese defaults to `2`, but a mod override takes precedence.
+
 ```xml
 <FFNxConfig>
   <example_boolean_key>true</example_boolean_key>
@@ -308,6 +351,21 @@ Replace these example keys with keys present in the target FFNx version's `FFNx.
 ```
 
 Use the loader mechanism required by the component you are shipping; these entries are not interchangeable.
+
+The path may point into any sub-folder of the package, both for unpacked folders and `.iro` archives; `/` and `\` are both accepted. When the path is inside a `ModFolder` or `Conditional` folder, the DLL follows that folder's `ActiveWhen` at game start: it is loaded only when the folder is active, so an option can turn a DLL on or off the same way it does for other files. A DLL outside every such folder is always loaded with the mod. For example, this DLL is loaded only when `ExtraFeature` is `1`:
+
+```xml
+<ModFolder Folder="Options\ExtraFeature">
+  <ActiveWhen>
+    <Option>ExtraFeature = 1</Option>
+  </ActiveWhen>
+</ModFolder>
+<LoadLibrary>Options/ExtraFeature/native/extra.dll</LoadLibrary>
+```
+
+Declaring any `LoadLibrary`, `LoadAssembly`, `LoadPlugin`, or `LoadPrograms` entry triggers the mandatory code warning on each activation, regardless of whether the mod also contains HEXT patches. This warning applies even without administrator privileges and cannot be disabled.
+
+Code is loaded last during startup, after HEXT patches are applied and the files of every active mod are available. A DLL can therefore read mod files (through `CreateFileW`, using game-relative paths) as soon as it is loaded, and its own memory patches are applied after HEXT patches.
 
 ## Helper Programs
 

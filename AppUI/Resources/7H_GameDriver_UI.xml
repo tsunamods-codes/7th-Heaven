@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ConfigSpec xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-
+<ConfigSpec
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+>
   <!-- GRAPHICS TAB -->
   <Setting xsi:type="DropDown">
     <Group>Graphics</Group>
@@ -44,7 +46,7 @@
     <Group>Graphics</Group>
     <Name>Resolution</Name>
     <Description>Sets the window size for the game. Auto uses game resolution in windowed mode or current desktop resolution in fullscreen mode.</Description>
-    <DefaultValue>window_size_x = 1280,window_size_y = 720</DefaultValue>
+    <DefaultValue>window_size_x = 0,window_size_y = 0</DefaultValue>
     <Option>
       <Text>Auto</Text>
       <Settings>window_size_x = 0,window_size_y = 0</Settings>
@@ -112,10 +114,29 @@
     </Option>
   </Setting>
 
+  <Setting xsi:type="DropDown">
+    <Group>Graphics</Group>
+    <Name>Auto-size Field Text Box</Name>
+    <Description>Autosize FIELD/WORLDMAP dialogue boxes. Japanese defaults to both dimensions; mods can override.</Description>
+    <DefaultValue>ff7_field_autosize_text_box = 0</DefaultValue>
+    <Option>
+      <Text>Off</Text>
+      <Settings>ff7_field_autosize_text_box = 0</Settings>
+    </Option>
+    <Option>
+      <Text>Width only</Text>
+      <Settings>ff7_field_autosize_text_box = 1</Settings>
+    </Option>
+    <Option>
+      <Text>Width and height</Text>
+      <Settings>ff7_field_autosize_text_box = 2</Settings>
+    </Option>
+  </Setting>
+
   <Setting xsi:type="Checkbox">
     <Group>Graphics</Group>
-	<Name>Vertical Uncrop</Name>
-	<Description>Uncrops the image to remove the black bars on the top and bottom of the screen</Description>
+    <Name>Vertical Uncrop</Name>
+    <Description>Uncrops the image to remove the black bars on the top and bottom of the screen</Description>
     <DefaultValue>enable_uncrop = true</DefaultValue>
     <TrueSetting>enable_uncrop = true</TrueSetting>
     <FalseSetting>enable_uncrop = false</FalseSetting>
@@ -138,7 +159,7 @@
     <TrueSetting>enable_vsync = true</TrueSetting>
     <FalseSetting>enable_vsync = false</FalseSetting>
   </Setting>
-  
+
   <Setting xsi:type="Checkbox">
     <Group>Graphics</Group>
     <Name>Advanced Lighting</Name>
@@ -157,15 +178,6 @@
     <FalseSetting>enable_ntscj_gamut_mode = false</FalseSetting>
   </Setting>
 
-  <Setting xsi:type="Checkbox">
-    <Group>Graphics</Group>
-    <Name>Auto-size Field Text Box</Name>
-    <Description>Automatically resize field text boxes to fit text content.</Description>
-    <DefaultValue>ff7_field_autosize_text_box = false</DefaultValue>
-    <TrueSetting>ff7_field_autosize_text_box = true</TrueSetting>
-    <FalseSetting>ff7_field_autosize_text_box = false</FalseSetting>
-  </Setting>
-
   <!-- CHEATS TAB -->
   <Setting xsi:type="DropDown">
     <Group>Cheats</Group>
@@ -177,7 +189,7 @@
       <Settings></Settings>
     </Option>
   </Setting>
-  
+
   <Setting xsi:type="DropDown">
     <Group>Cheats</Group>
     <Name>Auto-Attack</Name>
@@ -199,7 +211,7 @@
       <Settings></Settings>
     </Option>
   </Setting>
-  
+
   <Setting xsi:type="DropDown">
     <Group>Cheats</Group>
     <Name>Soft Reset</Name>
@@ -260,7 +272,7 @@
       <Settings>speedhack_max = 12.0</Settings>
     </Option>
   </Setting>
-  
+
   <!-- CONTROLS TAB -->
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
@@ -307,7 +319,16 @@
     <TrueSetting>enable_steam_achievements = true</TrueSetting>
     <FalseSetting>enable_steam_achievements = false</FalseSetting>
   </Setting>
-  
+
+  <Setting xsi:type="Checkbox">
+    <Group>Advanced</Group>
+    <Name>PSX Mode</Name>
+    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <DefaultValue>ff7_psx_mode = false</DefaultValue>
+    <TrueSetting>ff7_psx_mode = true</TrueSetting>
+    <FalseSetting>ff7_psx_mode = false</FalseSetting>
+  </Setting>
+
   <Setting xsi:type="Checkbox">
     <Group>Advanced</Group>
     <Name>Show Debug Info</Name>
@@ -343,7 +364,7 @@
     <TrueSetting>show_renderer_backend = true</TrueSetting>
     <FalseSetting>show_renderer_backend = false</FalseSetting>
   </Setting>
-  
+
   <Setting xsi:type="DropDown">
     <Group>Advanced</Group>
     <Name>Internal Resolution Scaler</Name>
@@ -374,5 +395,4 @@
       <Settings>internal_resolution_scale = 8</Settings>
     </Option>
   </Setting>
-
 </ConfigSpec>

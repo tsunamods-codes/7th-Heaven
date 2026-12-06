@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ConfigSpec xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-
+<ConfigSpec
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+>
   <!-- GRAPHICS TAB -->
   <Setting xsi:type="DropDown">
     <Group>Gráficos</Group>
@@ -44,7 +46,7 @@
     <Group>Gráficos</Group>
     <Name>Resolução</Name>
     <Description>Ajusta o tamanho da janela (ou resolução de tela cheia) de FF7. Automático usa resolução do jogo em modo janela ou resolução atual da área de trabalho em modo tela cheia.</Description>
-    <DefaultValue>window_size_x = 1280,window_size_y = 720</DefaultValue>
+    <DefaultValue>window_size_x = 0,window_size_y = 0</DefaultValue>
     <Option>
       <Text>Automática</Text>
       <Settings>window_size_x = 0,window_size_y = 0</Settings>
@@ -94,12 +96,12 @@
   </Setting>
 
   <Setting xsi:type="Checkbox">
-	<Group>Gráficos</Group>
-	<Name>Vertical Uncrop</Name>
-	<Description>Uncrops the image to remove the black bars on the top and bottom of the screen</Description>
-	<DefaultValue>enable_uncrop = true</DefaultValue>
-	<TrueSetting>enable_uncrop = true</TrueSetting>
-	<FalseSetting>enable_uncrop = false</FalseSetting>
+    <Group>Gráficos</Group>
+    <Name>Vertical Uncrop</Name>
+    <Description>Uncrops the image to remove the black bars on the top and bottom of the screen</Description>
+    <DefaultValue>enable_uncrop = true</DefaultValue>
+    <TrueSetting>enable_uncrop = true</TrueSetting>
+    <FalseSetting>enable_uncrop = false</FalseSetting>
   </Setting>
 
   <Setting xsi:type="DropDown">
@@ -121,6 +123,25 @@
     </Option>
   </Setting>
 
+  <Setting xsi:type="DropDown">
+    <Group>Gráficos</Group>
+    <Name>Ajustar automaticamente a caixa de texto de campo</Name>
+    <Description>Ajusta diálogos em FIELD/WORLDMAP. Japonês: largura e altura por padrão; mods podem alterar.</Description>
+    <DefaultValue>ff7_field_autosize_text_box = 0</DefaultValue>
+    <Option>
+      <Text>Desativado</Text>
+      <Settings>ff7_field_autosize_text_box = 0</Settings>
+    </Option>
+    <Option>
+      <Text>Apenas largura</Text>
+      <Settings>ff7_field_autosize_text_box = 1</Settings>
+    </Option>
+    <Option>
+      <Text>Largura e altura</Text>
+      <Settings>ff7_field_autosize_text_box = 2</Settings>
+    </Option>
+  </Setting>
+
   <Setting xsi:type="Checkbox">
     <Group>Gráficos</Group>
     <Name>filtragem anisotrópica</Name>
@@ -138,7 +159,7 @@
     <TrueSetting>enable_vsync = true</TrueSetting>
     <FalseSetting>enable_vsync = false</FalseSetting>
   </Setting>
-  
+
   <Setting xsi:type="Checkbox">
     <Group>Gráficos</Group>
     <Name>Advanced Lighting</Name>
@@ -155,15 +176,6 @@
     <DefaultValue>enable_ntscj_gamut_mode = false</DefaultValue>
     <TrueSetting>enable_ntscj_gamut_mode = true</TrueSetting>
     <FalseSetting>enable_ntscj_gamut_mode = false</FalseSetting>
-  </Setting>
-
-  <Setting xsi:type="Checkbox">
-    <Group>Gráficos</Group>
-    <Name>Ajustar automaticamente a caixa de texto de campo</Name>
-    <Description>Redimensiona automaticamente as caixas de texto de campo para se ajustarem ao conteúdo de texto.</Description>
-    <DefaultValue>ff7_field_autosize_text_box = false</DefaultValue>
-    <TrueSetting>ff7_field_autosize_text_box = true</TrueSetting>
-    <FalseSetting>ff7_field_autosize_text_box = false</FalseSetting>
   </Setting>
 
   <!-- CHEATS TAB -->
@@ -188,7 +200,7 @@
       <Settings></Settings>
     </Option>
   </Setting>
-  
+
   <Setting xsi:type="DropDown">
     <Group>Trapaça</Group>
     <Name>Reinicialização Suave</Name>
@@ -296,6 +308,14 @@
     <TrueSetting>enable_steam_achievements = true</TrueSetting>
     <FalseSetting>enable_steam_achievements = false</FalseSetting>
   </Setting>
+  <Setting xsi:type="Checkbox">
+    <Group>Avançado</Group>
+    <Name>PSX Mode</Name>
+    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <DefaultValue>ff7_psx_mode = false</DefaultValue>
+    <TrueSetting>ff7_psx_mode = true</TrueSetting>
+    <FalseSetting>ff7_psx_mode = false</FalseSetting>
+  </Setting>
 
   <Setting xsi:type="Checkbox">
     <Group>Avançado</Group>
@@ -363,5 +383,4 @@
       <Settings>internal_resolution_scale = 8</Settings>
     </Option>
   </Setting>
-
 </ConfigSpec>

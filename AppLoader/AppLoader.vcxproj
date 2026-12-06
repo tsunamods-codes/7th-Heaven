@@ -38,25 +38,33 @@
     <PlatformToolset>v145</PlatformToolset>
     <OutDir>$(SolutionDir)\AppUI\bin\Release\net10.0-windows7.0\</OutDir>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'" Label="Configuration">
+  <PropertyGroup
+    Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'"
+    Label="Configuration"
+  >
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
     <PlatformToolset>v145</PlatformToolset>
     <OutDir>$(SolutionDir)\AppUI\bin\Release\net10.0-windows7.0\</OutDir>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'" Label="Configuration">
+  <PropertyGroup
+    Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'"
+    Label="Configuration"
+  >
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
     <PlatformToolset>v145</PlatformToolset>
     <OutDir>$(SolutionDir)\AppUI\bin\Release\net10.0-windows7.0\</OutDir>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <ImportGroup Label="ExtensionSettings">
-  </ImportGroup>
-  <ImportGroup Label="Shared">
-  </ImportGroup>
+  <ImportGroup Label="ExtensionSettings"></ImportGroup>
+  <ImportGroup Label="Shared"></ImportGroup>
   <ImportGroup Label="PropertySheets">
-    <Import Project="do_not_import_user.props" Condition="exists('do_not_import_user.props')" Label="LocalAppDataPlatform" />
+    <Import
+      Project="do_not_import_user.props"
+      Condition="exists('do_not_import_user.props')"
+      Label="LocalAppDataPlatform"
+    />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Label="Vcpkg">
@@ -64,14 +72,22 @@
     <VcpkgUseStatic>true</VcpkgUseStatic>
   </PropertyGroup>
   <PropertyGroup>
-    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">true</LinkIncremental>
-    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|win32'">true</GenerateManifest>
-    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|win32'">false</LinkIncremental>
-    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|win32'">true</GenerateManifest>
-    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">false</LinkIncremental>
-    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">true</GenerateManifest>
-    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">true</LinkIncremental>
-    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">true</GenerateManifest>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|win32'"
+      >true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|win32'"
+      >true</GenerateManifest>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|win32'"
+      >false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|win32'"
+      >true</GenerateManifest>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'"
+      >false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'"
+      >true</GenerateManifest>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'"
+      >true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'"
+      >true</GenerateManifest>
   </PropertyGroup>
   <PropertyGroup Label="Vcpkg" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <VcpkgConfiguration>Debug</VcpkgConfiguration>
@@ -96,13 +112,13 @@
       <UseFullPaths>false</UseFullPaths>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;_CRT_SECURE_NO_WARNINGS;NOMINMAX;PATCH_COLLECT_DUPLICATES</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <AdditionalIncludeDirectories>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <ForceFileOutput>MultiplyDefinedSymbolOnly</ForceFileOutput>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Console</SubSystem>
-      <AdditionalDependencies>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native\nethost.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native\nethost.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|win32'">
@@ -120,15 +136,14 @@
       <UseFullPaths>false</UseFullPaths>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;NOMINMAX;PATCH_COLLECT_DUPLICATES</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <DebugInformationFormat>
-      </DebugInformationFormat>
-      <AdditionalIncludeDirectories>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DebugInformationFormat></DebugInformationFormat>
+      <AdditionalIncludeDirectories>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <ForceFileOutput>MultiplyDefinedSymbolOnly</ForceFileOutput>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
       <SubSystem>Console</SubSystem>
-      <AdditionalDependencies>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native\nethost.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native\nethost.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|win32'">
@@ -146,15 +161,14 @@
       <UseFullPaths>false</UseFullPaths>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;NOMINMAX;PATCH_COLLECT_DUPLICATES</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <DebugInformationFormat>
-      </DebugInformationFormat>
-      <AdditionalIncludeDirectories>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DebugInformationFormat></DebugInformationFormat>
+      <AdditionalIncludeDirectories>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <ForceFileOutput>MultiplyDefinedSymbolOnly</ForceFileOutput>
       <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
       <SubSystem>Console</SubSystem>
-      <AdditionalDependencies>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native\nethost.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native\nethost.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|win32'">
@@ -173,13 +187,13 @@
       <UseFullPaths>false</UseFullPaths>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;NOMINMAX;PATCH_COLLECT_DUPLICATES</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
-      <AdditionalIncludeDirectories>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <ForceFileOutput>MultiplyDefinedSymbolOnly</ForceFileOutput>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Console</SubSystem>
-      <AdditionalDependencies>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native\nethost.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native\nethost.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -189,21 +203,20 @@
     <None Include="vcpkg.json" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native\nethost.h" />
+    <ClInclude Include="$(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native\nethost.h" />
     <ClInclude Include="delegates.x.h" />
     <ClInclude Include="hostfxr.x.h" />
     <ClInclude Include="host_exports.x.h" />
     <ClInclude Include="plog.formatter.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <ImportGroup Label="ExtensionTargets">
-  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets"></ImportGroup>
   <ProjectExtensions>
     <VisualStudio>
       <UserProperties vcpkg_1json__JsonSchema="https://docs.renovatebot.com/renovate-schema.json" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="copy $(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.14\runtimes\win-x86\native\nethost.dll $(OutDir)" />
+    <Exec Command="copy $(USERPROFILE)\.nuget\packages\runtime.win-x86.microsoft.netcore.dotnetapphost\10.0.15\runtimes\win-x86\native\nethost.dll $(OutDir)" />
   </Target>
 </Project>
