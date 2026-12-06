@@ -75,7 +75,7 @@
   <Setting xsi:type="DropDown">
     <Group>画面</Group>
     <Name>画面比例</Name>
-    <Description>设置游戏画面的宽高比。{0}选择与你的显示器匹配的比例，否则画面边缘会出现黑边，或画面竖向拉长。{0}此项需要在HD简中拓展项目中进行调整，详见【游戏画面比例】选项。</Description>
+    <Description>设置游戏画面的宽高比。{0}选择与你的显示器匹配的比例，否则画面边缘会出现黑边，或画面竖向拉长。</Description>
     <DefaultValue>aspect_ratio = 0</DefaultValue>
     <Option>
       <Text>原生 (4:3)</Text>
@@ -116,8 +116,8 @@
 
   <Setting xsi:type="DropDown">
     <Group>画面</Group>
-    <Name>自动调整地图文本框大小</Name>
-    <Description>自动调整FIELD/WORLDMAP对话框。日语默认调整宽度和高度，MOD可覆盖。</Description>
+    <Name>自动调整场景文本框大小</Name>
+    <Description>自动调整场景/世界地图对话框。日语版默认调整宽度和高度；模组可覆盖。</Description>
     <DefaultValue>ff7_field_autosize_text_box = 0</DefaultValue>
     <Option>
       <Text>关闭</Text>
@@ -172,7 +172,7 @@
   <Setting xsi:type="Checkbox">
     <Group>画面</Group>
     <Name>NTSC-J 色域模式</Name>
-    <Description>选择是否模拟90年代日本电视机的色域（FF7和FF8最初的设计），使画面色彩更丰富。同时影响菜单栏背景色。{0}此项需要在HD简中拓展项目中进行调整，详见【更丰富的色彩】选项。</Description>
+    <Description>选择是否模拟90年代日本电视机的色域（FF7和FF8最初的设计），使画面色彩更丰富。同时影响菜单栏背景色。</Description>
     <DefaultValue>enable_ntscj_gamut_mode = false</DefaultValue>
     <TrueSetting>enable_ntscj_gamut_mode = true</TrueSetting>
     <FalseSetting>enable_ntscj_gamut_mode = false</FalseSetting>
@@ -277,7 +277,7 @@
   <Setting xsi:type="Checkbox">
     <Group>控制</Group>
     <Name>手柄自由视角控制</Name>
-    <Description>在战斗中和大地图中解锁360°自由视角旋转。仅用于手柄。{0}*如果你使用键盘游玩，请关闭此项，然后打开Cosmos Gaia模组的自定义配置，关闭【大地图自由视角】选项。</Description>
+    <Description>在战斗中和大地图中解锁360°自由视角旋转。仅用于手柄。</Description>
     <DefaultValue>enable_analogue_controls = false</DefaultValue>
     <TrueSetting>enable_analogue_controls = true</TrueSetting>
     <FalseSetting>enable_analogue_controls = false</FalseSetting>
@@ -322,8 +322,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>高级</Group>
-    <Name>PSX Mode</Name>
-    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <Name>PSX 模式</Name>
+    <Description>以 320x240 分辨率、4:3 比例渲染 FF7，再以“最近邻插值缩放”放大。{0}此功能并非 PlayStation 主机模拟。</Description>
     <DefaultValue>ff7_psx_mode = false</DefaultValue>
     <TrueSetting>ff7_psx_mode = true</TrueSetting>
     <FalseSetting>ff7_psx_mode = false</FalseSetting>
@@ -368,7 +368,7 @@
   <Setting xsi:type="DropDown">
     <Group>高级</Group>
     <Name>内部分辨率放大倍数</Name>
-    <Description>将游戏原生分辨率640x480乘以所选的倍数，提高模型精细度。由于FF7原作高清计划的中文字库贴图分辨率的上限为2x，所以不建议选择更高的倍数，否则字体将会出现视觉错误。</Description>
+    <Description>将内部 640x480 分辨率乘以所选倍数。{0}倍数越高，对显卡性能的要求越高。{0}更高的倍数可消除缩放产生的画面瑕疵，带 * 的选项是性能与图像质量的最佳平衡。</Description>
     <DefaultValue>internal_resolution_scale = 0</DefaultValue>
     <Option>
       <Text>Auto</Text>
@@ -379,7 +379,7 @@
       <Settings>internal_resolution_scale = 1</Settings>
     </Option>
     <Option>
-      <Text>2x (中文版最佳设置)</Text>
+      <Text>2x</Text>
       <Settings>internal_resolution_scale = 2</Settings>
     </Option>
     <Option>
