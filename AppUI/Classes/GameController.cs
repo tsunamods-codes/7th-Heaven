@@ -1,320 +1,425 @@
-﻿using System.Linq;
-using SharpDX.DirectInput;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Iros.Workshop;
+using SDL3;
 
 namespace AppUI.Classes
 {
-    public class GameController
+    internal sealed class GameController : IDisposable
     {
-        private Joystick JoystickInstance;
-        private JoystickState State;
+        private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
 
-        internal bool IsXInputDevice { get; set; }
-
-        internal bool IsConnected
+        // FFNx exposes these SDL inputs as FF7 buttons 1 through 13.
+        private static readonly SDL.GamepadButton[] Buttons =
         {
-            get { return JoystickInstance != null; }
+            SDL.GamepadButton.West,
+            SDL.GamepadButton.South,
+            SDL.GamepadButton.East,
+            SDL.GamepadButton.North,
+            SDL.GamepadButton.LeftShoulder,
+            SDL.GamepadButton.RightShoulder,
+            SDL.GamepadButton.Invalid,
+            SDL.GamepadButton.Invalid,
+            SDL.GamepadButton.Back,
+            SDL.GamepadButton.Start,
+            SDL.GamepadButton.LeftStick,
+            SDL.GamepadButton.RightStick,
+            SDL.GamepadButton.Guide,
+        };
+
+        private IntPtr _gamepad;
+        private IntPtr _joystick;
+        private IntPtr _haptic;
+        private int _hapticEffect = -1;
+        private bool _nativeRumble;
+        private DateTime _nativeRumbleUntil;
+        private bool _preferHaptic;
+        private uint _deviceId;
+        private bool _initialized;
+        private bool _hapticsInitialized;
+        private uint[] _devices = Array.Empty<uint>();
+        private DateTime _nextDeviceRetry;
+        private bool _retryDeviceSelection;
+
+        internal bool CanRumble =>
+            _joystick != IntPtr.Zero && (_nativeRumble || _haptic != IntPtr.Zero);
+
+        internal SDL.GamepadType ControllerType =>
+            _gamepad != IntPtr.Zero
+                ? SDL.GetRealGamepadTypeForID(_deviceId)
+                : SDL.GamepadType.Unknown;
+
+        internal ControllerGlyphVariant GlyphVariant =>
+            _gamepad != IntPtr.Zero
+                ? ControllerGlyphs.GetVariant(
+                    ControllerType,
+                    SDL.GetJoystickVendorForID(_deviceId),
+                    SDL.GetJoystickProductForID(_deviceId),
+                    SDL.GetGamepadName(_gamepad)
+                )
+                : ControllerGlyphVariant.Default;
+
+        internal void Initialize()
+        {
+            if (!SDL.SetHint(SDL.Hints.JoystickHIDAPIPS3, "1"))
+                Logger.Warn("SDL could not set the PS3 joystick hint: {0}", SDL.GetError());
+            if (!SDL.SetHint(SDL.Hints.JoystickHIDAPIPS3SixAxisDriver, "1"))
+                Logger.Warn("SDL could not set the PS3 Sixaxis hint: {0}", SDL.GetError());
+            if (
+                !SDL.SetHint(SDL.Hints.JoystickAllowBackgroundEvents, "1")
+                && SDL.GetHint(SDL.Hints.JoystickAllowBackgroundEvents) != "1"
+            )
+                throw new InvalidOperationException(
+                    $"SDL joystick configuration failed: {SDL.GetError()}"
+                );
+            if (!SDL.InitSubSystem(SDL.InitFlags.Gamepad))
+                throw new InvalidOperationException(
+                    $"SDL gamepad initialization failed: {SDL.GetError()}"
+                );
+
+            _initialized = true;
+            _hapticsInitialized = SDL.InitSubSystem(SDL.InitFlags.Haptic);
+            if (!_hapticsInitialized)
+                Logger.Warn("SDL haptic initialization failed: {0}", SDL.GetError());
+
+            if (string.IsNullOrWhiteSpace(Sys.Settings?.FF7Exe))
+                throw new InvalidOperationException(
+                    "Set the FF7 executable path before mapping controller inputs."
+                );
+            string gameDirectory = Path.GetDirectoryName(Sys.Settings.FF7Exe);
+            if (string.IsNullOrEmpty(gameDirectory))
+                throw new InvalidOperationException(
+                    "The FF7 executable path must include its game directory."
+                );
+            string mappings = Path.Combine(gameDirectory, "gamecontrollerdb.txt");
+            if (File.Exists(mappings) && SDL.AddGamepadMappingsFromFile(mappings) < 0)
+                throw new InvalidOperationException(
+                    $"SDL gamepad mappings could not be loaded: {SDL.GetError()}"
+                );
         }
 
-        internal void CreateDevice()
+        internal GamePadButton? ReadPressedButton()
         {
-            // sample reference: https://github.com/SlimDX/slimdx/blob/master/samples/DirectInput/Joystick/MainForm.cs
-            // make sure that DirectInput has been initialized
-            DirectInput dinput = new DirectInput();
+            bool remapped = false;
+            while (SDL.PollEvent(out SDL.Event sdlEvent))
+                remapped |= (SDL.EventType)sdlEvent.Type == SDL.EventType.GamepadRemapped;
+            uint[] devices = SDL.GetJoysticks(out _);
+            if (devices == null)
+                throw new InvalidOperationException(
+                    $"SDL controller enumeration failed: {SDL.GetError()}"
+                );
 
-            // search for devices
-            foreach (
-                DeviceInstance device in dinput.GetDevices(
-                    DeviceClass.GameControl,
-                    DeviceEnumerationFlags.AttachedOnly
+            if (
+                remapped
+                || !_devices.SequenceEqual(devices)
+                || (_joystick != IntPtr.Zero && !SDL.JoystickConnected(_joystick))
+                || (
+                    (_joystick == IntPtr.Zero || _retryDeviceSelection)
+                    && devices.Length > 0
+                    && DateTime.UtcNow >= _nextDeviceRetry
                 )
             )
             {
-                // create the device
-                try
-                {
-                    JoystickInstance = new Joystick(dinput, device.InstanceGuid);
-                    IsXInputDevice = JoystickInstance.Properties.InterfacePath.Contains("&ig_"); // XInput devices have IG_ in interface path (https://docs.microsoft.com/en-us/windows/win32/xinput/xinput-and-directinput)
-
-                    break;
-                }
-                catch { }
+                _devices = devices;
+                if (_joystick != IntPtr.Zero && !SDL.JoystickConnected(_joystick))
+                    CloseDevice();
+                SelectDevice(devices);
+                _nextDeviceRetry = DateTime.UtcNow.AddSeconds(1);
             }
 
-            if (JoystickInstance != null)
-            {
-                JoystickInstance.Properties.Range = new InputRange(-1000, 1000);
-
-                // acquire the device
-                TryAcquire();
-            }
-        }
-
-        internal void ReleaseDevice()
-        {
-            // sample reference: https://github.com/SlimDX/slimdx/blob/master/samples/DirectInput/Joystick/MainForm.cs
-            if (JoystickInstance != null)
-            {
-                JoystickInstance.Unacquire();
-                JoystickInstance.Dispose();
-            }
-            JoystickInstance = null;
-        }
-
-        public JoystickState ReadState()
-        {
-            if (!TryAcquire())
-            {
+            if (_joystick == IntPtr.Zero)
                 return null;
+
+            for (int i = 0; i < Buttons.Length; i++)
+            {
+                bool pressed =
+                    i == 6 || i == 7 ? TriggerPressed(i == 6) : ButtonPressed(i, Buttons[i]);
+                if (pressed)
+                    return (GamePadButton)i;
             }
 
-            JoystickInstance.Poll();
-            State = JoystickInstance.GetCurrentState();
-
-            return State;
-        }
-
-        private bool TryAcquire()
-        {
-            try
-            {
-                JoystickInstance.Acquire();
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        public GamePadButton? GetPressedButton()
-        {
-            if (State == null)
-            {
-                return null;
-            }
-
-            int pressedButton = State.Buttons.ToList().FindIndex(b => b) + 1;
-
-            switch (pressedButton)
-            {
-                case 1:
-                    return GamePadButton.Button1;
-                case 2:
-                    return GamePadButton.Button2;
-                case 3:
-                    return GamePadButton.Button3;
-                case 4:
-                    return GamePadButton.Button4;
-                case 5:
-                    return GamePadButton.Button5;
-                case 6:
-                    return GamePadButton.Button6;
-                case 7:
-                    return GamePadButton.Button7;
-                case 8:
-                    return GamePadButton.Button8;
-                case 9:
-                    return GamePadButton.Button9;
-                case 10:
-                    return GamePadButton.Button10;
-                case 11:
-                    return GamePadButton.Button11;
-                case 12:
-                    return GamePadButton.Button12;
-                case 13:
-                    return GamePadButton.Button13;
-                case 14:
-                    return GamePadButton.Button14;
-
-                default:
-                    break;
-            }
-
-            //// check dpad
-            int pressedDPadButton = -1;
-
-            if (State.PointOfViewControllers.Any(i => i != -1))
-            {
-                pressedDPadButton = State.PointOfViewControllers.First(i => i != -1);
-            }
-
-            switch (pressedDPadButton)
-            {
-                case -1:
-                    break;
-                case 0:
-                    return GamePadButton.DPadUp;
-                case 9000:
-                    return GamePadButton.DPadRight;
-                case 18000:
-                    return GamePadButton.DPadDown;
-                case 27000:
-                    return GamePadButton.DPadLeft;
-                default:
-                    break;
-            }
-
-            //// check joystick for input
-            int deadZone = 250; // the range is set between -1000 and 1000 so 250 is 25% deadzone
-
-            if (State.X > deadZone)
-            {
-                return GamePadButton.Right;
-            }
-            else if (State.X < -deadZone)
-            {
-                return GamePadButton.Left;
-            }
-            else if (State.Y < -deadZone)
-            {
+            int x =
+                _gamepad != IntPtr.Zero
+                    ? SDL.GetGamepadAxis(_gamepad, SDL.GamepadAxis.LeftX)
+                    : RawAxis(0);
+            int y =
+                _gamepad != IntPtr.Zero
+                    ? SDL.GetGamepadAxis(_gamepad, SDL.GamepadAxis.LeftY)
+                    : RawAxis(1);
+            if (DirectionPressed(SDL.GamepadButton.DPadUp, SDL.JoystickHat.Up) || y < -16384)
                 return GamePadButton.Up;
-            }
-            else if (State.Y > deadZone)
-            {
+            if (DirectionPressed(SDL.GamepadButton.DPadDown, SDL.JoystickHat.Down) || y > 16384)
                 return GamePadButton.Down;
-            }
-
-            if (IsXInputDevice)
-            {
-                //// check triggers which are binded to Z axis when XInput mode (treated as buttons in DInput mode)
-                if (State.Z > deadZone)
-                {
-                    return GamePadButton.LeftTrigger;
-                }
-                if (State.Z < -deadZone)
-                {
-                    return GamePadButton.RightTrigger;
-                }
-            }
-
+            if (DirectionPressed(SDL.GamepadButton.DPadLeft, SDL.JoystickHat.Left) || x < -16384)
+                return GamePadButton.Left;
+            if (DirectionPressed(SDL.GamepadButton.DPadRight, SDL.JoystickHat.Right) || x > 16384)
+                return GamePadButton.Right;
             return null;
         }
 
-        public bool IsButtonPressed(GamePadButton button)
+        private void SelectDevice(uint[] devices)
         {
-            int pressedDPadButton = -1;
-
-            if (State.PointOfViewControllers.Any(i => i != -1))
-            {
-                pressedDPadButton = State.PointOfViewControllers.First(i => i != -1);
-            }
-
-            if (
-                (pressedDPadButton == 0 || pressedDPadButton == 4500 || pressedDPadButton == 31500)
-                && button == GamePadButton.DPadUp
-            )
-            {
-                return true;
-            }
-            else if (
-                (
-                    pressedDPadButton == 4500
-                    || pressedDPadButton == 9000
-                    || pressedDPadButton == 13500
-                )
-                && button == GamePadButton.DPadRight
-            )
-            {
-                return true;
-            }
-            else if (
-                (
-                    pressedDPadButton == 13500
-                    || pressedDPadButton == 18000
-                    || pressedDPadButton == 22500
-                )
-                && button == GamePadButton.DPadDown
-            )
-            {
-                return true;
-            }
-            else if (
-                (
-                    pressedDPadButton == 22500
-                    || pressedDPadButton == 27000
-                    || pressedDPadButton == 31500
-                )
-                && button == GamePadButton.DPadLeft
-            )
-            {
-                return true;
-            }
-
-            // check for button1 - button14
-            if ((int)button < (int)GamePadButton.Button14 && State.Buttons[(int)button])
-            {
-                return true;
-            }
-
-            //// check joystick for input
-            int deadZone = 150; // the range is set between -1000 and 1000 so 150 is 15% deadzone
-
-            if (State.X > deadZone && button == GamePadButton.Right)
-            {
-                return true;
-            }
-            else if (State.X < -deadZone && button == GamePadButton.Left)
-            {
-                return true;
-            }
-            else if (State.Y < -deadZone && button == GamePadButton.Up)
-            {
-                return true;
-            }
-            else if (State.Y > deadZone && button == GamePadButton.Down)
-            {
-                return true;
-            }
-
-            if (IsXInputDevice)
-            {
-                //// check triggers which are binded to Z axis when XInput mode (treated as buttons in DInput mode)
-                if (State.Z > deadZone && button == GamePadButton.LeftTrigger)
+            // Match FFNx's preference for Xbox devices, then rumble-capable devices.
+            _retryDeviceSelection = false;
+            var candidates = devices
+                .Select(id => new
                 {
-                    return true;
-                }
-                if (State.Z < -deadZone && button == GamePadButton.RightTrigger)
-                {
-                    return true;
-                }
+                    Id = id,
+                    Mapped = SDL.IsGamepad(id),
+                    Type = SDL.IsGamepad(id)
+                        ? SDL.GetRealGamepadTypeForID(id)
+                        : SDL.GamepadType.Unknown,
+                })
+                .ToList();
+            int nonXboxCount = candidates.Count(c =>
+                c.Type != SDL.GamepadType.Xbox360 && c.Type != SDL.GamepadType.XboxOne
+            );
+
+            var ranked = new List<(uint Id, bool Mapped, int Priority)>();
+            foreach (var candidate in candidates)
+            {
+                int priority =
+                    candidate.Type == SDL.GamepadType.Xbox360
+                    || candidate.Type == SDL.GamepadType.XboxOne
+                        ? 2
+                        : 0;
+                if (priority == 0 && nonXboxCount > 1 && HasRumble(candidate.Id, candidate.Mapped))
+                    priority = 1;
+                ranked.Add((candidate.Id, candidate.Mapped, priority));
             }
 
-            return false;
+            foreach (
+                var candidate in ranked
+                    .OrderByDescending(c => c.Priority)
+                    .ThenByDescending(c => c.Id == _deviceId)
+            )
+            {
+                if (candidate.Id == _deviceId && candidate.Mapped == (_gamepad != IntPtr.Zero))
+                {
+                    if (_haptic == IntPtr.Zero && (_preferHaptic || !_nativeRumble))
+                        OpenSelectedHaptic();
+                    return;
+                }
+                IntPtr gamepad = candidate.Mapped ? SDL.OpenGamepad(candidate.Id) : IntPtr.Zero;
+                IntPtr joystick = candidate.Mapped
+                    ? (gamepad != IntPtr.Zero ? SDL.GetGamepadJoystick(gamepad) : IntPtr.Zero)
+                    : SDL.OpenJoystick(candidate.Id);
+                if (joystick == IntPtr.Zero)
+                {
+                    Logger.Warn(
+                        "SDL could not open controller {0}: {1}",
+                        candidate.Id,
+                        SDL.GetError()
+                    );
+                    _retryDeviceSelection = true;
+                    if (gamepad != IntPtr.Zero)
+                        SDL.CloseGamepad(gamepad);
+                    continue;
+                }
+                CloseDevice();
+                _gamepad = gamepad;
+                _joystick = joystick;
+                _deviceId = candidate.Id;
+                _nativeRumble = SDL.GetBooleanProperty(
+                    SDL.GetJoystickProperties(_joystick),
+                    SDL.Props.JoystickCapRumbleBoolean,
+                    false
+                );
+                SDL.GamepadType type = candidate.Mapped
+                    ? SDL.GetRealGamepadTypeForID(candidate.Id)
+                    : SDL.GamepadType.Unknown;
+                _preferHaptic = type != SDL.GamepadType.Xbox360 && type != SDL.GamepadType.XboxOne;
+                if (_preferHaptic || !_nativeRumble)
+                    OpenSelectedHaptic();
+                return;
+            }
+            CloseDevice();
         }
 
-        public static GamePadButton GetXInputToDInputButton(GamePadButton button)
+        private void OpenSelectedHaptic()
         {
-            switch (button)
+            if (!_hapticsInitialized || !SDL.IsJoystickHaptic(_joystick))
+                return;
+            _haptic = SDL.OpenHapticFromJoystick(_joystick);
+            if (_haptic == IntPtr.Zero)
             {
-                case GamePadButton.Button1:
-                    return GamePadButton.Button2;
+                Logger.Warn("SDL could not open controller haptics: {0}", SDL.GetError());
+                _retryDeviceSelection = true;
+            }
+            else if ((SDL.GetHapticFeatures(_haptic) & SDL.HAPTIC_SQUARE) == 0)
+            {
+                SDL.CloseHaptic(_haptic);
+                _haptic = IntPtr.Zero;
+            }
+        }
 
-                case GamePadButton.Button2:
-                    return GamePadButton.Button3;
+        internal void TestRumble()
+        {
+            if (!CanRumble || !SDL.JoystickConnected(_joystick))
+                throw new InvalidOperationException("The selected controller cannot rumble.");
 
-                case GamePadButton.Button3:
-                    return GamePadButton.Button1;
-
-                case GamePadButton.Button7:
-                    return GamePadButton.Button9;
-                case GamePadButton.Button8:
-                    return GamePadButton.Button10;
-
-                case GamePadButton.Button9:
-                    return GamePadButton.Button11;
-                case GamePadButton.Button10:
-                    return GamePadButton.Button12;
-
-                case GamePadButton.LeftTrigger:
-                    return GamePadButton.Button7;
-                case GamePadButton.RightTrigger:
-                    return GamePadButton.Button8;
-
-                default:
-                    break;
+            if (_haptic != IntPtr.Zero && (_preferHaptic || !_nativeRumble))
+            {
+                if (PlayHapticTest())
+                    return;
+                string error = SDL.GetError();
+                if (!_nativeRumble)
+                    throw new InvalidOperationException($"SDL haptic test failed: {error}");
+                Logger.Warn("SDL haptic test failed; trying native rumble: {0}", error);
             }
 
-            return button;
+            if (_nativeRumble)
+            {
+                bool success = _gamepad != IntPtr.Zero
+                    ? SDL.RumbleGamepad(_gamepad, (ushort)short.MaxValue, (ushort)short.MaxValue, 500)
+                    : SDL.RumbleJoystick(_joystick, short.MaxValue, short.MaxValue, 500);
+                if (success)
+                {
+                    _nativeRumbleUntil = DateTime.UtcNow.AddMilliseconds(500);
+                    return;
+                }
+                string error = SDL.GetError();
+                if (_haptic == IntPtr.Zero && !_preferHaptic)
+                    OpenSelectedHaptic();
+                if (!_preferHaptic && _haptic != IntPtr.Zero && PlayHapticTest())
+                {
+                    Logger.Warn("SDL native rumble failed; used haptics instead: {0}", error);
+                    return;
+                }
+                throw new InvalidOperationException($"SDL rumble test failed: {error}");
+            }
+        }
+
+        private bool PlayHapticTest()
+        {
+            if (_hapticEffect >= 0)
+            {
+                SDL.DestroyHapticEffect(_haptic, _hapticEffect);
+                _hapticEffect = -1;
+            }
+            SDL.HapticEffect effect = new SDL.HapticEffect();
+            effect.Periodic.Type = (ushort)SDL.HAPTIC_SQUARE;
+            effect.Periodic.Direction.Type = SDL.HAPTIC_POLAR;
+            effect.Periodic.Length = 500;
+            effect.Periodic.Period = 50;
+            effect.Periodic.Magnitude = 16384;
+            effect.Periodic.AttackLength = 10;
+            effect.Periodic.FadeLength = 100;
+            _hapticEffect = SDL.CreateHapticEffect(_haptic, ref effect);
+            return _hapticEffect >= 0 && SDL.RunHapticEffect(_haptic, _hapticEffect, 1);
+        }
+
+        private bool HasRumble(uint id, bool mapped)
+        {
+            if (id == _deviceId && _haptic != IntPtr.Zero)
+                return true;
+            IntPtr gamepad = mapped ? SDL.OpenGamepad(id) : IntPtr.Zero;
+            IntPtr joystick = mapped
+                ? (gamepad != IntPtr.Zero ? SDL.GetGamepadJoystick(gamepad) : IntPtr.Zero)
+                : SDL.OpenJoystick(id);
+            if (joystick == IntPtr.Zero)
+            {
+                Logger.Warn("SDL could not probe controller {0}: {1}", id, SDL.GetError());
+                _retryDeviceSelection = true;
+                if (gamepad != IntPtr.Zero)
+                    SDL.CloseGamepad(gamepad);
+                return false;
+            }
+
+            bool rumble = SDL.GetBooleanProperty(
+                SDL.GetJoystickProperties(joystick),
+                SDL.Props.JoystickCapRumbleBoolean,
+                false
+            );
+            if (!rumble && _hapticsInitialized && SDL.IsJoystickHaptic(joystick))
+            {
+                IntPtr haptic = SDL.OpenHapticFromJoystick(joystick);
+                if (haptic != IntPtr.Zero)
+                {
+                    rumble = (SDL.GetHapticFeatures(haptic) & SDL.HAPTIC_SQUARE) != 0;
+                    SDL.CloseHaptic(haptic);
+                }
+                else
+                {
+                    Logger.Warn("SDL could not probe controller haptics: {0}", SDL.GetError());
+                    _retryDeviceSelection = true;
+                }
+            }
+            if (gamepad != IntPtr.Zero)
+                SDL.CloseGamepad(gamepad);
+            else
+                SDL.CloseJoystick(joystick);
+            return rumble;
+        }
+
+        private bool ButtonPressed(int index, SDL.GamepadButton button) =>
+            _gamepad != IntPtr.Zero
+                ? SDL.GetGamepadButton(_gamepad, button)
+                : index < SDL.GetNumJoystickButtons(_joystick)
+                    && SDL.GetJoystickButton(_joystick, index);
+
+        private bool TriggerPressed(bool left) =>
+            _gamepad != IntPtr.Zero
+                ? SDL.GetGamepadAxis(
+                    _gamepad,
+                    left ? SDL.GamepadAxis.LeftTrigger : SDL.GamepadAxis.RightTrigger
+                )
+                    > 0.85f * short.MaxValue
+                : ButtonPressed(left ? 6 : 7, SDL.GamepadButton.Invalid);
+
+        private int RawAxis(int axis) =>
+            axis < SDL.GetNumJoystickAxes(_joystick) ? SDL.GetJoystickAxis(_joystick, axis) : 0;
+
+        private bool DirectionPressed(SDL.GamepadButton button, SDL.JoystickHat direction) =>
+            _gamepad != IntPtr.Zero
+                ? SDL.GetGamepadButton(_gamepad, button)
+                : SDL.GetNumJoystickHats(_joystick) > 0
+                    && (SDL.GetJoystickHat(_joystick, 0) & direction) != 0;
+
+        private void CloseDevice()
+        {
+            if (_haptic != IntPtr.Zero)
+            {
+                if (_hapticEffect >= 0)
+                    SDL.DestroyHapticEffect(_haptic, _hapticEffect);
+                SDL.CloseHaptic(_haptic);
+            }
+            _haptic = IntPtr.Zero;
+            _hapticEffect = -1;
+            if (
+                DateTime.UtcNow < _nativeRumbleUntil
+                && _joystick != IntPtr.Zero
+                && SDL.JoystickConnected(_joystick)
+            )
+            {
+                bool stopped = _gamepad != IntPtr.Zero
+                    ? SDL.RumbleGamepad(_gamepad, 0, 0, 0)
+                    : SDL.RumbleJoystick(_joystick, 0, 0, 0);
+                if (!stopped)
+                    Logger.Warn("SDL could not stop controller rumble: {0}", SDL.GetError());
+            }
+            _nativeRumble = false;
+            _nativeRumbleUntil = default;
+            if (_gamepad != IntPtr.Zero)
+                SDL.CloseGamepad(_gamepad);
+            else if (_joystick != IntPtr.Zero)
+                SDL.CloseJoystick(_joystick);
+            _gamepad = IntPtr.Zero;
+            _joystick = IntPtr.Zero;
+            _deviceId = 0;
+        }
+
+        public void Dispose()
+        {
+            CloseDevice();
+            if (_hapticsInitialized)
+                SDL.QuitSubSystem(SDL.InitFlags.Haptic);
+            if (_initialized)
+                SDL.QuitSubSystem(SDL.InitFlags.Gamepad);
+            _initialized = false;
+            _hapticsInitialized = false;
         }
     }
 }

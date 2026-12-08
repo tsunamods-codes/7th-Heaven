@@ -4,15 +4,15 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Threading;
 using AppCore;
 using AppUI;
 using AppUI.Classes;
 using AppUI.ViewModels;
 using AppUI.Windows;
 using Iros.Workshop;
+using SDL3;
 
 namespace AppUI.ViewModels
 {
@@ -42,10 +42,15 @@ namespace AppUI.ViewModels
         private CaptureState _captureState;
         private bool _hasUnsavedChanges;
         private string _selectedGameConfigOption;
+        private Dictionary<GameControl, int?> _savedKeyboardInputs;
+        private Dictionary<GameControl, int?> _savedGamepadInputs;
 
-        private bool _isDpadSupportChecked;
-        private bool _isPs4SupportChecked;
-        private bool _isInstallingDriver;
+        private GameController _controller;
+        private DispatcherTimer _controllerTimer;
+        private bool _waitForControllerRelease;
+        private bool _canTestRumble;
+        private SDL.GamepadType _controllerType = SDL.GamepadType.Unknown;
+        private ControllerGlyphVariant _controllerGlyphVariant;
 
         private string _okKeyboardText;
         private string _cancelKeyboardText;
@@ -520,6 +525,8 @@ namespace AppUI.ViewModels
             set
             {
                 _isCapturing = value;
+                if (!value && _controllerTimer != null)
+                    _controllerTimer.Interval = TimeSpan.FromMilliseconds(500);
                 NotifyPropertyChanged();
                 NotifyPropertyChanged(nameof(IsNotCapturing));
             }
@@ -544,6 +551,18 @@ namespace AppUI.ViewModels
         public bool ApplyButtonIsEnabled
         {
             get { return HasUnsavedChanges && IsCustomConfigOptionSelected; }
+        }
+
+        public bool CanTestRumble
+        {
+            get { return _canTestRumble; }
+            private set
+            {
+                if (_canTestRumble == value)
+                    return;
+                _canTestRumble = value;
+                NotifyPropertyChanged();
+            }
         }
 
         public List<string> InGameConfigOptions
@@ -581,88 +600,6 @@ namespace AppUI.ViewModels
             }
         }
 
-        public bool IsPs4SupportChecked
-        {
-            get { return _isPs4SupportChecked; }
-            set
-            {
-                if (value == _isPs4SupportChecked)
-                {
-                    return; // value did not change
-                }
-
-                _isPs4SupportChecked = value;
-
-                if (_isPs4SupportChecked)
-                {
-                    IsDpadSupportChecked = false; // do not allow both ps4 and dpad options on at same time
-                    ConnectedController?.ReleaseDevice();
-                    TurnOnPs4Service();
-                }
-                else
-                {
-                    ConnectedController?.ReleaseDevice();
-                    TurnOffPs4Service();
-                }
-
-                SetPs4SupportInLaunchSettings();
-                NotifyPropertyChanged();
-            }
-        }
-
-        public bool IsInstallingDriver
-        {
-            get { return _isInstallingDriver; }
-            set
-            {
-                _isInstallingDriver = value;
-                NotifyPropertyChanged();
-                NotifyPropertyChanged(nameof(IsNotInstallingDriver));
-            }
-        }
-
-        public bool IsNotInstallingDriver
-        {
-            get { return !_isInstallingDriver; }
-        }
-
-        public bool IsDpadSupportChecked
-        {
-            get { return _isDpadSupportChecked; }
-            set
-            {
-                if (value != _isDpadSupportChecked)
-                {
-                    _isDpadSupportChecked = value;
-                    SetGamepadPollingInLaunchSettings();
-
-                    NotifyPropertyChanged();
-                    SetButtonIcon(
-                        nameof(UpIcon),
-                        LoadedConfiguration.GamepadInputs[GameControl.Up].GamepadInput.Value
-                    );
-                    SetButtonIcon(
-                        nameof(DownIcon),
-                        LoadedConfiguration.GamepadInputs[GameControl.Down].GamepadInput.Value
-                    );
-                    SetButtonIcon(
-                        nameof(LeftIcon),
-                        LoadedConfiguration.GamepadInputs[GameControl.Left].GamepadInput.Value
-                    );
-                    SetButtonIcon(
-                        nameof(RightIcon),
-                        LoadedConfiguration.GamepadInputs[GameControl.Right].GamepadInput.Value
-                    );
-                }
-
-                // do not allow both ps4 and dpad options on at same time
-                if (IsDpadSupportChecked)
-                {
-                    IsPs4SupportChecked = false;
-                }
-            }
-        }
-
         public ControlMappingViewModel()
         {
             _captureState = CaptureState.NotCapturing;
@@ -680,10 +617,6 @@ namespace AppUI.ViewModels
                 _selectedGameConfigOption = InGameConfigOptions[0];
             }
 
-            // setting private variables here so code in property setters are not executed (e.g update sys.settings and ui)
-            _isPs4SupportChecked = Sys.Settings.GameLaunchSettings.EnablePs4ControllerService;
-            _isDpadSupportChecked = Sys.Settings.GameLaunchSettings.EnableGamepadPolling;
-
             LoadSelectedConfiguration();
         }
 
@@ -697,7 +630,68 @@ namespace AppUI.ViewModels
             );
             UpdateAllButtonText();
             UpdateAllButtonIcons();
+            RememberSavedConfiguration();
+            if (LoadedConfiguration.HasUnsupportedGamepadBindings())
+            {
+                MessageDialogWindow.Show(
+                    ResourceHelper.Get(StringKey.UnsupportedGamepadBindingsWarning),
+                    ResourceHelper.Get(StringKey.Controls),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
+            }
+        }
+
+        private void RememberSavedConfiguration()
+        {
+            _savedKeyboardInputs = LoadedConfiguration.KeyboardInputs.ToDictionary(
+                input => input.Key,
+                input => input.Value?.ConfigValue
+            );
+            _savedGamepadInputs = LoadedConfiguration.GamepadInputs.ToDictionary(
+                input => input.Key,
+                input => input.Value?.ConfigValue
+            );
             HasUnsavedChanges = false;
+        }
+
+        private void UpdateUnsavedChanges()
+        {
+            HasUnsavedChanges =
+                !BindingsMatch(LoadedConfiguration.KeyboardInputs, _savedKeyboardInputs)
+                || !BindingsMatch(LoadedConfiguration.GamepadInputs, _savedGamepadInputs);
+        }
+
+        private static bool BindingsMatch(
+            Dictionary<GameControl, ControlInputSetting> current,
+            Dictionary<GameControl, int?> saved
+        )
+        {
+            return current.Count == saved.Count
+                && current.All(input =>
+                    saved.TryGetValue(input.Key, out int? value)
+                    && input.Value?.ConfigValue == value
+                );
+        }
+
+        internal void ResetControls()
+        {
+            IsCapturing = false;
+            _captureState = CaptureState.NotCapturing;
+            try
+            {
+                LoadSelectedConfiguration();
+            }
+            catch (Exception e)
+            {
+                Logger.Error(e, "Could not reload control preset");
+                MessageDialogWindow.Show(
+                    e.Message,
+                    ResourceHelper.Get(StringKey.Controls),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+            }
         }
 
         private void InitInGameConfigOptions()
@@ -742,38 +736,6 @@ namespace AppUI.ViewModels
             }
         }
 
-        /// <summary>
-        /// Sets the ps4 controller support bool in game launch settings and  saves back to <see cref="Sys.Settings.GameLaunchSettings"/>
-        /// </summary>
-        internal void SetPs4SupportInLaunchSettings()
-        {
-            try
-            {
-                Sys.Settings.GameLaunchSettings.EnablePs4ControllerService = IsPs4SupportChecked;
-                Sys.SaveSettings();
-            }
-            catch (Exception e)
-            {
-                Logger.Error(e);
-            }
-        }
-
-        /// <summary>
-        /// Sets the gamepad polling bool in game launch settings and  saves back to <see cref="Sys.Settings.GameLaunchSettings"/>
-        /// </summary>
-        internal void SetGamepadPollingInLaunchSettings()
-        {
-            try
-            {
-                Sys.Settings.GameLaunchSettings.EnableGamepadPolling = IsDpadSupportChecked;
-                Sys.SaveSettings();
-            }
-            catch (Exception e)
-            {
-                Logger.Error(e);
-            }
-        }
-
         internal bool SetControlIfCapturing(System.Windows.Input.Key key)
         {
             if (!IsCapturing || _captureState != CaptureState.CaptureKeyboard)
@@ -786,7 +748,7 @@ namespace AppUI.ViewModels
             UpdateAllButtonText();
 
             IsCapturing = false;
-            HasUnsavedChanges = true;
+            UpdateUnsavedChanges();
             _captureState = CaptureState.NotCapturing;
             return true;
         }
@@ -805,7 +767,7 @@ namespace AppUI.ViewModels
 
             IsCapturing = false;
             _captureState = CaptureState.NotCapturing;
-            HasUnsavedChanges = true;
+            UpdateUnsavedChanges();
             return true;
         }
 
@@ -824,7 +786,7 @@ namespace AppUI.ViewModels
             UpdateAllButtonText();
 
             IsCapturing = false;
-            HasUnsavedChanges = true;
+            UpdateUnsavedChanges();
             _captureState = CaptureState.NotCapturing;
             return true;
         }
@@ -860,10 +822,7 @@ namespace AppUI.ViewModels
                 );
                 if (setting != null)
                 {
-                    SetButtonIcon(
-                        item.Value,
-                        LoadedConfiguration.GamepadInputs[item.Key].GamepadInput.Value
-                    );
+                    SetButtonIcon(item.Value, setting.GamepadInput);
                 }
                 else
                 {
@@ -970,86 +929,152 @@ namespace AppUI.ViewModels
 
         internal void StartCapturingControllerInput(GameControl controlToCapture)
         {
-            IsCapturing = true;
-            _controlToCapture = controlToCapture;
-            _captureState = CaptureState.CaptureController;
-            PollForGamePadInput();
-        }
-
-        internal GameController ConnectedController { get; set; }
-
-        private Task PollForGamePadInput()
-        {
-            return Task.Factory.StartNew(() =>
+            try
             {
-                if (ConnectedController == null)
-                {
-                    ConnectedController = new GameController();
-                    ConnectedController.CreateDevice();
-                }
-
-                while (IsCapturing && _captureState == CaptureState.CaptureController)
-                {
-                    if (ConnectedController?.IsConnected == false)
-                    {
-                        Thread.Sleep(1000);
-                        ConnectedController?.CreateDevice();
-                        continue;
-                    }
-
-                    if (ConnectedController.ReadState() == null)
-                    {
-                        ConnectedController?.ReleaseDevice();
-                        continue;
-                    }
-
-                    GamePadButton? pressedButton = ConnectedController.GetPressedButton();
-                    if (pressedButton.HasValue)
-                    {
-                        if (ConnectedController.IsXInputDevice)
-                        {
-                            // convert game button press to the DInput equivalent
-                            pressedButton = GameController.GetXInputToDInputButton(
-                                pressedButton.Value
-                            );
-                        }
-
-                        if (
-                            pressedButton == GamePadButton.Button11
-                            || pressedButton == GamePadButton.Button12
-                        )
-                        {
-                            // ignore stick clicks for now (button 11/12 for DInput devices)
-                            continue;
-                        }
-
-                        // if the user disabled dpad overrides then don't capture those buttons
-                        if (!IsDpadSupportChecked && IsDpadButton(pressedButton.Value))
-                        {
-                            continue;
-                        }
-
-                        App.Current.Dispatcher.Invoke(() =>
-                        {
-                            SetControlIfCapturing(pressedButton.Value);
-                        });
-
-                        break;
-                    }
-                }
-            });
+                EnsureControllerMonitoring();
+                _controlToCapture = controlToCapture;
+                _captureState = CaptureState.CaptureController;
+                _waitForControllerRelease = true;
+                IsCapturing = true;
+                _controllerTimer.Interval = TimeSpan.FromMilliseconds(20);
+            }
+            catch (Exception e)
+            {
+                IsCapturing = false;
+                StopControllerMonitoring();
+                Logger.Error(e, "Could not initialize SDL controller input");
+                MessageDialogWindow.Show(
+                    e.Message,
+                    ResourceHelper.Get(StringKey.Controls),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+            }
         }
 
-        private bool IsDpadButton(GamePadButton button)
+        internal void StartControllerMonitoring()
         {
-            return button == GamePadButton.DPadUp
-                || button == GamePadButton.DPadDown
-                || button == GamePadButton.DPadLeft
-                || button == GamePadButton.DPadRight;
+            try
+            {
+                EnsureControllerMonitoring();
+            }
+            catch (Exception e)
+            {
+                StopControllerMonitoring();
+                Logger.Error(e, "Could not initialize SDL controller input");
+                MessageDialogWindow.Show(
+                    e.Message,
+                    ResourceHelper.Get(StringKey.Controls),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+            }
+        }
+
+        private void EnsureControllerMonitoring()
+        {
+            if (_controller != null)
+                return;
+            _controller = new GameController();
+            _controller.Initialize();
+            _controller.ReadPressedButton();
+            UpdateControllerState();
+            _controllerTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+            _controllerTimer.Tick += PollController;
+            _controllerTimer.Start();
+        }
+
+        internal void TestRumble()
+        {
+            try
+            {
+                _controller.ReadPressedButton();
+                UpdateControllerState();
+                _controller.TestRumble();
+            }
+            catch (Exception e)
+            {
+                Logger.Error(e, "Could not test controller rumble");
+                MessageDialogWindow.Show(
+                    $"{ResourceHelper.Get(StringKey.RumbleTestFailed)} {e.Message}",
+                    ResourceHelper.Get(StringKey.Controls),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+            }
+        }
+
+        private void PollController(object sender, EventArgs e)
+        {
+            try
+            {
+                GamePadButton? pressedButton = _controller.ReadPressedButton();
+                UpdateControllerState();
+                if (IsCapturing && _captureState == CaptureState.CaptureController)
+                {
+                    if (!pressedButton.HasValue)
+                        _waitForControllerRelease = false;
+                    else if (!_waitForControllerRelease)
+                        SetControlIfCapturing(pressedButton.Value);
+                }
+            }
+            catch (Exception ex)
+            {
+                IsCapturing = false;
+                _captureState = CaptureState.NotCapturing;
+                StopControllerMonitoring();
+                Logger.Error(ex, "Could not read SDL controller input");
+                MessageDialogWindow.Show(
+                    ex.Message,
+                    ResourceHelper.Get(StringKey.Controls),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+            }
+        }
+
+        internal void StopControllerMonitoring()
+        {
+            if (_controllerTimer != null)
+            {
+                _controllerTimer.Stop();
+                _controllerTimer.Tick -= PollController;
+                _controllerTimer = null;
+            }
+            _controller?.Dispose();
+            _controller = null;
+            CanTestRumble = false;
+            if (
+                _controllerType != SDL.GamepadType.Unknown
+                || _controllerGlyphVariant != ControllerGlyphVariant.Default
+            )
+            {
+                _controllerType = SDL.GamepadType.Unknown;
+                _controllerGlyphVariant = ControllerGlyphVariant.Default;
+                if (LoadedConfiguration != null)
+                    UpdateAllButtonIcons();
+            }
+        }
+
+        private void UpdateControllerState()
+        {
+            CanTestRumble = _controller.CanRumble;
+            SDL.GamepadType type = _controller.ControllerType;
+            ControllerGlyphVariant variant = _controller.GlyphVariant;
+            if (_controllerType != type || _controllerGlyphVariant != variant)
+            {
+                _controllerType = type;
+                _controllerGlyphVariant = variant;
+                if (LoadedConfiguration != null)
+                    UpdateAllButtonIcons();
+            }
         }
 
         internal void SaveNewCustomControl()
         {
+            if (!ValidateConfigurationForSave())
+                return;
+
             bool isValid = true;
             string title = ResourceHelper.Get(StringKey.SaveControlConfiguration);
             string prompt = ResourceHelper.Get(StringKey.SaveControlsPreset);
@@ -1124,11 +1149,22 @@ namespace AppUI.ViewModels
                     InGameConfigurationMap[_defaultControlNames[0]]
                 );
 
-                ControlMapper.CopyConfigurationFileAndSaveAsNew(
-                    pathToDefaultFile,
-                    $"{controlName}.cfg",
-                    LoadedConfiguration
-                );
+                if (
+                    !ControlMapper.CopyConfigurationFileAndSaveAsNew(
+                        pathToDefaultFile,
+                        $"{controlName}.cfg",
+                        LoadedConfiguration
+                    )
+                )
+                {
+                    MessageDialogWindow.Show(
+                        ResourceHelper.Get(StringKey.ControlPresetSaveFailed),
+                        ResourceHelper.Get(StringKey.SaveError),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error
+                    );
+                    return;
+                }
 
                 InitInGameConfigOptions();
                 SelectedGameConfigOption = controlName;
@@ -1137,7 +1173,12 @@ namespace AppUI.ViewModels
             catch (Exception e)
             {
                 Logger.Error(e);
-                //StatusMessage = $"{ResourceHelper.Get(StringKey.FailedToCreateCustomControls)}: {e.Message}";
+                MessageDialogWindow.Show(
+                    e.Message,
+                    ResourceHelper.Get(StringKey.SaveError),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
             }
         }
 
@@ -1217,182 +1258,73 @@ namespace AppUI.ViewModels
             return false;
         }
 
-        internal void SaveChangesToFile()
+        private bool ValidateConfigurationForSave()
         {
+            string warning = null;
+            if (
+                LoadedConfiguration.KeyboardInputs.Values.Any(input => input == null)
+                || LoadedConfiguration.GamepadInputs.Values.Any(input => input == null)
+            )
+                warning = ResourceHelper.Get(StringKey.IncompleteControlBindingsWarning);
+            else if (LoadedConfiguration.HasUnsupportedGamepadBindings())
+                warning = ResourceHelper.Get(StringKey.UnsupportedGamepadBindingsWarning);
+
+            if (warning == null)
+                return true;
+            MessageDialogWindow.Show(
+                warning,
+                ResourceHelper.Get(StringKey.SaveError),
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning
+            );
+            return false;
+        }
+
+        internal bool SaveChangesToFile()
+        {
+            if (!ValidateConfigurationForSave())
+                return false;
             try
             {
-                ControlMapper.SaveConfigurationToFile(
-                    Path.Combine(
-                        Sys.PathToControlsFolder,
-                        InGameConfigurationMap[SelectedGameConfigOption]
-                    ),
-                    LoadedConfiguration
+                string path = Path.Combine(
+                    Sys.PathToControlsFolder,
+                    InGameConfigurationMap[SelectedGameConfigOption]
                 );
-                HasUnsavedChanges = false;
+                if (!ControlMapper.SaveConfigurationToFile(path, LoadedConfiguration))
+                {
+                    MessageDialogWindow.Show(
+                        $"{ResourceHelper.Get(StringKey.InputCfgFileNotFoundAt)} {path}",
+                        ResourceHelper.Get(StringKey.SaveError),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error
+                    );
+                    return false;
+                }
+                RememberSavedConfiguration();
+                return true;
             }
             catch (Exception e)
             {
                 Logger.Error(e);
-                //StatusMessage = $"{ResourceHelper.Get(StringKey.FailedToDeleteCustomControls)}: {e.Message}";
+                MessageDialogWindow.Show(
+                    e.Message,
+                    ResourceHelper.Get(StringKey.SaveError),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
+                return false;
             }
         }
 
         private void SetButtonIcon(string propertyToUpdate, GamePadButton? newButton)
         {
-            Dictionary<GamePadButton, string> icons = new Dictionary<GamePadButton, string>()
-            {
-                {
-                    GamePadButton.Button1,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/Square_X.png"
-                },
-                {
-                    GamePadButton.Button2,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/Cross_A.png"
-                },
-                {
-                    GamePadButton.Button3,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/Circle_B.png"
-                },
-                {
-                    GamePadButton.Button4,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/Triangle_Y.png"
-                },
-                {
-                    GamePadButton.Button5,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/L1_LB.png"
-                },
-                {
-                    GamePadButton.Button6,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/R1_RB.png"
-                },
-                {
-                    GamePadButton.Button7,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/L2_LT.png"
-                },
-                {
-                    GamePadButton.Button8,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/R2_RT.png"
-                },
-                {
-                    GamePadButton.Button9,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/Share_Back.png"
-                },
-                {
-                    GamePadButton.Button10,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/Options_Start.png"
-                },
-                {
-                    GamePadButton.Button11,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XB_LS_Click.png"
-                },
-                {
-                    GamePadButton.Button12,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XB_RS_Click.png"
-                },
-                {
-                    GamePadButton.Button13,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/Home_Guide.png"
-                },
-                {
-                    GamePadButton.Button14,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/Unknown.png"
-                },
-                {
-                    GamePadButton.Up,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XB_LS_Up.png"
-                },
-                {
-                    GamePadButton.Down,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XB_LS_Down.png"
-                },
-                {
-                    GamePadButton.Left,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XB_LS_Left.png"
-                },
-                {
-                    GamePadButton.Right,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XB_LS_Right.png"
-                },
-                {
-                    GamePadButton.DPadUp,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XBOne_DPad_Up.png"
-                },
-                {
-                    GamePadButton.DPadDown,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XBOne_DPad_Down.png"
-                },
-                {
-                    GamePadButton.DPadLeft,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XBOne_DPad_Left.png"
-                },
-                {
-                    GamePadButton.DPadRight,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/XBOne_DPad_Right.png"
-                },
-            };
-
-            Dictionary<GamePadButton, string> directionalIcons = new Dictionary<
-                GamePadButton,
-                string
-            >()
-            {
-                {
-                    GamePadButton.Up,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/LS_DPad_Up.png"
-                },
-                {
-                    GamePadButton.Down,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/LS_DPad_Down.png"
-                },
-                {
-                    GamePadButton.Left,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/LS_DPad_Left.png"
-                },
-                {
-                    GamePadButton.Right,
-                    "/7th Heaven;component/Resources/Icons/PS_Xbox_Icons/LS_DPad_Right.png"
-                },
-            };
-
             PropertyInfo prop = this.GetType()
                 .GetProperty(propertyToUpdate, BindingFlags.Public | BindingFlags.Instance);
-            if (newButton == null)
-            {
-                prop.SetValue(this, null, null);
-                return;
-            }
-
-            GamePadButton button = newButton.Value;
-
-            if (
-                IsDpadSupportChecked
-                && (
-                    button == GamePadButton.Up
-                    || button == GamePadButton.Down
-                    || button == GamePadButton.Left
-                    || button == GamePadButton.Right
-                )
-            )
-            {
-                // check if dpad is binded to other controls; if not then display the image of the dpad/leftstick together
-                if (
-                    LoadedConfiguration.IsButtonBinded(GamePadButton.DPadUp)
-                    || LoadedConfiguration.IsButtonBinded(GamePadButton.DPadDown)
-                    || LoadedConfiguration.IsButtonBinded(GamePadButton.DPadLeft)
-                    || LoadedConfiguration.IsButtonBinded(GamePadButton.DPadRight)
-                )
-                {
-                    prop.SetValue(this, icons[button], null);
-                }
-                else
-                {
-                    prop.SetValue(this, directionalIcons[button], null);
-                }
-            }
-            else
-            {
-                prop.SetValue(this, icons[button], null);
-            }
+            prop.SetValue(
+                this,
+                ControllerGlyphs.GetDeviceIcon(_controllerType, _controllerGlyphVariant, newButton),
+                null
+            );
         }
 
         internal void LaunchControlPanelGameControllersWindow()
@@ -1404,112 +1336,6 @@ namespace AppUI.ViewModels
                     UseShellExecute = true,
                 }
             );
-        }
-
-        internal void TurnOffPs4Service()
-        {
-            DS4ControllerService.Instance.StopService();
-        }
-
-        internal void TurnOnPs4Service()
-        {
-            if (IsPs4SupportChecked)
-            {
-                if (!DS4ControllerService.IsScpDriverInstalled())
-                {
-                    // user must install the driver first before using ds4. prompt user driver will silently install then turn on
-                    var messageResult = MessageDialogWindow.Show(
-                        "The SCP Virtual Bus Driver is not installed. It is required to enable PS4 controller support.\n\nDo you want to install the driver?",
-                        "Missing Required Driver",
-                        MessageBoxButton.YesNo,
-                        MessageBoxImage.Question
-                    );
-
-                    if (messageResult.Result == MessageBoxResult.No)
-                    {
-                        IsPs4SupportChecked = false; // uncheck this since user does not have driver installed so it can't be supported
-                        return;
-                    }
-
-                    InstallDriverAsync()
-                        .ContinueWith(
-                            (result) =>
-                            {
-                                if (
-                                    IsPs4SupportChecked
-                                    && DS4ControllerService.IsScpDriverInstalled()
-                                )
-                                {
-                                    DS4ControllerService.Instance.StartService();
-                                }
-                            }
-                        );
-                    return;
-                }
-
-                // just turn on service if driver installed
-                DS4ControllerService.Instance.StartService();
-            }
-        }
-
-        /// <summary>
-        /// Run ScpDriver.exe on background task to install driver. Shows message and turns off ps4 controller support if fails.
-        /// </summary>
-        /// <returns></returns>
-        private Task InstallDriverAsync()
-        {
-            IsInstallingDriver = true;
-            return Task.Factory.StartNew(() =>
-            {
-                ProcessStartInfo startInfo = new ProcessStartInfo(Sys.PathToScpDriverExe, "si")
-                {
-                    UseShellExecute = true,
-                    Verb = "runas",
-                    WorkingDirectory = Sys.PathToVBusDriver, // ensure the working directory is where the .exe is located
-                };
-                Process.Start(startInfo);
-
-                // wait for the .exe driver install to finish
-                while (Process.GetProcessesByName("ScpDriver").Length > 0)
-                {
-                    Thread.Sleep(100);
-                }
-
-                // check for installation by looking at log file
-                bool installSuccess = false;
-
-                if (File.Exists(Path.Combine(Sys.PathToVBusDriver, "ScpDriver.log")))
-                {
-                    string logContents = File.ReadAllText(
-                        Path.Combine(Sys.PathToVBusDriver, "ScpDriver.log")
-                    );
-                    installSuccess = logContents.Contains("Install Succeeded");
-                }
-
-                // show message to user if issues with install or detecting
-                if (installSuccess && !DS4ControllerService.IsScpDriverInstalled())
-                {
-                    MessageDialogWindow.Show(
-                        "The SCP driver finished installing but could not be detected yet. Wait 5-10 seconds and try again (you may need to reboot for Windows to notice the driver.)",
-                        "Driver Installed",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning
-                    );
-                    IsPs4SupportChecked = false; // uncheck so user can toggle back on in a few seconds
-                }
-                else if (!installSuccess)
-                {
-                    MessageDialogWindow.Show(
-                        "The SCP driver failed to install.",
-                        "Install Failed",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning
-                    );
-                    IsPs4SupportChecked = false; // uncheck so user can toggle back on in a few seconds to try again
-                }
-
-                IsInstallingDriver = false;
-            });
         }
     }
 }

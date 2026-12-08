@@ -79,6 +79,16 @@ namespace AppUI.Windows
             this.Close();
         }
 
+        private void btnResetControls_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.ResetControls();
+        }
+
+        private void btnTestRumble_Click(object sender, RoutedEventArgs e)
+        {
+            ViewModel.TestRumble();
+        }
+
         private void btnSaveChanges_Click(object sender, RoutedEventArgs e)
         {
             if (!ViewModel.IsCustomConfigOptionSelected)
@@ -87,11 +97,11 @@ namespace AppUI.Windows
             }
             else
             {
-                ViewModel.SaveChangesToFile();
-                MessageDialogWindow.Show(
-                    "In-Game Controls have been successfully updated",
-                    "Controls Saved"
-                );
+                if (ViewModel.SaveChangesToFile())
+                    MessageDialogWindow.Show(
+                        "In-Game Controls have been successfully updated",
+                        "Controls Saved"
+                    );
             }
         }
 
@@ -278,18 +288,20 @@ namespace AppUI.Windows
 
         private void windowControls_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            ViewModel.ConnectedController?.ReleaseDevice();
+            ViewModel.StopControllerMonitoring();
         }
 
         private void windowControls_Loaded(object sender, RoutedEventArgs e)
         {
+            ViewModel.StartControllerMonitoring();
             ResizeWindowToFitContent();
         }
 
         private void ResizeWindowToFitContent()
         {
             double padding = 5;
-            double newWidth = gridMain.ActualWidth + padding;
+            gridMain.Measure(new Size(double.PositiveInfinity, gridMain.ActualHeight));
+            double newWidth = Math.Max(gridMain.ActualWidth, gridMain.DesiredSize.Width) + padding;
 
             if (newWidth > this.Width)
             {

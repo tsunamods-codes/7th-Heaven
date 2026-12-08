@@ -1264,10 +1264,16 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="RightLabel">[DESTRA]</system:String>
 
   <system:String x:Key="Presets">Preset:</system:String>
-  <system:String x:Key="EnablePS4ControllerSupport"
-    >Abilita Supporto per Controller PS4</system:String>
-  <system:String x:Key="PS4ControllerSupportTooltip"
-    >Consente di usare un controller PS4 per giocare (i driver SCP devono essere già presenti)</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Questo preset usa vecchie assegnazioni della croce direzionale o il pulsante 14, che FFNx non supporta. Riassegna questi comandi e salva il preset. La croce direzionale e la levetta sinistra condividono le stesse assegnazioni di direzione.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Assegna un tasto della tastiera e un input del controller a ogni comando prima di salvare.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >Impossibile salvare il preset dei comandi. Verifica che il preset di origine esista e che il nuovo nome non sia già in uso.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Annulla le modifiche non salvate e ripristina i comandi salvati del preset selezionato.</system:String>
+  <system:String x:Key="TestRumble">Prova vibrazione</system:String>
+  <system:String x:Key="RumbleTestFailed">Impossibile provare la vibrazione del controller.</system:String>
   <system:String x:Key="SaveChangesTooltip">Salva cambiamenti.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow">Apri Finestra Controlli di Gioco</system:String>
@@ -1275,7 +1281,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ControlsTooltip"
     >Imposta i comandi di gioco da tastiera e gamepad. Clicca sull'icona di salvataggio per salvare la mappatura dei comandi con nome.</system:String>
 
-  <system:String x:Key="StartingPS4ControllerService">Avvio Servizio Gamepad PS4 ...</system:String>
   <system:String x:Key="RetryInstallTooltip">Riprovo ad Installare la Mod</system:String>
 
   <system:String x:Key="MovieImporter">Importa Filmati...</system:String>
@@ -1284,11 +1289,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     xml:space="preserve">Filmati già importati!</system:String>
 
   <system:String x:Key="ImportMoviesFromDisc">Importa Filmati da Disco</system:String>
-
-  <system:String x:Key="EnableTriggerDpadSupport"
-    >Emula il DPad su dispositivi DInput.</system:String>
-  <system:String x:Key="TriggerDpadSupportTooltip"
-    >Emula il DPad in-gioco inviando i corrispondenti input da tastiera. (Disattivare se si usa un controller XInput.)</system:String>
 
   <system:String x:Key="LoadingDevices">Caricamento Dispositivi ...</system:String>
 
@@ -1309,8 +1309,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Impossibile trovare il file da rinominare: {0} ...</system:String>
   <system:String x:Key="EncodingNewLGPFiles">Codifico i nuovi file .lgp ...</system:String>
   <system:String x:Key="DeletingTemporaryFiles">Cancello i file temporanei ...</system:String>
-  <system:String x:Key="BeginningToPollForGamePadInput"
-    >Inizio a raccogliere informazioni per l'input da gamepad ...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy"
     >Impossibile trovare il file da copiare: {0} ...</system:String>
   <system:String x:Key="AnErrorOccurredStartingULGP"

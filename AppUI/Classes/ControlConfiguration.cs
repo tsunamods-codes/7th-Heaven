@@ -29,15 +29,14 @@ namespace AppUI.Classes
             }
         }
 
-        internal bool IsButtonBinded(GamePadButton button)
+        internal bool HasUnsupportedGamepadBindings()
         {
-            if (GamepadInputs == null || GamepadInputs?.Count == 0)
-            {
-                return false;
-            }
-
-            return GamepadInputs.Values.Any(c =>
-                c != null && c.GamepadInput.HasValue && c.GamepadInput.Value == button
+            return GamepadInputs.Values.Any(input =>
+                input?.GamepadInput == GamePadButton.DPadUp
+                || input?.GamepadInput == GamePadButton.DPadDown
+                || input?.GamepadInput == GamePadButton.DPadLeft
+                || input?.GamepadInput == GamePadButton.DPadRight
+                || input?.GamepadInput == GamePadButton.Button14
             );
         }
 

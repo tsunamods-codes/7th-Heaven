@@ -1285,9 +1285,16 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="RightLabel">[DERECHA]</system:String>
 
   <system:String x:Key="Presets">Ajustes preestablecidos:</system:String>
-  <system:String x:Key="EnablePS4ControllerSupport">Activar Driver XInput de PS4</system:String>
-  <system:String x:Key="PS4ControllerSupportTooltip"
-    >Permite usar un mando de PS4 con el juego como un dispositivo XInput y controlar el ratón con el panel táctil (debe estar instalado el driver SCP)</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Este ajuste preestablecido usa asignaciones antiguas de la cruceta o el botón 14, que FFNx no admite. Vuelve a asignar esos controles y guarda el ajuste. La cruceta y el joystick izquierdo comparten las mismas asignaciones de dirección.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Asigna una tecla y una entrada del mando a cada control antes de guardar.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >No se ha podido guardar el ajuste de controles. Comprueba que exista el ajuste de origen y que el nuevo nombre no esté en uso.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Descarta los cambios sin guardar y restaura los controles guardados del ajuste seleccionado.</system:String>
+  <system:String x:Key="TestRumble">Probar vibración</system:String>
+  <system:String x:Key="RumbleTestFailed">No se ha podido probar la vibración del mando.</system:String>
   <system:String x:Key="SaveChangesTooltip">Guardar los cambios de los controles.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow"
@@ -1296,8 +1303,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ControlsTooltip"
     >Ajusta los controles del teclado o del mando dentro del juego. Haz clic en el icono de guardar para aplicar el mapeado de controles de arriba como una configuración personalizada.</system:String>
 
-  <system:String x:Key="StartingPS4ControllerService"
-    >Iniciando el servicio para los Mandos de PS4 ...</system:String>
   <system:String x:Key="RetryInstallTooltip">Reinstalar el Mod otra vez</system:String>
 
   <system:String x:Key="MovieImporter">Importar cinemáticas...</system:String>
@@ -1306,11 +1311,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     xml:space="preserve">¡Ya se han importado todas las cinemáticas!</system:String>
 
   <system:String x:Key="ImportMoviesFromDisc">Importar cinemáticas desde el disco</system:String>
-
-  <system:String x:Key="EnableTriggerDpadSupport"
-    >Emular la cruceta en Dispositivos DInput</system:String>
-  <system:String x:Key="TriggerDpadSupportTooltip"
-    >Emula la cruceta dentro del juego enviando la tecla correspondiente del teclado. (Desactivar si se usa un mando con XInput)</system:String>
 
   <system:String x:Key="LoadingDevices">Cargando dispositivos ...</system:String>
 
@@ -1333,8 +1333,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Codificando los nuevos archivos .lgp ...</system:String>
   <system:String x:Key="DeletingTemporaryFiles"
     >Eliminando los archivos temporales ...</system:String>
-  <system:String x:Key="BeginningToPollForGamePadInput"
-    >Esperando respuesta del Gamepad ...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy"
     >No se ha podido encontrar el archivo a copiar: {0} ...</system:String>
   <system:String x:Key="AnErrorOccurredStartingULGP"

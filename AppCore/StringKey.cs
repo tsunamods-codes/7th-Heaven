@@ -256,8 +256,7 @@
         FailedToStartAdditionalProgram,
         EncodingNewLGPFiles,
         DeletingTemporaryFiles,
-        BeginningToPollForGamePadInput,
-        ErrorOnlyEnglishLanguageSupported,
+        ErrorOnlyEnglishLanguageSupported = 251, // Preserve values after removing an obsolete key.
         VerifyingGameIsMaxInstall,
         YourFf7InstallationFolderIsMissingCriticalFiles,
         CreatingMissingRequiredDirectories,
@@ -547,8 +546,7 @@
         DPadLeft,
         DPadRight,
         Italian,
-        StartingPS4ControllerService,
-        AllMovieFilesAlreadyImported,
+        AllMovieFilesAlreadyImported = 539, // Preserve values after removing an obsolete key.
         LoadingDevices,
         Button11,
         Button12,
@@ -572,5 +570,9 @@
         GameLanguageGerman,
         GameLanguageSpanish,
         GameLanguageJapanese,
+        UnsupportedGamepadBindingsWarning,
+        IncompleteControlBindingsWarning,
+        ControlPresetSaveFailed,
+        RumbleTestFailed,
     }
 }

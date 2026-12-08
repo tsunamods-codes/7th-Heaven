@@ -1166,16 +1166,22 @@
   <system:String x:Key="RightLabel">[右 - RIGHT]</system:String>
 
   <system:String x:Key="Presets">按键预设:</system:String>
-  <system:String x:Key="EnablePS4ControllerSupport">启用PS4 XInput驱动</system:String>
-  <system:String x:Key="PS4ControllerSupportTooltip"
-    >允许使用PS4手柄作为XInput设备，并通过触摸板控制鼠标 (需要安装SCP驱动)</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >此预设使用了旧版方向键绑定或按钮 14，FFNx 不支持这些设置。请重新绑定这些操作并保存预设。方向键和左摇杆共用相同的方向绑定。</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >保存前，请为每个操作分别指定一个键盘按键和一个手柄输入。</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >无法保存控制预设。请检查源预设是否存在，并确认新名称尚未被使用。</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >放弃未保存的更改，并恢复所选预设中已保存的控制设置。</system:String>
+  <system:String x:Key="TestRumble">测试震动</system:String>
+  <system:String x:Key="RumbleTestFailed">无法测试控制器震动。</system:String>
   <system:String x:Key="SaveChangesTooltip">保存控制器设置</system:String>
 
   <system:String x:Key="OpenGameControllersWindow">打开游戏控制器窗口</system:String>
 
   <system:String x:Key="ControlsTooltip">选择一个预设，然后点击“关闭”即可。</system:String>
 
-  <system:String x:Key="StartingPS4ControllerService">启动PS4手柄服务 ...</system:String>
   <system:String x:Key="RetryInstallTooltip">重新尝试安装模组</system:String>
 
   <system:String x:Key="MovieImporter">过场动画导入工具...</system:String>
@@ -1184,10 +1190,6 @@
     xml:space="preserve">所有过场动画都已经导入！</system:String>
 
   <system:String x:Key="ImportMoviesFromDisc">从光盘导入 movies文件夹里的过场动画</system:String>
-
-  <system:String x:Key="EnableTriggerDpadSupport">模拟DInput设备的方向键</system:String>
-  <system:String x:Key="TriggerDpadSupportTooltip"
-    >使用键盘来模拟游戏内的方向键 (如果你使用 XInput 手柄，则不要选择此项)</system:String>
 
   <system:String x:Key="LoadingDevices">加载设备 ...</system:String>
 
@@ -1206,7 +1208,6 @@
   <system:String x:Key="CouldNotFindFileToRename">无法找到要重命名的文件: {0} ...</system:String>
   <system:String x:Key="EncodingNewLGPFiles">正在为新的.lgp文件进行编码 ...</system:String>
   <system:String x:Key="DeletingTemporaryFiles">删除临时文件 ...</system:String>
-  <system:String x:Key="BeginningToPollForGamePadInput">开始加载游戏手柄映射设置 ...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy">无法找到要复制的文件: {0} ...</system:String>
   <system:String x:Key="AnErrorOccurredStartingULGP">启动 ulgp.exe 时出现错误</system:String>
   <system:String x:Key="ForceMinimizingProgram">强制最小化程序 ...</system:String>

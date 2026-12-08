@@ -1286,9 +1286,16 @@
   <system:String x:Key="RightLabel">移動：右</system:String>
 
   <system:String x:Key="Presets">プリセット：</system:String>
-  <system:String x:Key="EnablePS4ControllerSupport">PS4用XInputドライバーを有効化</system:String>
-  <system:String x:Key="PS4ControllerSupportTooltip"
-    >PS4コントローラーをXInputデバイスとして使用し、コントローラーのタッチパッドでマウスを操作できるようにします。注意：SCPドライバーのインストールが必要です</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >このプリセットには、FFNxがサポートしていない旧式の十字キー割り当てまたはボタン14が含まれています。これらの操作を再割り当てして、プリセットを保存してください。十字キーと左スティックは同じ方向割り当てを共有します。</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >保存する前に、すべての操作にキーボードのキーとコントローラーの入力をそれぞれ割り当ててください。</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >コントロールのプリセットを保存できませんでした。元のプリセットが存在し、新しい名前が使用されていないことを確認してください。</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >未保存の変更を破棄し、選択したプリセットに保存されている操作設定を復元します。</system:String>
+  <system:String x:Key="TestRumble">振動テスト</system:String>
+  <system:String x:Key="RumbleTestFailed">コントローラーの振動をテストできませんでした。</system:String>
   <system:String x:Key="SaveChangesTooltip">コントロール設定への変更を保存します</system:String>
 
   <system:String x:Key="OpenGameControllersWindow"
@@ -1297,8 +1304,6 @@
   <system:String x:Key="ControlsTooltip"
     >ゲーム内のキーボードとゲームパッドのコントロール設定を行います。保存アイコンをクリックすると、上記のキーバインドをカスタム設定として保存できます</system:String>
 
-  <system:String x:Key="StartingPS4ControllerService"
-    >PS4コントローラーのサービスを起動中…</system:String>
   <system:String x:Key="RetryInstallTooltip">MODのインストールを再試行</system:String>
 
   <system:String x:Key="MovieImporter">ムービーインポーター</system:String>
@@ -1307,11 +1312,6 @@
     xml:space="preserve">すべてのムービーはすでにインポートされています！</system:String>
 
   <system:String x:Key="ImportMoviesFromDisc">ディスクからムービーをインポート</system:String>
-
-  <system:String x:Key="EnableTriggerDpadSupport"
-    >DInputデバイスで十字キーをエミュレートする</system:String>
-  <system:String x:Key="TriggerDpadSupportTooltip"
-    >対応するキーボードキーを送信して、ゲーム内で 十字キーをエミュレートします。XInputコントローラーを使用している場合は無効にしてください</system:String>
 
   <system:String x:Key="LoadingDevices">デバイスを読み込み中…</system:String>
 
@@ -1331,8 +1331,6 @@
     >名前を変更するファイルが見つかりません：{0}</system:String>
   <system:String x:Key="EncodingNewLGPFiles">新しい.lgpファイルをエンコード中…</system:String>
   <system:String x:Key="DeletingTemporaryFiles">一時ファイルを削除中…</system:String>
-  <system:String x:Key="BeginningToPollForGamePadInput"
-    >ゲームパッド入力の監視を開始中…</system:String>
   <system:String x:Key="CouldNotFindFileToCopy"
     >コピーするファイルが見つかりません：{0} </system:String>
   <system:String x:Key="AnErrorOccurredStartingULGP"

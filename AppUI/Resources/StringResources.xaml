@@ -1242,9 +1242,16 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="RightLabel">[RIGHT]</system:String>
 
   <system:String x:Key="Presets">Presets:</system:String>
-  <system:String x:Key="EnablePS4ControllerSupport">Enable PS4 XInput Driver</system:String>
-  <system:String x:Key="PS4ControllerSupportTooltip"
-    >Allows to use a PS4 controller with the game as an XInput device and control the mouse with the controller touchpad (SCP driver must be installed)</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >This preset uses legacy D-pad bindings or Button 14, which FFNx does not support. Remap those controls and save the preset. The D-pad and left stick share the same directional bindings.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Assign a keyboard key and controller input to every control before saving.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >The control preset could not be saved. Check that the source preset exists and the new name is unused.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Discard unsaved changes and restore the selected preset's saved controls.</system:String>
+  <system:String x:Key="TestRumble">Test Rumble</system:String>
+  <system:String x:Key="RumbleTestFailed">Could not test controller rumble.</system:String>
   <system:String x:Key="SaveChangesTooltip">Save changes to controls.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow">Open Game Controllers Window</system:String>
@@ -1252,8 +1259,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ControlsTooltip"
     >Sets your in-game keyboard and gamepad controls. Click save icon to save the above control mappings as a custom configuration.</system:String>
 
-  <system:String x:Key="StartingPS4ControllerService"
-    >Starting PS4 Controller Service ...</system:String>
   <system:String x:Key="RetryInstallTooltip">Retry Installing Mod</system:String>
 
   <system:String x:Key="MovieImporter">Movie Importer...</system:String>
@@ -1262,10 +1267,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     xml:space="preserve">All movies already imported!</system:String>
 
   <system:String x:Key="ImportMoviesFromDisc">Import Movies From Disc</system:String>
-
-  <system:String x:Key="EnableTriggerDpadSupport">Emulate Dpad on DInput Devices</system:String>
-  <system:String x:Key="TriggerDpadSupportTooltip"
-    >Emulates DPad in-game by sending the corresponding keyboard key. (Disable if using an XInput controller)</system:String>
 
   <system:String x:Key="LoadingDevices">Loading Devices ...</system:String>
 
@@ -1286,8 +1287,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Could not find file to rename: {0} ...</system:String>
   <system:String x:Key="EncodingNewLGPFiles">Encoding new .lgp files ...</system:String>
   <system:String x:Key="DeletingTemporaryFiles">Deleting temporary files ...</system:String>
-  <system:String x:Key="BeginningToPollForGamePadInput"
-    >Beginning to poll for gamepad input ...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy">Could not find file to copy: {0} ...</system:String>
   <system:String x:Key="AnErrorOccurredStartingULGP"
     >An error occurred starting ulgp.exe</system:String>

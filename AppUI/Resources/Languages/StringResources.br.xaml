@@ -1260,10 +1260,16 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="RightLabel">[DIREITA]</system:String>
 
   <system:String x:Key="Presets">Predefinições:</system:String>
-  <system:String x:Key="EnablePS4ControllerSupport"
-    >Habilitar Suporte para Controle de PS4</system:String>
-  <system:String x:Key="PS4ControllerSupportTooltip"
-    >Permite usar um controle de PS4 com o jogo (driver SCP deve estar instalado)</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Esta predefinição usa atribuições antigas do direcional ou o Botão 14, que não são suportados pelo FFNx. Reatribua esses controles e salve a predefinição. O direcional e o analógico esquerdo compartilham as mesmas atribuições de direção.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Atribua uma tecla do teclado e uma entrada do controle a cada comando antes de salvar.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >Não foi possível salvar a predefinição de controles. Verifique se a predefinição de origem existe e se o novo nome não está em uso.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Descarte as alterações não salvas e restaure os controles salvos da predefinição selecionada.</system:String>
+  <system:String x:Key="TestRumble">Testar vibração</system:String>
+  <system:String x:Key="RumbleTestFailed">Não foi possível testar a vibração do controle.</system:String>
   <system:String x:Key="SaveChangesTooltip">Salvas alterações aos controles.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow">Abrir Tela de Controles de Jogo</system:String>
@@ -1271,8 +1277,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ControlsTooltip"
     >Configura seus controles de teclado e gamepad do jogo. Clique no ícone de salvar para salvar os mapeamentos de controle acima como uma configuração personalizada.</system:String>
 
-  <system:String x:Key="StartingPS4ControllerService"
-    >Inicializando Serviço de Controle de PS4 ...</system:String>
   <system:String x:Key="RetryInstallTooltip">Tentar Instalar Mod Novamente</system:String>
 
   <system:String x:Key="MovieImporter">Importador de Filmes...</system:String>
@@ -1281,11 +1285,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     xml:space="preserve">Todos os filmes já importados!</system:String>
 
   <system:String x:Key="ImportMoviesFromDisc">Importar Filmes do Disco</system:String>
-
-  <system:String x:Key="EnableTriggerDpadSupport"
-    >Habilitar Suporte para DPad e Gatilhos</system:String>
-  <system:String x:Key="TriggerDpadSupportTooltip"
-    >Habilitar suporte para DPad e gatilhos no jogo. (Desabilite caso use uma ferramente de mapeamento de terceiros)</system:String>
 
   <system:String x:Key="LoadingDevices">Carregando Aparelhos ...</system:String>
 
@@ -1306,8 +1305,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Não foi possível encontrar arquivo para renomear: {0} ...</system:String>
   <system:String x:Key="EncodingNewLGPFiles">Codificando novos arquivos .lgp ...</system:String>
   <system:String x:Key="DeletingTemporaryFiles">Deletando arquivos temporários ...</system:String>
-  <system:String x:Key="BeginningToPollForGamePadInput"
-    >Começando a aguardar por informações do controle ...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy"
     >Não foi possível encontrar arquivo para renomear: {0} ...</system:String>
   <system:String x:Key="AnErrorOccurredStartingULGP"

@@ -1299,10 +1299,16 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="RightLabel">[ΔΕΞΙΑ]</system:String>
 
   <system:String x:Key="Presets">Προεπιλογές:</system:String>
-  <system:String x:Key="EnablePS4ControllerSupport"
-    >Ενεργοποίηση υποστήριξης χειριστηρίου PS4</system:String>
-  <system:String x:Key="PS4ControllerSupportTooltip"
-    >Επιτρέπει τη χρήση ενός χειριστηρίου PS4 με το παιχνίδι (πρέπει να είναι εγκατεστημένο το πρόγραμμα οδήγησης SCP)</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Αυτή η προεπιλογή χρησιμοποιεί παλιές αντιστοιχίσεις του σταυρού κατεύθυνσης ή το κουμπί 14, τα οποία δεν υποστηρίζονται από το FFNx. Αντιστοιχίστε ξανά αυτές τις εντολές και αποθηκεύστε την προεπιλογή. Ο σταυρός κατεύθυνσης και ο αριστερός μοχλός μοιράζονται τις ίδιες αντιστοιχίσεις κατεύθυνσης.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Αντιστοιχίστε ένα πλήκτρο πληκτρολογίου και μια είσοδο χειριστηρίου σε κάθε εντολή πριν από την αποθήκευση.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >Δεν ήταν δυνατή η αποθήκευση της προεπιλογής χειρισμού. Ελέγξτε ότι η αρχική προεπιλογή υπάρχει και ότι το νέο όνομα δεν χρησιμοποιείται ήδη.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Απορρίψτε τις μη αποθηκευμένες αλλαγές και επαναφέρετε τις αποθηκευμένες ρυθμίσεις χειρισμού της επιλεγμένης προεπιλογής.</system:String>
+  <system:String x:Key="TestRumble">Δοκιμή δόνησης</system:String>
+  <system:String x:Key="RumbleTestFailed">Δεν ήταν δυνατή η δοκιμή δόνησης του χειριστηρίου.</system:String>
   <system:String x:Key="SaveChangesTooltip">Αποθήκευση αλλαγών στα στοιχεία ελέγχου.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow"
@@ -1311,8 +1317,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ControlsTooltip"
     >Καθορίζει τα πλήκτρα στο πληκτρολόγιο εντός παιχνιδιού και στο χειριστήριο. Κάντε κλικ στο κουμπί αποθήκευσης για να αποθηκεύσετε τις παραπάνω αντιστοιχίσεις ελέγχου ως την προσαρμοσμένη διαμόρφωση.</system:String>
 
-  <system:String x:Key="StartingPS4ControllerService"
-    >Εκκίνηση Υπηρεσίας Χειριστηρίου PS4...</system:String>
   <system:String x:Key="RetryInstallTooltip">Επανάληψη Εγκατάστασης Mod</system:String>
 
   <system:String x:Key="MovieImporter">Πρόγραμμα Εισαγωγής Ταινίας...</system:String>
@@ -1321,11 +1325,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     xml:space="preserve">Όλες οι ταινίες έχουν ήδη εισαχθεί!</system:String>
 
   <system:String x:Key="ImportMoviesFromDisc">Εισαγωγή Ταινιών από Δίσκο</system:String>
-
-  <system:String x:Key="EnableTriggerDpadSupport"
-    >Ενεργοποίηση Υποστήριξης DPad and Σκανδάλης</system:String>
-  <system:String x:Key="TriggerDpadSupportTooltip"
-    >Ενεργοποιεί την υποστήριξη DPad και σκανδάλης εντός του παιχνιδιού. (Απενεργοποίηση εάν χρησιμοποιείτε εργαλείο χαρτογράφησης τρίτου μέρους)</system:String>
 
   <system:String x:Key="LoadingDevices">Φόρτωση Συσκευών ...</system:String>
 
@@ -1346,8 +1345,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Δεν ήταν δυνατή η εύρεση αρχείου για μετονομασία: {0} ...</system:String>
   <system:String x:Key="EncodingNewLGPFiles">Κωδικοποίηση νέων αρχείων .lgp ...</system:String>
   <system:String x:Key="DeletingTemporaryFiles">Διαγραφή προσωρινών αρχείων ...</system:String>
-  <system:String x:Key="BeginningToPollForGamePadInput"
-    >Έναρξη ψηφοφορίας για είσοδο ελεγκτή ...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy"
     >Δεν ήταν δυνατή η εύρεση αρχείου για αντιγραφή: {0} ...</system:String>
   <system:String x:Key="AnErrorOccurredStartingULGP"

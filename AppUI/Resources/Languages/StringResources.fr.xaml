@@ -1278,10 +1278,16 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="RightLabel">[DROITE]</system:String>
 
   <system:String x:Key="Presets">Préréglages :</system:String>
-  <system:String x:Key="EnablePS4ControllerSupport"
-    >Activer le support des manettes PS4</system:String>
-  <system:String x:Key="PS4ControllerSupportTooltip"
-    >Permet d'utiliser une manette PS4 avec le jeu (le pilote SCP doit être installé)</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Ce préréglage utilise d'anciennes affectations de la croix directionnelle ou le bouton 14, que FFNx ne prend pas en charge. Réaffectez ces commandes et enregistrez le préréglage. La croix directionnelle et le stick gauche partagent les mêmes affectations directionnelles.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Attribuez une touche du clavier et une entrée de manette à chaque commande avant d'enregistrer.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >Le préréglage des commandes n'a pas pu être enregistré. Vérifiez que le préréglage source existe et que le nouveau nom n'est pas déjà utilisé.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Annulez les modifications non enregistrées et restaurez les commandes enregistrées du préréglage sélectionné.</system:String>
+  <system:String x:Key="TestRumble">Tester les vibrations</system:String>
+  <system:String x:Key="RumbleTestFailed">Impossible de tester les vibrations de la manette.</system:String>
   <system:String x:Key="SaveChangesTooltip"
     >Enregistrer les modifications apportées aux contrôles.</system:String>
 
@@ -1291,8 +1297,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ControlsTooltip"
     >Permet de régler les commandes du clavier et de la manette de jeu dans le jeu. Cliquez sur l'icône de sauvegarde pour enregistrer les réglages des contrôles ci-dessus en tant que configuration personnalisée.</system:String>
 
-  <system:String x:Key="StartingPS4ControllerService"
-    >Lancement du service du pilote pour les manettes PS4...</system:String>
   <system:String x:Key="RetryInstallTooltip">Réessayer d'installer le mod</system:String>
 
   <system:String x:Key="MovieImporter">Import des cinématiques...</system:String>
@@ -1302,11 +1306,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
 
   <system:String x:Key="ImportMoviesFromDisc"
     >Importer les cinématiques à partir d'un CD</system:String>
-
-  <system:String x:Key="EnableTriggerDpadSupport"
-    >Émuler la croix directionnelle avec le clavier</system:String>
-  <system:String x:Key="TriggerDpadSupportTooltip"
-    >Émule le croix directionnelle et le joystick en jeu via les touches du clavier. (à désactiver si vous utilisez un logiciel d'émulation tiers)</system:String>
 
   <system:String x:Key="LoadingDevices">Lecteurs disque...</system:String>
 
@@ -1328,8 +1327,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="EncodingNewLGPFiles">Encodage des nouveaux fichiers .lgp...</system:String>
   <system:String x:Key="DeletingTemporaryFiles"
     >Suppression des fichiers temporaires...</system:String>
-  <system:String x:Key="BeginningToPollForGamePadInput"
-    >En attente d'une entrée de la manette...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy"
     >Impossible de trouver le fichier a copier: {0} ...</system:String>
   <system:String x:Key="AnErrorOccurredStartingULGP"

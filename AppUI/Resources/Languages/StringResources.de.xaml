@@ -1284,9 +1284,16 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="RightLabel">[RECHTS]</system:String>
 
   <system:String x:Key="Presets">Voreinstellungen:</system:String>
-  <system:String x:Key="EnablePS4ControllerSupport">PS4 mit XInput</system:String>
-  <system:String x:Key="PS4ControllerSupportTooltip"
-    >Ermöglicht die Verwendung eines PS4-Controllers als XInput-Gerät und die Steuerung der Maus mit dem Controller-Touchpad im Spiel (SCP-Treiber muss installiert sein).</system:String>
+  <system:String x:Key="UnsupportedGamepadBindingsWarning"
+    >Diese Voreinstellung verwendet alte Steuerkreuzbelegungen oder Taste 14, die von FFNx nicht unterstützt werden. Belegen Sie diese Steuerungen neu und speichern Sie die Voreinstellung. Das Steuerkreuz und der linke Stick teilen sich dieselben Richtungsbelegungen.</system:String>
+  <system:String x:Key="IncompleteControlBindingsWarning"
+    >Weisen Sie vor dem Speichern jeder Steuerung eine Tastaturtaste und eine Controller-Eingabe zu.</system:String>
+  <system:String x:Key="ControlPresetSaveFailed"
+    >Die Steuerungsvoreinstellung konnte nicht gespeichert werden. Prüfen Sie, ob die Ausgangsvoreinstellung existiert und der neue Name noch nicht verwendet wird.</system:String>
+  <system:String x:Key="ResetControlChangesTooltip"
+    >Verwerfen Sie ungespeicherte Änderungen und stellen Sie die gespeicherte Steuerung der ausgewählten Voreinstellung wieder her.</system:String>
+  <system:String x:Key="TestRumble">Vibration testen</system:String>
+  <system:String x:Key="RumbleTestFailed">Die Vibration des Controllers konnte nicht getestet werden.</system:String>
   <system:String x:Key="SaveChangesTooltip">Steuerung speichern.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow"
@@ -1295,8 +1302,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ControlsTooltip"
     >Legt Ihre Tastatur- und Gamepad-Steuerung im Spiel fest. Klicken Sie auf das Symbol "Speichern", um die oben genannten Steuerungszuordnungen als benutzerdefinierte Konfiguration zu speichern.</system:String>
 
-  <system:String x:Key="StartingPS4ControllerService"
-    >Starte den Dienst für PS4-Controller...</system:String>
   <system:String x:Key="RetryInstallTooltip">Mod-Installation wiederholen</system:String>
 
   <system:String x:Key="MovieImporter">Videos importieren...</system:String>
@@ -1305,10 +1310,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     xml:space="preserve">Es wurden bereits alle Videos der Spiele-Disc importiert!</system:String>
 
   <system:String x:Key="ImportMoviesFromDisc">Videos importieren</system:String>
-
-  <system:String x:Key="EnableTriggerDpadSupport">Dpad mit DInput</system:String>
-  <system:String x:Key="TriggerDpadSupportTooltip"
-    >Emuliert ein Dpad im Spiel durch Senden der entsprechenden Tastaturtasten. Deaktivieren Sie diese Funktion, wenn Sie einen XInput-Controller oder ein externes Tool wie "JoyToKey" verwenden.</system:String>
 
   <system:String x:Key="LoadingDevices">Lade Geräte...</system:String>
 
@@ -1329,8 +1330,6 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Datei zum Umbenennen konnte nicht gefunden werden: {0}...</system:String>
   <system:String x:Key="EncodingNewLGPFiles">Erstelle neue .lgp-Dateien...</system:String>
   <system:String x:Key="DeletingTemporaryFiles">Lösche temporäre Dateien...</system:String>
-  <system:String x:Key="BeginningToPollForGamePadInput"
-    >Beginne mit der Abfrage nach Gamepadeingaben...</system:String>
   <system:String x:Key="CouldNotFindFileToCopy"
     >Datei zum Kopieren konnte nicht gefunden werden: {0}...</system:String>
   <system:String x:Key="AnErrorOccurredStartingULGP"

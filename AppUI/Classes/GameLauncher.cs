@@ -58,8 +58,6 @@ namespace AppUI.Classes
         private Dictionary<AppWrapper.ProgramInfo, Process> _sideLoadProcesses =
             new Dictionary<AppWrapper.ProgramInfo, Process>();
 
-        private ControllerInterceptor _controllerInterceptor;
-
         public delegate void OnProgressChanged(string message);
         public event OnProgressChanged ProgressChanged;
 
@@ -674,43 +672,6 @@ namespace AppUI.Classes
                 didDisableReunion = true;
             }
 
-            //
-            // Initialize the controller input interceptor
-            //
-            try
-            {
-                if (Sys.Settings.GameLaunchSettings.EnableGamepadPolling)
-                {
-                    Instance.RaiseProgressChanged(
-                        ResourceHelper.Get(StringKey.BeginningToPollForGamePadInput)
-                    );
-
-                    if (Instance._controllerInterceptor == null)
-                    {
-                        Instance._controllerInterceptor = new ControllerInterceptor();
-                    }
-
-                    await Instance
-                        ._controllerInterceptor.PollForGamepadInput()
-                        .ContinueWith(
-                            (result) =>
-                            {
-                                if (result.IsFaulted)
-                                {
-                                    Logger.Error(result.Exception);
-                                }
-                            }
-                        );
-                }
-            }
-            catch (Exception e)
-            {
-                Instance.RaiseProgressChanged(
-                    $"\t{ResourceHelper.Get(StringKey.ReceivedUnknownError)}: {e.Message} ...",
-                    NLog.LogLevel.Warn
-                );
-            }
-
             LaunchGame:
             // start FF7 proc as normal and return true when running the game as vanilla
             if (runAsVanilla)
@@ -865,12 +826,6 @@ namespace AppUI.Classes
                 );
                 ff7Proc.Exited += (o, e) =>
                 {
-                    if (!IsFF7Running() && Instance._controllerInterceptor != null)
-                    {
-                        // stop polling for input once all ff7 procs are closed (could be multiple instances open)
-                        Instance._controllerInterceptor.PollingInput = false;
-                    }
-
                     // wrapped in try/catch so an unhandled exception when exiting the game does not crash 7H
                     try
                     {
@@ -1154,12 +1109,6 @@ namespace AppUI.Classes
                 {
                     try
                     {
-                        if (!IsFF7Running() && Instance._controllerInterceptor != null)
-                        {
-                            // stop polling for input once all ff7 procs are closed (could be multiple instances open)
-                            Instance._controllerInterceptor.PollingInput = false;
-                        }
-
                         // ensure Reunion is re-enabled when ff7 process exits in case it failed above for any reason
                         if (
                             File.Exists(
@@ -2003,6 +1952,25 @@ namespace AppUI.Classes
 
             try
             {
+                if (
+                    ControlMapper
+                        .LoadConfigurationFromFile(pathToCfg)
+                        .HasUnsupportedGamepadBindings()
+                )
+                {
+                    string warning = ResourceHelper.Get(
+                        StringKey.UnsupportedGamepadBindingsWarning
+                    );
+                    Instance.RaiseProgressChanged(warning, NLog.LogLevel.Warn);
+                    App.Current.Dispatcher.Invoke(() =>
+                        MessageDialogWindow.Show(
+                            warning,
+                            ResourceHelper.Get(StringKey.Controls),
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning
+                        )
+                    );
+                }
                 string targetPath = Path.Combine(
                     Sys.Settings.FF7InstalledVersion == FF7Version.Steam
                         ? GameConverter.GetSteamFF7UserPath()

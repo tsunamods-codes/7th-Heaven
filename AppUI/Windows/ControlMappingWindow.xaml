@@ -15,7 +15,7 @@
   PreviewKeyUp="Window_PreviewKeyUp"
   Closing="windowControls_Closing"
   Loaded="windowControls_Loaded"
-  Height="550"
+  Height="590"
   Width="475"
 >
   <Window.Resources>
@@ -24,7 +24,7 @@
       TargetType="TextBlock"
       BasedOn="{StaticResource PrimaryTextBlockStyle}"
     >
-      <Setter Property="Margin" Value="5,0,5,0" />
+      <Setter Property="Margin" Value="0,0,5,0" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="FontSize" Value="14" />
       <Setter Property="Foreground" Value="{DynamicResource PrimaryControlDisabledForeground}" />
@@ -32,29 +32,103 @@
       <Setter Property="HorizontalAlignment" Value="Left" />
     </Style>
 
-    <Style x:Key="captureKeyButton" TargetType="Button" BasedOn="{StaticResource MainButtonStyle}">
-      <Setter Property="MinWidth" Value="125" />
-      <Setter Property="Padding" Value="5" />
-      <Setter Property="FontSize" Value="13" />
+    <Style
+      x:Key="controlMappingButton"
+      TargetType="Button"
+      BasedOn="{StaticResource MainButtonStyle}"
+    >
+      <Style.Triggers>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter Property="Opacity" Value="0.55" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style
+      x:Key="controlMappingImageButton"
+      TargetType="Button"
+      BasedOn="{StaticResource ImageButton}"
+    >
+      <Style.Triggers>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter Property="Opacity" Value="0.55" />
+        </Trigger>
+      </Style.Triggers>
     </Style>
 
     <Style
       x:Key="captureControllerButton"
       TargetType="Button"
-      BasedOn="{StaticResource MainButtonStyle}"
+      BasedOn="{StaticResource controlMappingButton}"
     >
-      <Setter Property="MinWidth" Value="125" />
+      <Setter Property="MinWidth" Value="120" />
+      <Setter Property="Background" Value="{DynamicResource PrimaryAppBackground}" />
       <Setter Property="Padding" Value="5" />
       <Setter Property="FontSize" Value="13" />
+      <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+      <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+      <Setter Property="AutomationProperties.Name" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" BorderThickness="0" Background="{TemplateBinding Background}">
+              <Grid>
+                <TextBlock
+                  x:Name="txtContent"
+                  Text="{TemplateBinding Content}"
+                  TextAlignment="Center"
+                  VerticalAlignment="Center"
+                  Foreground="{TemplateBinding Foreground}"
+                  FontSize="{TemplateBinding FontSize}"
+                  Padding="{TemplateBinding Padding}"
+                  Visibility="Collapsed"
+                />
+                <Image
+                  x:Name="glyph"
+                  Source="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                  Height="24"
+                  MaxWidth="110"
+                  RenderOptions.BitmapScalingMode="HighQuality"
+                  IsHitTestVisible="False"
+                >
+                  <Image.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="2" ShadowDepth="0" Opacity="0.8" />
+                  </Image.Effect>
+                </Image>
+                <Border
+                  x:Name="separator"
+                  BorderBrush="{DynamicResource PrimaryControlSecondary}"
+                  BorderThickness="0.5"
+                  Opacity="0.45"
+                  IsHitTestVisible="False"
+                />
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Tag" Value="{x:Null}">
+                <Setter TargetName="glyph" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="txtContent" Property="Visibility" Value="Visible" />
+              </Trigger>
+              <Trigger SourceName="bd" Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource PrimaryControlMouseOver}" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{DynamicResource PrimaryControlPressed}" />
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryControlDisabledForeground}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
     </Style>
 
-    <Style x:Key="ps4IconStyle" TargetType="Image">
-      <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality" />
-      <Setter Property="Margin" Value="5,5,8,5" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="IsHitTestVisible" Value="False" />
-      <Setter Property="Grid.Column" Value="3" />
-    </Style>
+    <Style
+      x:Key="captureKeyButton"
+      TargetType="Button"
+      BasedOn="{StaticResource captureControllerButton}"
+    />
 
     <DataTemplate x:Key="keyboardItemTemplate">
       <Grid
@@ -72,11 +146,15 @@
     </DataTemplate>
   </Window.Resources>
   <Grid x:Name="gridMain">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="auto" />
+    </Grid.RowDefinitions>
+    <Grid Margin="15,0,15,0">
     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
       <ColumnDefinition Width="auto" />
       <ColumnDefinition Width="auto" />
-      <ColumnDefinition Width="auto" />
-      <ColumnDefinition Width="auto" MinWidth="10" />
     </Grid.ColumnDefinitions>
     <Grid.RowDefinitions>
       <RowDefinition Height="28" />
@@ -94,7 +172,6 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="*" />
       <RowDefinition Height="*" />
-      <RowDefinition Height="auto" />
     </Grid.RowDefinitions>
 
     <TextBlock
@@ -113,7 +190,6 @@
       Margin="0,0,0,0"
       Grid.Row="0"
       Grid.Column="2"
-      Grid.ColumnSpan="2"
     />
 
     <TextBlock
@@ -134,12 +210,12 @@
       x:Name="btnOkController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding OkControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding OkIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnOkController_Click"
       Grid.Row="1"
       Grid.Column="2"
     />
-    <Image Grid.Row="1" Source="{Binding OkIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource CancelLabel}"
@@ -159,12 +235,12 @@
       x:Name="btnCancelController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding CancelControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding CancelIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnCancelController_Click"
       Grid.Row="2"
       Grid.Column="2"
     />
-    <Image Grid.Row="2" Source="{Binding CancelIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource MenuLabel}"
@@ -184,12 +260,12 @@
       x:Name="btnMenuController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding MenuControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding MenuIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnMenuController_Click"
       Grid.Row="3"
       Grid.Column="2"
     />
-    <Image Grid.Row="3" Source="{Binding MenuIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource SwitchLabel}"
@@ -210,12 +286,12 @@
       x:Name="btnSwitchController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding SwitchControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding SwitchIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnSwitchController_Click"
       Grid.Row="4"
       Grid.Column="2"
     />
-    <Image Grid.Row="4" Source="{Binding SwitchIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource ScrollUpLabel}"
@@ -235,12 +311,12 @@
       x:Name="btnPageUpController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding PageUpControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding PageUpIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnPageUpController_Click"
       Grid.Row="5"
       Grid.Column="2"
     />
-    <Image Grid.Row="5" Source="{Binding PageUpIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource ScrollDownLabel}"
@@ -260,12 +336,12 @@
       x:Name="btnPageDownController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding PageDownControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding PageDownIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnPageDownController_Click"
       Grid.Row="6"
       Grid.Column="2"
     />
-    <Image Grid.Row="6" Source="{Binding PageDownIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource CameraLabel}"
@@ -285,12 +361,12 @@
       x:Name="btnCameraController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding CameraControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding CameraIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnCameraController_Click"
       Grid.Row="7"
       Grid.Column="2"
     />
-    <Image Grid.Row="7" Source="{Binding CameraIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource TargetLabel}"
@@ -310,12 +386,12 @@
       x:Name="btnTargetController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding TargetControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding TargetIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnTargetController_Click"
       Grid.Row="8"
       Grid.Column="2"
     />
-    <Image Grid.Row="8" Source="{Binding TargetIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource AssistLabel}"
@@ -335,12 +411,12 @@
       x:Name="btnAssistController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding AssistControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding AssistIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnAssistController_Click"
       Grid.Row="9"
       Grid.Column="2"
     />
-    <Image Grid.Row="9" Source="{Binding AssistIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource StartLabel}"
@@ -360,12 +436,12 @@
       x:Name="btnStartController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding StartControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding StartIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnStartController_Click"
       Grid.Row="10"
       Grid.Column="2"
     />
-    <Image Grid.Row="10" Source="{Binding StartIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource UpLabel}"
@@ -385,12 +461,12 @@
       x:Name="btnUpController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding UpControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding UpIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnUpController_Click"
       Grid.Row="11"
       Grid.Column="2"
     />
-    <Image Grid.Row="11" Source="{Binding UpIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource DownLabel}"
@@ -410,12 +486,12 @@
       x:Name="btnDownController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding DownControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding DownIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnDownController_Click"
       Grid.Row="12"
       Grid.Column="2"
     />
-    <Image Grid.Row="12" Source="{Binding DownIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource LeftLabel}"
@@ -435,12 +511,12 @@
       x:Name="btnLeftController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding LeftControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding LeftIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnLeftController_Click"
       Grid.Row="13"
       Grid.Column="2"
     />
-    <Image Grid.Row="13" Source="{Binding LeftIcon}" Style="{StaticResource ps4IconStyle}" />
 
     <TextBlock
       Text="{DynamicResource RightLabel}"
@@ -460,25 +536,22 @@
       x:Name="btnRightController"
       Style="{StaticResource captureControllerButton}"
       Content="{Binding RightControllerText, FallbackValue='Button #1'}"
+      Tag="{Binding RightIcon}"
       IsEnabled="{Binding IsNotCapturing}"
       Click="btnRightController_Click"
       Grid.Row="14"
       Grid.Column="2"
     />
-    <Image Grid.Row="14" Source="{Binding RightIcon}" Style="{StaticResource ps4IconStyle}" />
 
-    <Grid Grid.Row="15" Grid.ColumnSpan="4" Margin="5,10,15,5">
+    </Grid>
+    <Grid Grid.Row="1" Margin="15,10,15,5">
       <Grid.RowDefinitions>
-        <RowDefinition Height="*" />
         <RowDefinition Height="auto" />
-        <RowDefinition Height="auto" />
-        <RowDefinition Height="20" />
         <RowDefinition Height="auto" />
       </Grid.RowDefinitions>
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="auto" />
         <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="auto" />
         <ColumnDefinition Width="auto" />
       </Grid.ColumnDefinitions>
 
@@ -489,31 +562,53 @@
         ToolTipService.IsEnabled="false"
         HorizontalAlignment="Right"
         VerticalAlignment="Center"
-        Margin="0,0,1,0"
+        Margin="0,0,5,0"
       />
 
-      <WrapPanel
+      <ComboBox
+        Name="cboKeyboards"
         Grid.Column="1"
-        Grid.ColumnSpan="3"
-        HorizontalAlignment="Left"
-        MinWidth="310"
-        Margin="3,0,0,0"
-      >
-        <ComboBox
-          Name="cboKeyboards"
-          VerticalAlignment="Center"
-          HorizontalAlignment="Left"
-          FontSize="13"
-          MinWidth="310"
-          MaxWidth="310"
-          ToolTip="{DynamicResource ControlsTooltip}"
-          Style="{StaticResource MainComboBoxStyle}"
-          ItemContainerStyle="{StaticResource TextComboBoxItemStyle}"
-          ItemTemplate="{StaticResource keyboardItemTemplate}"
-          SelectedItem="{Binding SelectedGameConfigOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-          ItemsSource="{Binding InGameConfigOptions}"
-        />
+        VerticalAlignment="Center"
+        FontSize="13"
+        MinWidth="120"
+        MaxWidth="310"
+        Margin="0,0,5,0"
+        ToolTip="{DynamicResource ControlsTooltip}"
+        Style="{StaticResource MainComboBoxStyle}"
+        ItemContainerStyle="{StaticResource TextComboBoxItemStyle}"
+        ItemTemplate="{StaticResource keyboardItemTemplate}"
+        SelectedItem="{Binding SelectedGameConfigOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+        ItemsSource="{Binding InGameConfigOptions}"
+      />
 
+      <StackPanel
+        Grid.Column="2"
+        Orientation="Horizontal"
+      >
+        <Button
+          x:Name="btnSaveChanges"
+          Click="btnSaveChanges_Click"
+          IsEnabled="{Binding HasUnsavedChanges}"
+          Style="{StaticResource controlMappingImageButton}"
+          Content="{StaticResource iconSave}"
+          ToolTip="{DynamicResource SaveChangesTooltip}"
+          ToolTipService.ShowOnDisabled="True"
+          AutomationProperties.Name="{DynamicResource Save}"
+          Width="28"
+          Height="28"
+        />
+        <Button
+          x:Name="btnResetControls"
+          Click="btnResetControls_Click"
+          IsEnabled="{Binding HasUnsavedChanges}"
+          Style="{StaticResource controlMappingImageButton}"
+          Content="{StaticResource iconRefresh}"
+          ToolTip="{DynamicResource ResetControlChangesTooltip}"
+          ToolTipService.ShowOnDisabled="True"
+          AutomationProperties.Name="{DynamicResource ResetDefaults}"
+          Width="28"
+          Height="28"
+        />
         <Button
           x:Name="btnDeleteControls"
           HorizontalAlignment="Left"
@@ -521,73 +616,39 @@
           ToolTip="{DynamicResource DeleteControlsTooltip}"
           ToolTipService.ShowOnDisabled="True"
           IsEnabled="{Binding IsCustomConfigOptionSelected}"
-          Style="{StaticResource ImageButton}"
+          Style="{StaticResource controlMappingImageButton}"
           Content="{StaticResource iconDelete}"
-          Margin="5,0,0,0"
           Width="28"
           Height="28"
         />
-      </WrapPanel>
+      </StackPanel>
 
-      <Button
-        x:Name="btnSaveChanges"
-        Grid.Column="2"
-        Grid.RowSpan="5"
-        VerticalAlignment="Bottom"
-        HorizontalAlignment="Right"
-        ToolTip="{DynamicResource SaveChangesTooltip}"
-        MinWidth="75"
-        Click="btnSaveChanges_Click"
-        IsEnabled="{Binding HasUnsavedChanges}"
-        Content="{DynamicResource Save}"
-      />
-      <Button
-        x:Name="btnCancel"
-        Grid.Column="3"
-        Grid.RowSpan="5"
-        Margin="0,0,5,0"
-        VerticalAlignment="Bottom"
-        HorizontalAlignment="Right"
-        MinWidth="75"
-        Click="btnCancel_Click"
-        Content="{DynamicResource Close}"
-      />
-
-      <CheckBox
-        x:Name="chkDpadSupport"
-        Style="{StaticResource ToggleSwitchCheckbox}"
-        IsChecked="{Binding IsDpadSupportChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-        FontSize="13"
-        Content="{DynamicResource EnableTriggerDpadSupport}"
-        ToolTip="{DynamicResource TriggerDpadSupportTooltip}"
-        HorizontalAlignment="Left"
+      <StackPanel
         Grid.Row="1"
-        Grid.ColumnSpan="4"
-      />
-
-      <CheckBox
-        Style="{StaticResource ToggleSwitchCheckbox}"
-        IsEnabled="{Binding IsNotInstallingDriver}"
-        IsChecked="{Binding IsPs4SupportChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-        FontSize="13"
-        Content="{DynamicResource EnablePS4ControllerSupport}"
-        ToolTip="{DynamicResource PS4ControllerSupportTooltip}"
-        Width="{Binding ElementName=chkDpadSupport, Path=ActualWidth}"
-        HorizontalAlignment="Left"
-        Grid.Row="2"
-        Grid.ColumnSpan="4"
-      />
-
-      <Button
-        x:Name="btnOpenGameControllersWindow"
-        Style="{StaticResource HyperlinkButton}"
-        Click="btnOpenGameControllersWindow_Click"
-        Content="{DynamicResource OpenGameControllersWindow}"
-        Grid.ColumnSpan="4"
-        HorizontalAlignment="Left"
-        FontSize="11"
-        Grid.Row="4"
-      />
+        Grid.ColumnSpan="3"
+        HorizontalAlignment="Right"
+        Margin="0,20,0,0"
+        Orientation="Horizontal"
+      >
+        <Button
+          x:Name="btnTestRumble"
+          Click="btnTestRumble_Click"
+          IsEnabled="{Binding CanTestRumble}"
+          Style="{StaticResource controlMappingButton}"
+          Content="{DynamicResource TestRumble}"
+        />
+        <Button
+          x:Name="btnOpenGameControllersWindow"
+          Click="btnOpenGameControllersWindow_Click"
+          Content="{DynamicResource OpenGameControllersWindow}"
+        />
+        <Button
+          x:Name="btnCancel"
+          MinWidth="75"
+          Click="btnCancel_Click"
+          Content="{DynamicResource Close}"
+        />
+      </StackPanel>
     </Grid>
   </Grid>
 </Window>
