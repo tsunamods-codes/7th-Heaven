@@ -348,42 +348,66 @@ namespace AppUI.Classes
 
                     if (success)
                     {
-                        using (
-                            var archive = ZipArchive.OpenArchive(
-                                download.SaveFilePath,
-                                new SharpCompress.Readers.ReaderOptions()
-                                {
-                                    LeaveStreamOpen = false,
-                                }
-                            )
-                        )
+                        try
                         {
-                            foreach (
-                                var entry in archive.Entries.Where(entry => !entry.IsDirectory)
+                            var previousSettings = Sys.FFNxConfig.ReadSettingsForUpdate();
+                            using (
+                                var archive = ZipArchive.OpenArchive(
+                                    download.SaveFilePath,
+                                    new SharpCompress.Readers.ReaderOptions()
+                                    {
+                                        LeaveStreamOpen = false,
+                                    }
+                                )
                             )
                             {
-                                entry.WriteToDirectory(
-                                    Sys.InstallPath,
-                                    new ExtractionOptions()
-                                    {
-                                        ExtractFullPath = true,
-                                        Overwrite = true,
-                                    }
-                                );
+                                foreach (
+                                    var entry in archive.Entries.Where(entry => !entry.IsDirectory)
+                                )
+                                {
+                                    entry.WriteToDirectory(
+                                        Sys.InstallPath,
+                                        new ExtractionOptions()
+                                        {
+                                            ExtractFullPath = true,
+                                            Overwrite = true,
+                                        }
+                                    );
+                                }
                             }
+
+                            Sys.FFNxConfig.ReloadForUpdate();
+                            Sys.FFNxConfig.Backup();
+                            Sys.FFNxConfig.ResetTo7thHeavenDefaults();
+                            Sys.FFNxConfig.ApplyPreviousSettings(previousSettings);
+                            Sys.FFNxConfig.OverrideInternalKeys();
+                            Sys.FFNxConfig.Save();
+
+                            File.Delete(download.SaveFilePath);
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageDialogWindow.Show(
+                                "Something went wrong while installing the FFNx update. Please try again later.",
+                                "Error",
+                                System.Windows.MessageBoxButton.OK,
+                                System.Windows.MessageBoxImage.Error
+                            );
+                            Sys.Message(
+                                new WMessage()
+                                {
+                                    Text = $"Could not install the FFNx update {url}",
+                                    LoggedException = ex,
+                                    LogLevel = WMessageLogLevel.Error,
+                                }
+                            );
+                            return;
                         }
 
                         SwitchToModPanel();
-                        Sys.FFNxConfig.Backup();
-                        Sys.FFNxConfig.Reload();
-                        Sys.FFNxConfig.ResetTo7thHeavenDefaults();
-                        Sys.FFNxConfig.OverrideInternalKeys();
-                        Sys.FFNxConfig.Save();
-
-                        File.Delete(download.SaveFilePath);
 
                         MessageDialogWindow.Show(
-                            $"Successfully updated FFNx to version {version}. All options have been set to default.\n\nEnjoy!",
+                            $"Successfully updated FFNx to version {version}.\n\nEnjoy!",
                             "Success",
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Information

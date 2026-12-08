@@ -170,6 +170,56 @@ namespace Iros.Workshop.ConfigSettings
             return _toml != null && _toml.ContainsKey(key);
         }
 
+        public TomlTable ReadSettingsForUpdate()
+        {
+            return File.Exists(Sys.PathToFFNxToml)
+                ? TomlSerializer.Deserialize<TomlTable>(File.ReadAllText(Sys.PathToFFNxToml))
+                : null;
+        }
+
+        public void ReloadForUpdate()
+        {
+            _pathToFFNxToml = Sys.PathToFFNxToml;
+            _toml = TomlSerializer.Deserialize<TomlTable>(File.ReadAllText(_pathToFFNxToml));
+        }
+
+        public void ApplyPreviousSettings(TomlTable previousSettings)
+        {
+            if (previousSettings == null)
+                return;
+
+            foreach (var setting in previousSettings)
+            {
+                if (
+                    !_toml.TryGetValue(setting.Key, out object currentValue)
+                    || currentValue.GetType() != setting.Value.GetType()
+                )
+                    continue;
+
+                switch (setting.Value)
+                {
+                    case string:
+                    case bool:
+                    case double:
+                    case long:
+                        Set(setting.Key, Convert.ToString(setting.Value, CultureInfo.InvariantCulture));
+                        break;
+                    case TomlArray array:
+                        Set(setting.Key, array.ToList());
+                        break;
+                    default:
+                        Sys.Message(
+                            new WMessage()
+                            {
+                                Text = $"Could not preserve FFNx setting '{setting.Key}' because its type is not supported.",
+                                LogLevel = WMessageLogLevel.LogOnly,
+                            }
+                        );
+                        break;
+                }
+            }
+        }
+
         public void Save()
         {
             List<string> _read = File.ReadAllLines(_pathToFFNxToml).ToList();
