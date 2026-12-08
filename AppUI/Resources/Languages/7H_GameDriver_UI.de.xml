@@ -310,6 +310,15 @@
     <FalseSetting>enable_inverted_vertical_camera_controls = false</FalseSetting>
   </Setting>
 
+  <Setting xsi:type="Checkbox">
+    <Group>Controls</Group>
+    <Name>Eingaben immer erfassen</Name>
+    <Description>Ermöglicht weiterhin Controller-Eingaben, wenn das Spielfenster nicht im Fokus ist.</Description>
+    <DefaultValue>ff7_always_capture_input = false</DefaultValue>
+    <TrueSetting>ff7_always_capture_input = true</TrueSetting>
+    <FalseSetting>ff7_always_capture_input = false</FalseSetting>
+  </Setting>
+
   <!-- ADVANCED TAB -->
   <Setting xsi:type="DropDown">
     <Group>Erweitert</Group>

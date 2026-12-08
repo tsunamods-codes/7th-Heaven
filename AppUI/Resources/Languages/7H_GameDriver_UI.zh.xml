@@ -310,6 +310,15 @@
     <FalseSetting>enable_inverted_vertical_camera_controls = false</FalseSetting>
   </Setting>
 
+  <Setting xsi:type="Checkbox">
+    <Group>控制</Group>
+    <Name>始终捕获输入</Name>
+    <Description>允许游戏窗口在未获得焦点时仍接收手柄输入。</Description>
+    <DefaultValue>ff7_always_capture_input = false</DefaultValue>
+    <TrueSetting>ff7_always_capture_input = true</TrueSetting>
+    <FalseSetting>ff7_always_capture_input = false</FalseSetting>
+  </Setting>
+
   <!-- ADVANCED TAB -->
   <Setting xsi:type="Checkbox">
     <Group>高级</Group>
