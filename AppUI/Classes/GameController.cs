@@ -272,9 +272,15 @@ namespace AppUI.Classes
 
             if (_nativeRumble)
             {
-                bool success = _gamepad != IntPtr.Zero
-                    ? SDL.RumbleGamepad(_gamepad, (ushort)short.MaxValue, (ushort)short.MaxValue, 500)
-                    : SDL.RumbleJoystick(_joystick, short.MaxValue, short.MaxValue, 500);
+                bool success =
+                    _gamepad != IntPtr.Zero
+                        ? SDL.RumbleGamepad(
+                            _gamepad,
+                            (ushort)short.MaxValue,
+                            (ushort)short.MaxValue,
+                            500
+                        )
+                        : SDL.RumbleJoystick(_joystick, short.MaxValue, short.MaxValue, 500);
                 if (success)
                 {
                     _nativeRumbleUntil = DateTime.UtcNow.AddMilliseconds(500);
@@ -394,9 +400,10 @@ namespace AppUI.Classes
                 && SDL.JoystickConnected(_joystick)
             )
             {
-                bool stopped = _gamepad != IntPtr.Zero
-                    ? SDL.RumbleGamepad(_gamepad, 0, 0, 0)
-                    : SDL.RumbleJoystick(_joystick, 0, 0, 0);
+                bool stopped =
+                    _gamepad != IntPtr.Zero
+                        ? SDL.RumbleGamepad(_gamepad, 0, 0, 0)
+                        : SDL.RumbleJoystick(_joystick, 0, 0, 0);
                 if (!stopped)
                     Logger.Warn("SDL could not stop controller rumble: {0}", SDL.GetError());
             }

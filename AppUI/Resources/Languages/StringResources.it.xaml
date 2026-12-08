@@ -1273,7 +1273,8 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ResetControlChangesTooltip"
     >Annulla le modifiche non salvate e ripristina i comandi salvati del preset selezionato.</system:String>
   <system:String x:Key="TestRumble">Prova vibrazione</system:String>
-  <system:String x:Key="RumbleTestFailed">Impossibile provare la vibrazione del controller.</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >Impossibile provare la vibrazione del controller.</system:String>
   <system:String x:Key="SaveChangesTooltip">Salva cambiamenti.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow">Apri Finestra Controlli di Gioco</system:String>

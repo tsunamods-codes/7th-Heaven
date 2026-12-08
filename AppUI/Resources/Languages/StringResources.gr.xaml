@@ -1308,7 +1308,8 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ResetControlChangesTooltip"
     >Απορρίψτε τις μη αποθηκευμένες αλλαγές και επαναφέρετε τις αποθηκευμένες ρυθμίσεις χειρισμού της επιλεγμένης προεπιλογής.</system:String>
   <system:String x:Key="TestRumble">Δοκιμή δόνησης</system:String>
-  <system:String x:Key="RumbleTestFailed">Δεν ήταν δυνατή η δοκιμή δόνησης του χειριστηρίου.</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >Δεν ήταν δυνατή η δοκιμή δόνησης του χειριστηρίου.</system:String>
   <system:String x:Key="SaveChangesTooltip">Αποθήκευση αλλαγών στα στοιχεία ελέγχου.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow"

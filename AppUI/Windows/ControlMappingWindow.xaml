@@ -67,7 +67,10 @@
       <Setter Property="FontSize" Value="13" />
       <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
       <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
-      <Setter Property="AutomationProperties.Name" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+      <Setter
+        Property="AutomationProperties.Name"
+        Value="{Binding Content, RelativeSource={RelativeSource Self}}"
+      />
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
@@ -110,13 +113,24 @@
                 <Setter TargetName="txtContent" Property="Visibility" Value="Visible" />
               </Trigger>
               <Trigger SourceName="bd" Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="{DynamicResource PrimaryControlMouseOver}" />
+                <Setter
+                  TargetName="bd"
+                  Property="Background"
+                  Value="{DynamicResource PrimaryControlMouseOver}"
+                />
               </Trigger>
               <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="{DynamicResource PrimaryControlPressed}" />
+                <Setter
+                  TargetName="bd"
+                  Property="Background"
+                  Value="{DynamicResource PrimaryControlPressed}"
+                />
               </Trigger>
               <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Foreground" Value="{DynamicResource PrimaryControlDisabledForeground}" />
+                <Setter
+                  Property="Foreground"
+                  Value="{DynamicResource PrimaryControlDisabledForeground}"
+                />
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -151,398 +165,397 @@
       <RowDefinition Height="auto" />
     </Grid.RowDefinitions>
     <Grid Margin="15,0,15,0">
-    <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="*" />
-      <ColumnDefinition Width="auto" />
-      <ColumnDefinition Width="auto" />
-    </Grid.ColumnDefinitions>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="28" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="*" />
-    </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="auto" />
+        <ColumnDefinition Width="auto" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="28" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
 
-    <TextBlock
-      Text="{DynamicResource Keyboard}"
-      Style="{StaticResource controlNameLabel}"
-      HorizontalAlignment="Center"
-      Margin="0,0,0,0"
-      Grid.Row="0"
-      Grid.Column="1"
-    />
+      <TextBlock
+        Text="{DynamicResource Keyboard}"
+        Style="{StaticResource controlNameLabel}"
+        HorizontalAlignment="Center"
+        Margin="0,0,0,0"
+        Grid.Row="0"
+        Grid.Column="1"
+      />
 
-    <TextBlock
-      Text="{DynamicResource Controller}"
-      Style="{StaticResource controlNameLabel}"
-      HorizontalAlignment="Center"
-      Margin="0,0,0,0"
-      Grid.Row="0"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource Controller}"
+        Style="{StaticResource controlNameLabel}"
+        HorizontalAlignment="Center"
+        Margin="0,0,0,0"
+        Grid.Row="0"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource ConfirmLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="1"
-    />
-    <Button
-      x:Name="btnOkKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding OkKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnOkKeyboard_Click"
-      Grid.Row="1"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnOkController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding OkControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding OkIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnOkController_Click"
-      Grid.Row="1"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource ConfirmLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="1"
+      />
+      <Button
+        x:Name="btnOkKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding OkKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnOkKeyboard_Click"
+        Grid.Row="1"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnOkController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding OkControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding OkIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnOkController_Click"
+        Grid.Row="1"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource CancelLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="2"
-    />
-    <Button
-      x:Name="btnCancelKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding CancelKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnCancelKeyboard_Click"
-      Grid.Row="2"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnCancelController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding CancelControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding CancelIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnCancelController_Click"
-      Grid.Row="2"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource CancelLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="2"
+      />
+      <Button
+        x:Name="btnCancelKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding CancelKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnCancelKeyboard_Click"
+        Grid.Row="2"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnCancelController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding CancelControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding CancelIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnCancelController_Click"
+        Grid.Row="2"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource MenuLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="3"
-    />
-    <Button
-      x:Name="btnMenuKeyboard"
-      Content="{Binding MenuKeyboardText, FallbackValue='Enter'}"
-      Style="{StaticResource captureKeyButton}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnMenuKeyboard_Click"
-      Grid.Row="3"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnMenuController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding MenuControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding MenuIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnMenuController_Click"
-      Grid.Row="3"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource MenuLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="3"
+      />
+      <Button
+        x:Name="btnMenuKeyboard"
+        Content="{Binding MenuKeyboardText, FallbackValue='Enter'}"
+        Style="{StaticResource captureKeyButton}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnMenuKeyboard_Click"
+        Grid.Row="3"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnMenuController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding MenuControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding MenuIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnMenuController_Click"
+        Grid.Row="3"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource SwitchLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="4"
-    />
+      <TextBlock
+        Text="{DynamicResource SwitchLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="4"
+      />
 
-    <Button
-      x:Name="btnSwitchKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding SwitchKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnSwitchKeyboard_Click"
-      Grid.Row="4"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnSwitchController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding SwitchControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding SwitchIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnSwitchController_Click"
-      Grid.Row="4"
-      Grid.Column="2"
-    />
+      <Button
+        x:Name="btnSwitchKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding SwitchKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnSwitchKeyboard_Click"
+        Grid.Row="4"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnSwitchController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding SwitchControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding SwitchIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnSwitchController_Click"
+        Grid.Row="4"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource ScrollUpLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="5"
-    />
-    <Button
-      x:Name="btnPageUpKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding PageUpKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnPageUpKeyboard_Click"
-      Grid.Row="5"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnPageUpController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding PageUpControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding PageUpIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnPageUpController_Click"
-      Grid.Row="5"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource ScrollUpLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="5"
+      />
+      <Button
+        x:Name="btnPageUpKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding PageUpKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnPageUpKeyboard_Click"
+        Grid.Row="5"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnPageUpController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding PageUpControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding PageUpIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnPageUpController_Click"
+        Grid.Row="5"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource ScrollDownLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="6"
-    />
-    <Button
-      x:Name="btnPageDownKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding PageDownKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnPageDownKeyboard_Click"
-      Grid.Row="6"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnPageDownController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding PageDownControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding PageDownIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnPageDownController_Click"
-      Grid.Row="6"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource ScrollDownLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="6"
+      />
+      <Button
+        x:Name="btnPageDownKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding PageDownKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnPageDownKeyboard_Click"
+        Grid.Row="6"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnPageDownController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding PageDownControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding PageDownIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnPageDownController_Click"
+        Grid.Row="6"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource CameraLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="7"
-    />
-    <Button
-      x:Name="btnCameraKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding CameraKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnCameraKeyboard_Click"
-      Grid.Row="7"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnCameraController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding CameraControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding CameraIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnCameraController_Click"
-      Grid.Row="7"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource CameraLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="7"
+      />
+      <Button
+        x:Name="btnCameraKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding CameraKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnCameraKeyboard_Click"
+        Grid.Row="7"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnCameraController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding CameraControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding CameraIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnCameraController_Click"
+        Grid.Row="7"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource TargetLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="8"
-    />
-    <Button
-      x:Name="btnTargetKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding TargetKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnTargetKeyboard_Click"
-      Grid.Row="8"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnTargetController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding TargetControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding TargetIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnTargetController_Click"
-      Grid.Row="8"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource TargetLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="8"
+      />
+      <Button
+        x:Name="btnTargetKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding TargetKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnTargetKeyboard_Click"
+        Grid.Row="8"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnTargetController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding TargetControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding TargetIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnTargetController_Click"
+        Grid.Row="8"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource AssistLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="9"
-    />
-    <Button
-      x:Name="btnAssistKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding AssistKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnAssistKeyboard_Click"
-      Grid.Row="9"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnAssistController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding AssistControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding AssistIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnAssistController_Click"
-      Grid.Row="9"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource AssistLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="9"
+      />
+      <Button
+        x:Name="btnAssistKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding AssistKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnAssistKeyboard_Click"
+        Grid.Row="9"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnAssistController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding AssistControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding AssistIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnAssistController_Click"
+        Grid.Row="9"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource StartLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="10"
-    />
-    <Button
-      x:Name="btnStartKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding StartKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnStartKeyboard_Click"
-      Grid.Row="10"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnStartController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding StartControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding StartIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnStartController_Click"
-      Grid.Row="10"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource StartLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="10"
+      />
+      <Button
+        x:Name="btnStartKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding StartKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnStartKeyboard_Click"
+        Grid.Row="10"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnStartController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding StartControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding StartIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnStartController_Click"
+        Grid.Row="10"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource UpLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="11"
-    />
-    <Button
-      x:Name="btnUpKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding UpKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnUpKeyboard_Click"
-      Grid.Row="11"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnUpController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding UpControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding UpIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnUpController_Click"
-      Grid.Row="11"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource UpLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="11"
+      />
+      <Button
+        x:Name="btnUpKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding UpKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnUpKeyboard_Click"
+        Grid.Row="11"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnUpController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding UpControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding UpIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnUpController_Click"
+        Grid.Row="11"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource DownLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="12"
-    />
-    <Button
-      x:Name="btnDownKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding DownKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnDownKeyboard_Click"
-      Grid.Row="12"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnDownController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding DownControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding DownIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnDownController_Click"
-      Grid.Row="12"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource DownLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="12"
+      />
+      <Button
+        x:Name="btnDownKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding DownKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnDownKeyboard_Click"
+        Grid.Row="12"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnDownController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding DownControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding DownIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnDownController_Click"
+        Grid.Row="12"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource LeftLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="13"
-    />
-    <Button
-      x:Name="btnLeftKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding LeftKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnLeftKeyboard_Click"
-      Grid.Row="13"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnLeftController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding LeftControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding LeftIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnLeftController_Click"
-      Grid.Row="13"
-      Grid.Column="2"
-    />
+      <TextBlock
+        Text="{DynamicResource LeftLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="13"
+      />
+      <Button
+        x:Name="btnLeftKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding LeftKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnLeftKeyboard_Click"
+        Grid.Row="13"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnLeftController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding LeftControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding LeftIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnLeftController_Click"
+        Grid.Row="13"
+        Grid.Column="2"
+      />
 
-    <TextBlock
-      Text="{DynamicResource RightLabel}"
-      Style="{StaticResource controlNameLabel}"
-      Grid.Row="14"
-    />
-    <Button
-      x:Name="btnRightKeyboard"
-      Style="{StaticResource captureKeyButton}"
-      Content="{Binding RightKeyboardText, FallbackValue='Enter'}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnRightKeyboard_Click"
-      Grid.Row="14"
-      Grid.Column="1"
-    />
-    <Button
-      x:Name="btnRightController"
-      Style="{StaticResource captureControllerButton}"
-      Content="{Binding RightControllerText, FallbackValue='Button #1'}"
-      Tag="{Binding RightIcon}"
-      IsEnabled="{Binding IsNotCapturing}"
-      Click="btnRightController_Click"
-      Grid.Row="14"
-      Grid.Column="2"
-    />
-
+      <TextBlock
+        Text="{DynamicResource RightLabel}"
+        Style="{StaticResource controlNameLabel}"
+        Grid.Row="14"
+      />
+      <Button
+        x:Name="btnRightKeyboard"
+        Style="{StaticResource captureKeyButton}"
+        Content="{Binding RightKeyboardText, FallbackValue='Enter'}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnRightKeyboard_Click"
+        Grid.Row="14"
+        Grid.Column="1"
+      />
+      <Button
+        x:Name="btnRightController"
+        Style="{StaticResource captureControllerButton}"
+        Content="{Binding RightControllerText, FallbackValue='Button #1'}"
+        Tag="{Binding RightIcon}"
+        IsEnabled="{Binding IsNotCapturing}"
+        Click="btnRightController_Click"
+        Grid.Row="14"
+        Grid.Column="2"
+      />
     </Grid>
     <Grid Grid.Row="1" Margin="15,10,15,5">
       <Grid.RowDefinitions>
@@ -581,10 +594,7 @@
         ItemsSource="{Binding InGameConfigOptions}"
       />
 
-      <StackPanel
-        Grid.Column="2"
-        Orientation="Horizontal"
-      >
+      <StackPanel Grid.Column="2" Orientation="Horizontal">
         <Button
           x:Name="btnSaveChanges"
           Click="btnSaveChanges_Click"

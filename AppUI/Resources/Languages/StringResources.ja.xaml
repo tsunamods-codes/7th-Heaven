@@ -1295,7 +1295,8 @@
   <system:String x:Key="ResetControlChangesTooltip"
     >未保存の変更を破棄し、選択したプリセットに保存されている操作設定を復元します。</system:String>
   <system:String x:Key="TestRumble">振動テスト</system:String>
-  <system:String x:Key="RumbleTestFailed">コントローラーの振動をテストできませんでした。</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >コントローラーの振動をテストできませんでした。</system:String>
   <system:String x:Key="SaveChangesTooltip">コントロール設定への変更を保存します</system:String>
 
   <system:String x:Key="OpenGameControllersWindow"

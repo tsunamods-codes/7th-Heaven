@@ -1293,7 +1293,8 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ResetControlChangesTooltip"
     >Verwerfen Sie ungespeicherte Änderungen und stellen Sie die gespeicherte Steuerung der ausgewählten Voreinstellung wieder her.</system:String>
   <system:String x:Key="TestRumble">Vibration testen</system:String>
-  <system:String x:Key="RumbleTestFailed">Die Vibration des Controllers konnte nicht getestet werden.</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >Die Vibration des Controllers konnte nicht getestet werden.</system:String>
   <system:String x:Key="SaveChangesTooltip">Steuerung speichern.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow"

@@ -1294,7 +1294,8 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ResetControlChangesTooltip"
     >Descarta los cambios sin guardar y restaura los controles guardados del ajuste seleccionado.</system:String>
   <system:String x:Key="TestRumble">Probar vibración</system:String>
-  <system:String x:Key="RumbleTestFailed">No se ha podido probar la vibración del mando.</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >No se ha podido probar la vibración del mando.</system:String>
   <system:String x:Key="SaveChangesTooltip">Guardar los cambios de los controles.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow"

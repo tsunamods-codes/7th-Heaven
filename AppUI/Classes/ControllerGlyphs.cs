@@ -60,15 +60,7 @@ namespace AppUI.Classes
             {
                 if (product is 0x1302 or 0x1303 or 0x1304 or 0x1305)
                     return ControllerGlyphVariant.SteamController2026;
-                if (
-                    product is 0x1101
-                        or 0x1102
-                        or 0x1105
-                        or 0x1106
-                        or 0x1142
-                        or 0x1201
-                        or 0x1202
-                )
+                if (product is 0x1101 or 0x1102 or 0x1105 or 0x1106 or 0x1142 or 0x1201 or 0x1202)
                     return ControllerGlyphVariant.SteamController;
             }
             if (
@@ -81,7 +73,11 @@ namespace AppUI.Classes
                 || (
                     vendor == 0x057e
                     && (product == 0x0306 || product == 0x0330)
-                    && string.Equals(name, "Nintendo RVL-CNT-01-UC", StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(
+                        name,
+                        "Nintendo RVL-CNT-01-UC",
+                        StringComparison.OrdinalIgnoreCase
+                    )
                 )
             )
                 return ControllerGlyphVariant.WiiU;
@@ -118,9 +114,10 @@ namespace AppUI.Classes
                 GamePadButton.Right => "right",
                 _ => null,
             };
-            string name = direction != null
-                ? $"{prefix}_direction_{direction}"
-                : GetVariantButtonName(variant, button.Value);
+            string name =
+                direction != null
+                    ? $"{prefix}_direction_{direction}"
+                    : GetVariantButtonName(variant, button.Value);
             return name == null
                 ? null
                 : $"/7th Heaven;component/Resources/Icons/ControllerGlyphs/{name}.png";
@@ -205,8 +202,10 @@ namespace AppUI.Classes
                 GamePadButton.Button8 => "button_zr",
                 GamePadButton.Button9 => "button_minus",
                 GamePadButton.Button10 => "button_plus",
-                GamePadButton.Button11 when variant == ControllerGlyphVariant.Switch2 => "stick_l_press",
-                GamePadButton.Button12 when variant == ControllerGlyphVariant.Switch2 => "stick_r_press",
+                GamePadButton.Button11 when variant == ControllerGlyphVariant.Switch2 =>
+                    "stick_l_press",
+                GamePadButton.Button12 when variant == ControllerGlyphVariant.Switch2 =>
+                    "stick_r_press",
                 GamePadButton.Button13 => "button_home",
                 _ => null,
             };

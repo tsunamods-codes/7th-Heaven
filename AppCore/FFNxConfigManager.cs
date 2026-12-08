@@ -202,7 +202,10 @@ namespace Iros.Workshop.ConfigSettings
                     case bool:
                     case double:
                     case long:
-                        Set(setting.Key, Convert.ToString(setting.Value, CultureInfo.InvariantCulture));
+                        Set(
+                            setting.Key,
+                            Convert.ToString(setting.Value, CultureInfo.InvariantCulture)
+                        );
                         break;
                     case TomlArray array:
                         Set(setting.Key, array.ToList());
@@ -211,7 +214,8 @@ namespace Iros.Workshop.ConfigSettings
                         Sys.Message(
                             new WMessage()
                             {
-                                Text = $"Could not preserve FFNx setting '{setting.Key}' because its type is not supported.",
+                                Text =
+                                    $"Could not preserve FFNx setting '{setting.Key}' because its type is not supported.",
                                 LogLevel = WMessageLogLevel.LogOnly,
                             }
                         );

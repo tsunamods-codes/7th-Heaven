@@ -1269,7 +1269,8 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ResetControlChangesTooltip"
     >Descarte as alterações não salvas e restaure os controles salvos da predefinição selecionada.</system:String>
   <system:String x:Key="TestRumble">Testar vibração</system:String>
-  <system:String x:Key="RumbleTestFailed">Não foi possível testar a vibração do controle.</system:String>
+  <system:String x:Key="RumbleTestFailed"
+    >Não foi possível testar a vibração do controle.</system:String>
   <system:String x:Key="SaveChangesTooltip">Salvas alterações aos controles.</system:String>
 
   <system:String x:Key="OpenGameControllersWindow">Abrir Tela de Controles de Jogo</system:String>
