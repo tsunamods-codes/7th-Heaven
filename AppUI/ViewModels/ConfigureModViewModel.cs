@@ -362,6 +362,10 @@ namespace AppUI.ViewModels
             Constraint ct = _constraints.Find(c =>
                 c.Setting.Equals(option.ID, StringComparison.InvariantCultureIgnoreCase)
             );
+            if (ct == null)
+            {
+                ct = new Constraint();
+            }
 
             switch (option.Type)
             {
@@ -384,7 +388,7 @@ namespace AppUI.ViewModels
 
         private void UpdateViewForListOption(Constraint ct, int value)
         {
-            IEnumerable<OptionValue> values = _selectedOption.Option.Values;
+            List<OptionValue> values = _selectedOption.Option.Values;
             if (ct.Require.Any())
             {
                 value = ct.Require[0];
@@ -402,10 +406,19 @@ namespace AppUI.ViewModels
                     string.Join(", ", remove.Select(o => o.Name)),
                     string.Join(", ", ct.ParticipatingMods.Values)
                 );
-                values = values.Except(remove);
-                if (!values.Any(v => v.Value == value))
-                    value = values.First().Value;
-                ComboBoxIsEnabled = true;
+                values = values.Except(remove).ToList();
+                if (values.Any())
+                {
+                    if (!values.Any(v => v.Value == value))
+                        value = values.First().Value;
+                    ComboBoxIsEnabled = true;
+                }
+                else
+                {
+                    CompatibilityNote =
+                        $"{ResourceHelper.Get(StringKey.ThisOptionCannotBeChangedDueToCompatibility)} ({string.Join(", ", ct.ParticipatingMods.Values)})";
+                    ComboBoxIsEnabled = false;
+                }
             }
             else
             {
@@ -432,7 +445,9 @@ namespace AppUI.ViewModels
             }
             else if (ct.Forbid.Any())
             {
-                value = new[] { 0, 1 }.Except(ct.Forbid).FirstOrDefault();
+                var allowedValues = new[] { 0, 1 }.Except(ct.Forbid).ToList();
+                if (allowedValues.Any())
+                    value = allowedValues[0];
                 CompatibilityNote =
                     $"{ResourceHelper.Get(StringKey.ThisOptionCannotBeChangedDueToCompatibility)} ({string.Join(", ", ct.ParticipatingMods.Values)})";
                 CheckBoxIsEnabled = false;
