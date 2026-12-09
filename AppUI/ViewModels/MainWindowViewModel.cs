@@ -673,10 +673,12 @@ namespace AppUI.ViewModels
                 }
             }
 
-            // if new setting SelectedMidiData is missing, reset Game Launch Settings to defaults
+            // if SelectedMidiData is missing, set its default and keep the other Game Launch Settings
             if (String.IsNullOrWhiteSpace(Sys.Settings.GameLaunchSettings.SelectedMidiData))
             {
-                Sys.Settings.GameLaunchSettings = LaunchSettings.DefaultSettings();
+                Sys.Settings.GameLaunchSettings.SelectedMidiData = LaunchSettings
+                    .DefaultSettings()
+                    .SelectedMidiData;
             }
 
             if (showSettings)
