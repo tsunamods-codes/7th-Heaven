@@ -328,6 +328,15 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Avancé</Group>
+    <Name>Recadrage du surbalayage PSX</Name>
+    <Description>Recadre le surbalayage du téléviseur en mode PSX et remplit l’affichage 4:3 avec la zone visible sur un téléviseur CRT. Activé par défaut en mode PSX. Désactivez cette option pour supprimer ce recadrage supplémentaire.</Description>
+    <DefaultValue>ff7_psx_crop_overscan = true</DefaultValue>
+    <TrueSetting>ff7_psx_crop_overscan = true</TrueSetting>
+    <FalseSetting>ff7_psx_crop_overscan = false</FalseSetting>
+  </Setting>
+
+  <Setting xsi:type="Checkbox">
+    <Group>Avancé</Group>
     <Name>Afficher des Statistiques en Superposition</Name>
     <Description>Affiche en superposition certaines informations de débogage en temps réel.</Description>
     <DefaultValue>show_stats = false</DefaultValue>

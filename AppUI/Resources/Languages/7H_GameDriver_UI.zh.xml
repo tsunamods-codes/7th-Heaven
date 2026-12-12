@@ -340,6 +340,15 @@
 
   <Setting xsi:type="Checkbox">
     <Group>高级</Group>
+    <Name>PSX 过扫描裁剪</Name>
+    <Description>在 PSX 模式下裁剪电视过扫描区域，并用 CRT 电视可见区域填满 4:3 画面。此选项默认在 PSX 模式下启用。关闭此选项可禁用额外裁剪。</Description>
+    <DefaultValue>ff7_psx_crop_overscan = true</DefaultValue>
+    <TrueSetting>ff7_psx_crop_overscan = true</TrueSetting>
+    <FalseSetting>ff7_psx_crop_overscan = false</FalseSetting>
+  </Setting>
+
+  <Setting xsi:type="Checkbox">
+    <Group>高级</Group>
     <Name>游戏内显示调试信息</Name>
     <Description>在全屏模式下的画面左上角，或窗口模式下的标题栏中，显示有关渲染过程/性能的实时信息。</Description>
     <DefaultValue>show_stats = false</DefaultValue>

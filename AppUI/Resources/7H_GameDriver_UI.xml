@@ -340,6 +340,15 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Advanced</Group>
+    <Name>PSX Overscan Crop</Name>
+    <Description>Crop TV overscan in PSX mode and fill the 4:3 display with the CRT-visible area. Enabled by default in PSX mode. Set false to disable this additional crop.</Description>
+    <DefaultValue>ff7_psx_crop_overscan = true</DefaultValue>
+    <TrueSetting>ff7_psx_crop_overscan = true</TrueSetting>
+    <FalseSetting>ff7_psx_crop_overscan = false</FalseSetting>
+  </Setting>
+
+  <Setting xsi:type="Checkbox">
+    <Group>Advanced</Group>
     <Name>Show Debug Info</Name>
     <Description>Displays realtime information about the rendering process/performance on an overlay or in the title bar.</Description>
     <DefaultValue>show_stats = false</DefaultValue>

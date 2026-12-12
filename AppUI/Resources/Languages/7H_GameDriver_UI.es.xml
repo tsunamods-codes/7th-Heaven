@@ -329,6 +329,15 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Avanzado</Group>
+    <Name>Recorte de overscan PSX</Name>
+    <Description>Recorta el overscan del televisor en el modo PSX y llena la pantalla 4:3 con el área visible en un televisor CRT. Activado de forma predeterminada en el modo PSX. Desactívalo para quitar este recorte adicional.</Description>
+    <DefaultValue>ff7_psx_crop_overscan = true</DefaultValue>
+    <TrueSetting>ff7_psx_crop_overscan = true</TrueSetting>
+    <FalseSetting>ff7_psx_crop_overscan = false</FalseSetting>
+  </Setting>
+
+  <Setting xsi:type="Checkbox">
+    <Group>Avanzado</Group>
     <Name>Mostrar Interfaz de Datos</Name>
     <Description>Enseña a tiempo real información de depuración en una interfaz en pantalla.</Description>
     <DefaultValue>show_stats = false</DefaultValue>

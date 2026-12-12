@@ -328,6 +328,15 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Avanzate</Group>
+    <Name>Ritaglio overscan PSX</Name>
+    <Description>Ritaglia l’overscan del televisore in modalità PSX e riempie lo schermo 4:3 con l’area visibile su un televisore CRT. Attivo per impostazione predefinita in modalità PSX. Disattiva questa opzione per rimuovere il ritaglio aggiuntivo.</Description>
+    <DefaultValue>ff7_psx_crop_overscan = true</DefaultValue>
+    <TrueSetting>ff7_psx_crop_overscan = true</TrueSetting>
+    <FalseSetting>ff7_psx_crop_overscan = false</FalseSetting>
+  </Setting>
+
+  <Setting xsi:type="Checkbox">
+    <Group>Avanzate</Group>
     <Name>Mostra Statistiche</Name>
     <Description>Mostra alcune informazioni di debug in tempo reale in sovraimpressione.</Description>
     <DefaultValue>show_stats = false</DefaultValue>

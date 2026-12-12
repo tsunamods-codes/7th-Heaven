@@ -340,6 +340,15 @@
 
   <Setting xsi:type="Checkbox">
     <Group>詳細設定</Group>
+    <Name>PSXオーバースキャンの切り抜き</Name>
+    <Description>PSXモードでテレビのオーバースキャンを切り取り、CRTで見える範囲で4:3画面を埋めます。PSXモードではデフォルトで有効です。この追加の切り抜きを無効にするにはオフにしてください。</Description>
+    <DefaultValue>ff7_psx_crop_overscan = true</DefaultValue>
+    <TrueSetting>ff7_psx_crop_overscan = true</TrueSetting>
+    <FalseSetting>ff7_psx_crop_overscan = false</FalseSetting>
+  </Setting>
+
+  <Setting xsi:type="Checkbox">
+    <Group>詳細設定</Group>
     <Name>デバッグ情報を表示</Name>
     <Description>描画処理やパフォーマンスに関するリアルタイム情報を、画面上のオーバーレイまたはタイトルバーに表示します</Description>
     <DefaultValue>show_stats = false</DefaultValue>
