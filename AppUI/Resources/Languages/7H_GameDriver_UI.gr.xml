@@ -10,7 +10,7 @@
     <Description>Ορίζει το λογισμικό απόδοσης. Το Auto καθορίζει την καλύτερη επιλογή βάσει της κάρτας γραφικών σας. Ενδέχεται να προκύψουν σφάλματα χρησιμοποιώντας το OpenGL με κάρτες AMD.</Description>
     <DefaultValue>renderer_backend = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>Αυτόματο</Text>
       <Settings>renderer_backend = 0</Settings>
     </Option>
     <Option>
@@ -34,10 +34,10 @@
   <Setting xsi:type="DropDown">
     <Group>Γραφικά</Group>
     <Name>Display</Name>
-    <Description>Sets the preferred display where to run the game.</Description>
+    <Description>Ορίζει την προτιμώμενη οθόνη για την εκτέλεση του παιχνιδιού.</Description>
     <DefaultValue>display_index = -1</DefaultValue>
     <Option>
-      <Text>Primary Display</Text>
+      <Text>Κύρια οθόνη</Text>
       <Settings>display_index = -1</Settings>
     </Option>
   </Setting>
@@ -48,7 +48,7 @@
     <Description>Ορίζει το μέγεθος του παραθύρου για το παιχνίδι. Το Auto χρησιμοποιεί την ανάλυση παιχνιδιού σε λειτουργία παραθύρου ή την τρέχουσα ανάλυση της επιφάνειας εργασίας σε λειτουργία πλήρους οθόνης.</Description>
     <DefaultValue>window_size_x = 0,window_size_y = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>Αυτόματο</Text>
       <Settings>window_size_x = 0,window_size_y = 0</Settings>
     </Option>
   </Setting>
@@ -59,15 +59,15 @@
     <Description>Εμφάνιση του παιχνιδιού είτε σε ένα τυπικό παράθυρο είτε σε πλήρη οθόνη χωρίς περίγραμμα.</Description>
     <DefaultValue>fullscreen = false,borderless = false</DefaultValue>
     <Option>
-      <Text>Windowed</Text>
+      <Text>Σε παράθυρο</Text>
       <Settings>fullscreen = false,borderless = false</Settings>
     </Option>
     <Option>
-      <Text>Fullscreen</Text>
+      <Text>Πλήρης οθόνη</Text>
       <Settings>fullscreen = true,borderless = false</Settings>
     </Option>
     <Option>
-      <Text>Borderless</Text>
+      <Text>Χωρίς περίγραμμα</Text>
       <Settings>fullscreen = false,borderless = true</Settings>
     </Option>
   </Setting>
@@ -86,11 +86,11 @@
       <Settings>aspect_ratio = 1</Settings>
     </Option>
     <Option>
-      <Text>Widescreen (16:9)</Text>
+      <Text>Ευρεία οθόνη (16:9)</Text>
       <Settings>aspect_ratio = 2</Settings>
     </Option>
     <Option>
-      <Text>Widescreen (16:10)</Text>
+      <Text>Ευρεία οθόνη (16:10)</Text>
       <Settings>aspect_ratio = 3</Settings>
     </Option>
   </Setting>
@@ -135,8 +135,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Γραφικά</Group>
-    <Name>Vertical Uncrop</Name>
-    <Description>Uncrops the image to remove the black bars on the top and bottom of the screen</Description>
+    <Name>Κάθετη επέκταση εικόνας</Name>
+    <Description>Επεκτείνει την εικόνα ώστε να αφαιρεθούν οι μαύρες λωρίδες στο πάνω και κάτω μέρος της οθόνης.</Description>
     <DefaultValue>enable_uncrop = true</DefaultValue>
     <TrueSetting>enable_uncrop = true</TrueSetting>
     <FalseSetting>enable_uncrop = false</FalseSetting>
@@ -162,8 +162,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Γραφικά</Group>
-    <Name>Advanced Lighting</Name>
-    <Description>Enable support for realtime lighting. NOTE: This feature requires a MODERN CPU. If you notice slowdows, please DISABLE this flag.</Description>
+    <Name>Προηγμένος φωτισμός</Name>
+    <Description>Ενεργοποιεί τον φωτισμό σε πραγματικό χρόνο. ΣΗΜΕΙΩΣΗ: η λειτουργία απαιτεί ΣΥΓΧΡΟΝΟ επεξεργαστή. Αν παρατηρήσετε επιβράδυνση, ΑΠΕΝΕΡΓΟΠΟΙΗΣΤΕ την επιλογή.</Description>
     <DefaultValue>enable_lighting = false</DefaultValue>
     <TrueSetting>enable_lighting = true</TrueSetting>
     <FalseSetting>enable_lighting = false</FalseSetting>
@@ -171,8 +171,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Γραφικά</Group>
-    <Name>NTSC-J Gamut Mode</Name>
-    <Description>Simulate the color gamut of the 1990s Japanese television sets that FF7 was originally designed for.</Description>
+    <Name>Χρωματική γκάμα NTSC-J</Name>
+    <Description>Προσομοιώνει τη χρωματική γκάμα των ιαπωνικών τηλεοράσεων της δεκαετίας του 1990 για τις οποίες σχεδιάστηκε το FF7.</Description>
     <DefaultValue>enable_ntscj_gamut_mode = false</DefaultValue>
     <TrueSetting>enable_ntscj_gamut_mode = true</TrueSetting>
     <FalseSetting>enable_ntscj_gamut_mode = false</FalseSetting>
@@ -265,7 +265,7 @@
   <!-- CONTROLS TAB -->
   <Setting xsi:type="Checkbox">
     <Group>Για προχωρημένους</Group>
-    <Name>Analogue Controls</Name>
+    <Name>Αναλογικός χειρισμός</Name>
     <Description>Enable support for full omni-directional anaglogue control.</Description>
     <DefaultValue>enable_analogue_controls = false</DefaultValue>
     <TrueSetting>enable_analogue_controls = true</TrueSetting>
@@ -274,8 +274,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Auto run</Name>
-    <Description>Enable the auto run behavior. This will make Cloud automatically run depending on how much the left analog stick is tilted.</Description>
+    <Name>Αυτόματο τρέξιμο</Name>
+    <Description>Ο Cloud τρέχει αυτόματα ανάλογα με την κλίση του αριστερού αναλογικού μοχλού.</Description>
     <DefaultValue>enable_auto_run = false</DefaultValue>
     <TrueSetting>enable_auto_run = true</TrueSetting>
     <FalseSetting>enable_auto_run = false</FalseSetting>
@@ -283,8 +283,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Horizontal Controls</Name>
-    <Description>Enable to invert the camera horizontal movement when controlling the camera in battles.</Description>
+    <Name>Αντιστροφή οριζόντιου χειρισμού</Name>
+    <Description>Αντιστρέφει την οριζόντια κίνηση της κάμερας στις μάχες.</Description>
     <DefaultValue>enable_inverted_horizontal_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_horizontal_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_horizontal_camera_controls = false</FalseSetting>
@@ -292,8 +292,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Vertical Controls</Name>
-    <Description>Enable to invert the camera vertical movement when controlling the camera in battles.</Description>
+    <Name>Αντιστροφή κάθετου χειρισμού</Name>
+    <Description>Αντιστρέφει την κάθετη κίνηση της κάμερας στις μάχες.</Description>
     <DefaultValue>enable_inverted_vertical_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_vertical_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_vertical_camera_controls = false</FalseSetting>
@@ -311,8 +311,8 @@
   <!-- ADVANCED TAB -->
   <Setting xsi:type="Checkbox">
     <Group>Για προχωρημένους</Group>
-    <Name>Steam Compatibility</Name>
-    <Description>Enable Steam features (Game activity, Controller, and Achievements). REQUIRES Steam to be running.</Description>
+    <Name>Συμβατότητα Steam</Name>
+    <Description>Ενεργοποιεί τις λειτουργίες Steam (δραστηριότητα παιχνιδιού, χειριστήριο και επιτεύγματα). ΑΠΑΙΤΕΙ το Steam να εκτελείται.</Description>
     <DefaultValue>enable_steam_achievements = false</DefaultValue>
     <TrueSetting>enable_steam_achievements = true</TrueSetting>
     <FalseSetting>enable_steam_achievements = false</FalseSetting>
@@ -320,7 +320,7 @@
   <Setting xsi:type="Checkbox">
     <Group>Για προχωρημένους</Group>
     <Name>PSX Mode</Name>
-    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <Description>Αποδίδει το FF7 στα 320x240 με αναλογία 4:3 και μεγεθύνει την εικόνα με τη μέθοδο πλησιέστερου γείτονα. Δεν πρόκειται για εξομοίωση PlayStation.</Description>
     <DefaultValue>ff7_psx_mode = false</DefaultValue>
     <TrueSetting>ff7_psx_mode = true</TrueSetting>
     <FalseSetting>ff7_psx_mode = false</FalseSetting>
@@ -373,15 +373,15 @@
 
   <Setting xsi:type="DropDown">
     <Group>Για προχωρημένους</Group>
-    <Name>Internal Resolution Scaler</Name>
-    <Description>Multiply 640x480 internal resolution by following amount. Higher values need more powerful GPU.  Higher values can remove scaling artefacts, * Values are optimal performance quality tradeoff.</Description>
+    <Name>Κλιμάκωση εσωτερικής ανάλυσης</Name>
+    <Description>Πολλαπλασιάζει την εσωτερική ανάλυση 640x480 με την επιλεγμένη τιμή. Οι υψηλότερες τιμές απαιτούν ισχυρότερη GPU και μπορούν να μειώσουν τα τεχνουργήματα κλιμάκωσης. Οι τιμές με * προσφέρουν καλή ισορροπία απόδοσης και ποιότητας.</Description>
     <DefaultValue>internal_resolution_scale = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>Αυτόματο</Text>
       <Settings>internal_resolution_scale = 0</Settings>
     </Option>
     <Option>
-      <Text>1x (May cause artefacts)</Text>
+      <Text>1x (ενδέχεται να προκαλέσει τεχνουργήματα)</Text>
       <Settings>internal_resolution_scale = 1</Settings>
     </Option>
     <Option>

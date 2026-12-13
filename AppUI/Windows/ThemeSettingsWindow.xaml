@@ -6,6 +6,7 @@
   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:local="clr-namespace:AppUI.Windows"
+  xmlns:cls="clr-namespace:AppUI.Classes"
   xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
   mc:Ignorable="d"
   Closing="windowTheme_Closing"
@@ -17,6 +18,48 @@
   Width="500"
 >
   <Window.Resources>
+    <cls:LocalizedOptionConverter x:Key="LocalizedOptionConverter" />
+
+    <Style
+      x:Key="LocalizedThemeOptionStyle"
+      TargetType="{x:Type ComboBoxItem}"
+      BasedOn="{StaticResource TextComboBoxItemStyle}"
+    >
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+            <Border
+              x:Name="bd"
+              BorderBrush="{DynamicResource SecondaryAppBackground}"
+              BorderThickness="0"
+              Background="{DynamicResource PrimaryControlBackground}"
+            >
+              <TextBlock
+                Text="{Binding Converter={StaticResource LocalizedOptionConverter}}"
+                Foreground="{DynamicResource PrimaryControlForeground}"
+              />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter
+                  TargetName="bd"
+                  Property="Background"
+                  Value="{DynamicResource PrimaryControlPressed}"
+                />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter
+                  TargetName="bd"
+                  Property="Background"
+                  Value="{DynamicResource PrimaryControlMouseOver}"
+                />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
     <DataTemplate x:Key="selectedThemeTemplate">
       <Grid
         x:Name="gd"
@@ -24,7 +67,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedThemeText, FallbackValue='7thHeaven'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedThemeText, Converter={StaticResource LocalizedOptionConverter}}"
           Margin="0,0,15,0"
           TextTrimming="CharacterEllipsis"
         />
@@ -38,7 +81,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedBackgroundHorizontalAlignment, FallbackValue='Center'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedBackgroundHorizontalAlignment, Converter={StaticResource LocalizedOptionConverter}}"
           Margin="0,0,15,0"
           TextTrimming="CharacterEllipsis"
         />
@@ -52,7 +95,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedBackgroundVerticalAlignment, FallbackValue='Center'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedBackgroundVerticalAlignment, Converter={StaticResource LocalizedOptionConverter}}"
           Margin="0,0,15,0"
           TextTrimming="CharacterEllipsis"
         />
@@ -66,7 +109,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedBackgroundStretch, FallbackValue='Uniform'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedBackgroundStretch, Converter={StaticResource LocalizedOptionConverter}}"
           Margin="0,0,15,0"
           TextTrimming="CharacterEllipsis"
         />
@@ -79,7 +122,7 @@
       x:Key="ThemeTemplateStyle"
     >
       <Setter Property="ItemTemplate" Value="{StaticResource selectedThemeTemplate}" />
-      <Setter Property="ItemContainerStyle" Value="{StaticResource TextComboBoxItemStyle}" />
+      <Setter Property="ItemContainerStyle" Value="{StaticResource LocalizedThemeOptionStyle}" />
     </Style>
 
     <Style
@@ -88,7 +131,7 @@
       x:Key="ThemeBackgroundHorizontalAlignment"
     >
       <Setter Property="ItemTemplate" Value="{StaticResource selectedThemeHorizontalAlignment}" />
-      <Setter Property="ItemContainerStyle" Value="{StaticResource TextComboBoxItemStyle}" />
+      <Setter Property="ItemContainerStyle" Value="{StaticResource LocalizedThemeOptionStyle}" />
     </Style>
 
     <Style
@@ -97,7 +140,7 @@
       x:Key="ThemeBackgroundVerticalAlignment"
     >
       <Setter Property="ItemTemplate" Value="{StaticResource selectedThemeVerticalAlignment}" />
-      <Setter Property="ItemContainerStyle" Value="{StaticResource TextComboBoxItemStyle}" />
+      <Setter Property="ItemContainerStyle" Value="{StaticResource LocalizedThemeOptionStyle}" />
     </Style>
 
     <Style
@@ -106,7 +149,7 @@
       x:Key="ThemeBackgroundStretch"
     >
       <Setter Property="ItemTemplate" Value="{StaticResource selectedThemeStretch}" />
-      <Setter Property="ItemContainerStyle" Value="{StaticResource TextComboBoxItemStyle}" />
+      <Setter Property="ItemContainerStyle" Value="{StaticResource LocalizedThemeOptionStyle}" />
     </Style>
 
     <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource PrimaryTextBoxStyle}">

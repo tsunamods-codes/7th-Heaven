@@ -12,6 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using AppCore;
 using AppUI.Classes;
 using AppUI.ViewModels;
 
@@ -99,8 +100,8 @@ namespace AppUI.Windows
             {
                 if (ViewModel.SaveChangesToFile())
                     MessageDialogWindow.Show(
-                        "In-Game Controls have been successfully updated",
-                        "Controls Saved"
+                        ResourceHelper.Get(StringKey.ControlsUpdated),
+                        ResourceHelper.Get(StringKey.ControlsSaved)
                     );
             }
         }

@@ -116,7 +116,7 @@ namespace AppUI.Windows
         private void btnBrowseProgram_Click(object sender, RoutedEventArgs e)
         {
             string pathToProgram = FileDialogHelper.BrowseForFile(
-                "All files|*.*",
+                $"{ResourceHelper.Get(StringKey.AllFiles)}|*.*",
                 ResourceHelper.Get(StringKey.SelectProgramToRunSuchAs),
                 ViewModel.NewProgramPathText
             );

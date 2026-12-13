@@ -132,7 +132,7 @@ namespace AppUI.ViewModels
         public bool CanDownload => IsCompatibleWithGameLanguage;
 
         public string DownloadUnavailableReason =>
-            CanDownload ? null : "Not available for the selected game language.";
+            CanDownload ? null : ResourceHelper.Get(StringKey.ModUnavailableForGameLanguage);
 
         public Mod Mod
         {

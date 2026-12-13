@@ -470,45 +470,75 @@ namespace AppCore
             isAtomicTransaction = true;
         }
 
+        public static void CancelTransaction()
+        {
+            transaction.Clear();
+            isAtomicTransaction = false;
+        }
+
         public static void CommitTransaction()
         {
-            string fileName = Path.Combine(Sys.PathToTempFolder, "registry_transaction.bat");
+            CommitTransactionCore(checkExitCode: false);
+        }
 
-            System.IO.File.WriteAllText(fileName, $"@echo off\n" + String.Join("\n", transaction));
+        public static bool TryCommitTransaction()
+        {
+            return CommitTransactionCore(checkExitCode: true);
+        }
 
-            if (transaction.Count > 0)
+        private static bool CommitTransactionCore(bool checkExitCode)
+        {
+            try
             {
-                try
-                {
-                    // Execute temp batch script with admin privileges
-                    ProcessStartInfo startInfo = new ProcessStartInfo(fileName)
-                    {
-                        Verb = "runas",
-                        CreateNoWindow = true,
-                        UseShellExecute = true,
-                    };
+                if (transaction.Count == 0)
+                    return true;
 
-                    // Launch process, wait and then save exit code
-                    using (Process temp = Process.Start(startInfo))
-                    {
-                        temp.WaitForExit();
-                    }
+                string fileName = Path.Combine(Sys.PathToTempFolder, "registry_transaction.bat");
+                File.WriteAllText(
+                    fileName,
+                    "@echo off\n@chcp 65001 >nul\n" + String.Join("\n", transaction),
+                    new System.Text.UTF8Encoding(false)
+                );
 
-                    transaction.Clear();
-                }
-                catch (Exception e)
+                ProcessStartInfo startInfo = new ProcessStartInfo(fileName)
                 {
-                    Sys.Message(
-                        new WMessage()
-                        {
-                            Text = $"Error while trying to update registry settings",
-                            LoggedException = e,
-                        }
+                    Verb = "runas",
+                    CreateNoWindow = true,
+                    UseShellExecute = true,
+                };
+
+                using Process process = Process.Start(startInfo)
+                    ?? throw new InvalidOperationException("Could not start registry transaction.");
+                process.WaitForExit();
+                if (checkExitCode && process.ExitCode != 0)
+                    throw new InvalidOperationException(
+                        $"Registry transaction exited with code {process.ExitCode}."
                     );
-                }
-            }
 
-            isAtomicTransaction = false;
+                return true;
+            }
+            catch (Exception e)
+                when (e
+                        is IOException
+                            or UnauthorizedAccessException
+                            or System.ComponentModel.Win32Exception
+                            or System.Security.SecurityException
+                            or InvalidOperationException
+                )
+            {
+                Sys.Message(
+                    new WMessage(
+                        StringKey.FailedToUpdateRegistrySettings,
+                        WMessageLogLevel.Error,
+                        e
+                    )
+                );
+                return false;
+            }
+            finally
+            {
+                CancelTransaction();
+            }
         }
     }
 }

@@ -207,7 +207,7 @@
         </Grid.ColumnDefinitions>
 
         <TextBlock
-          Text="Catalog Name:"
+          Text="{DynamicResource CatalogNameLabel}"
           HorizontalAlignment="Left"
           VerticalAlignment="Top"
           Margin="0,0,5,0"
@@ -264,7 +264,7 @@
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
 
-          <TextBlock Text="ID:" Style="{StaticResource createLabelStyle}" />
+          <TextBlock Text="{DynamicResource IdentifierLabel}" Style="{StaticResource createLabelStyle}" />
           <TextBox
             Text="{Binding IDInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
             Style="{StaticResource createTextboxStyle}"
@@ -334,7 +334,7 @@
           />
 
           <TextBlock
-            Text="Tags:"
+            Text="{DynamicResource TagsLabel}"
             Style="{StaticResource createLabelStyle}"
             Grid.Column="0"
             Grid.Row="5"
@@ -373,7 +373,7 @@
             />
 
             <TextBlock
-              Text="Meta Version:"
+              Text="{DynamicResource MetaVersionLabel}"
               Style="{StaticResource createLabelStyle}"
               Grid.Column="1"
             />

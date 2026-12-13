@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using AppCore;
 
 namespace AppUI.Classes
 {
@@ -11,14 +12,15 @@ namespace AppUI.Classes
     {
         public static string BrowseForFile(
             string filter,
-            string title = "Select File",
+            string title = null,
             string initialDir = null
         )
         {
             using (OpenFileDialog fileBrowserDialog = new OpenFileDialog())
             {
                 fileBrowserDialog.Filter = filter;
-                fileBrowserDialog.Title = title;
+                fileBrowserDialog.Title = title
+                    ?? ResourceHelper.Get(StringKey.SelectFileDialogTitle);
                 fileBrowserDialog.AutoUpgradeEnabled = true;
                 fileBrowserDialog.InitialDirectory = initialDir;
 
@@ -55,12 +57,12 @@ namespace AppUI.Classes
             return "";
         }
 
-        public static string OpenSaveDialog(string filter, string title = "Save New File")
+        public static string OpenSaveDialog(string filter, string title = null)
         {
             using (SaveFileDialog saveDialog = new SaveFileDialog())
             {
                 saveDialog.Filter = filter;
-                saveDialog.Title = title;
+                saveDialog.Title = title ?? ResourceHelper.Get(StringKey.SaveNewFileDialogTitle);
 
                 DialogResult result = saveDialog.ShowDialog();
                 if (result == DialogResult.OK)

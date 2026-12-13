@@ -62,7 +62,7 @@
       <ColumnDefinition Width="*" />
     </Grid.ColumnDefinitions>
 
-    <TextBlock Text="ID:" Style="{StaticResource createLabelStyle}" />
+    <TextBlock Text="{DynamicResource IdentifierLabel}" Style="{StaticResource createLabelStyle}" />
     <TextBox
       Text="{Binding IDInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
       Style="{StaticResource createTextboxStyle}"
@@ -148,7 +148,7 @@
     />
 
     <TextBlock
-      Text="Preview:"
+      Text="{DynamicResource PreviewLabel}"
       Style="{StaticResource createLabelStyle}"
       Margin="0,0,5,13"
       VerticalAlignment="Bottom"
@@ -173,7 +173,7 @@
       Grid.Column="2"
     />
 
-    <TextBlock Text="Info Link:" Style="{StaticResource createLabelStyle}" Grid.Row="3" />
+    <TextBlock Text="{DynamicResource InfoLinkLabel}" Style="{StaticResource createLabelStyle}" Grid.Row="3" />
     <TextBox
       Text="{Binding InfoLinkInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
       Style="{StaticResource createTextboxStyle}"
@@ -181,7 +181,7 @@
       Grid.Row="3"
     />
 
-    <TextBlock Text="Donation Link:" Style="{StaticResource createLabelStyle}" Grid.Row="4" />
+    <TextBlock Text="{DynamicResource DonationLinkLabel}" Style="{StaticResource createLabelStyle}" Grid.Row="4" />
     <TextBox
       Text="{Binding DonationLinkInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
       Style="{StaticResource createTextboxStyle}"

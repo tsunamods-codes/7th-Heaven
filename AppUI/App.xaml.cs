@@ -67,6 +67,22 @@ namespace AppUI
             else
             {
                 // A second instance is trying to start.
+                if (
+                    e.Args.Any(argument =>
+                        argument.StartsWith(
+                            "/OPENIROP:",
+                            StringComparison.InvariantCultureIgnoreCase
+                        )
+                    )
+                )
+                {
+                    string language = Sys.Settings.AppLanguage;
+                    SetLanguageDictionary(
+                        string.IsNullOrWhiteSpace(language)
+                            ? GetCultureFromCurrentThread()
+                            : language
+                    );
+                }
                 ProcessCommandLineArgs(e.Args);
             }
         }
@@ -249,20 +265,39 @@ namespace AppUI
                     try
                     {
                         iropFile = parm.Substring(10);
-                        Sys.Message(new WMessage($"Applying patch file {iropFile}", true));
+                        Sys.Message(
+                            new WMessage(
+                                string.Format(
+                                    ResourceHelper.Get(StringKey.PatchApplying),
+                                    iropFile
+                                ),
+                                true
+                            )
+                        );
 
                         importer.ImportProgressChanged += ModPatchImportProgressChanged;
                         bool didPatch = importer.ImportModPatch(iropFile);
 
                         if (didPatch)
                         {
-                            Sys.Message(new WMessage($"Applied patch {iropFile}", true));
+                            Sys.Message(
+                                new WMessage(
+                                    string.Format(
+                                        ResourceHelper.Get(StringKey.PatchApplied),
+                                        iropFile
+                                    ),
+                                    true
+                                )
+                            );
                         }
                         else
                         {
                             Sys.Message(
                                 new WMessage(
-                                    $"Failed to apply patch {iropFile}. Check applog for details.",
+                                    string.Format(
+                                        ResourceHelper.Get(StringKey.PatchFailedCheckLog),
+                                        iropFile
+                                    ),
                                     true
                                 )
                             );
@@ -271,7 +306,14 @@ namespace AppUI
                     catch (Exception ex)
                     {
                         Sys.Message(
-                            new WMessage($"Failed to apply patch {iropFile}: {ex.Message}", true)
+                            new WMessage(
+                                string.Format(
+                                    ResourceHelper.Get(StringKey.PatchFailedWithError),
+                                    iropFile,
+                                    ex.Message
+                                ),
+                                true
+                            )
                             {
                                 LoggedException = ex,
                             }

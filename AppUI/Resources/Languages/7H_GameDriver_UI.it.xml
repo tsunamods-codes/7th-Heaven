@@ -10,7 +10,7 @@
     <Description>Imposta il software di rendering. 'Auto' determina la scelta migliore in base alla tua GPU. Possono verificarsi arresti anomali utilizzando 'OpenGL' con schede AMD.</Description>
     <DefaultValue>renderer_backend = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>Automatico</Text>
       <Settings>renderer_backend = 0</Settings>
     </Option>
     <Option>
@@ -34,10 +34,10 @@
   <Setting xsi:type="DropDown">
     <Group>Grafica</Group>
     <Name>Display</Name>
-    <Description>Sets the preferred display where to run the game.</Description>
+    <Description>Imposta lo schermo preferito su cui eseguire il gioco.</Description>
     <DefaultValue>display_index = -1</DefaultValue>
     <Option>
-      <Text>Primary Display</Text>
+      <Text>Schermo principale</Text>
       <Settings>display_index = -1</Settings>
     </Option>
   </Setting>
@@ -48,7 +48,7 @@
     <Description>Imposta le dimensioni della finestra (o dello schermo intero) di FF7. 'Auto' utilizza la risoluzione originale del gioco in modalità finestra e quella del desktop in modalità schermo intero.</Description>
     <DefaultValue>window_size_x = 0,window_size_y = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>Automatico</Text>
       <Settings>window_size_x = 0,window_size_y = 0</Settings>
     </Option>
   </Setting>
@@ -59,15 +59,15 @@
     <Description>Visualizza il gioco in una finestra o a schermo intero senza bordi.</Description>
     <DefaultValue>fullscreen = false,borderless = false</DefaultValue>
     <Option>
-      <Text>Windowed</Text>
+      <Text>In finestra</Text>
       <Settings>fullscreen = false,borderless = false</Settings>
     </Option>
     <Option>
-      <Text>Fullscreen</Text>
+      <Text>Schermo intero</Text>
       <Settings>fullscreen = true,borderless = false</Settings>
     </Option>
     <Option>
-      <Text>Borderless</Text>
+      <Text>Senza bordi</Text>
       <Settings>fullscreen = false,borderless = true</Settings>
     </Option>
   </Setting>
@@ -86,11 +86,11 @@
       <Settings>aspect_ratio = 1</Settings>
     </Option>
     <Option>
-      <Text>Widescreen (16:9)</Text>
+      <Text>Schermo panoramico (16:9)</Text>
       <Settings>aspect_ratio = 2</Settings>
     </Option>
     <Option>
-      <Text>Widescreen (16:10)</Text>
+      <Text>Schermo panoramico (16:10)</Text>
       <Settings>aspect_ratio = 3</Settings>
     </Option>
   </Setting>
@@ -135,8 +135,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Grafica</Group>
-    <Name>Vertical Uncrop</Name>
-    <Description>Uncrops the image to remove the black bars on the top and bottom of the screen</Description>
+    <Name>Espandi l'immagine verticalmente</Name>
+    <Description>Espande l'immagine per rimuovere le bande nere nella parte superiore e inferiore dello schermo.</Description>
     <DefaultValue>enable_uncrop = true</DefaultValue>
     <TrueSetting>enable_uncrop = true</TrueSetting>
     <FalseSetting>enable_uncrop = false</FalseSetting>
@@ -171,8 +171,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Grafica</Group>
-    <Name>NTSC-J Gamut Mode</Name>
-    <Description>Simulate the color gamut of the 1990s Japanese television sets that FF7 was originally designed for.</Description>
+    <Name>Gamma colori NTSC-J</Name>
+    <Description>Simula la gamma cromatica dei televisori giapponesi degli anni '90 per cui FF7 è stato originariamente progettato.</Description>
     <DefaultValue>enable_ntscj_gamut_mode = false</DefaultValue>
     <TrueSetting>enable_ntscj_gamut_mode = true</TrueSetting>
     <FalseSetting>enable_ntscj_gamut_mode = false</FalseSetting>
@@ -203,7 +203,7 @@
 
   <Setting xsi:type="DropDown">
     <Group>Trucchi</Group>
-    <Name>Soft Reset</Name>
+    <Name>Riavvio rapido</Name>
     <Description>Non configurabile. Causa un immediato Game Over per tornare al menù principale.{0}Utilizzo: CTRL+R o L1+L2+R1+R2+SELECT+START</Description>
     <DefaultValue></DefaultValue>
     <Option>
@@ -274,8 +274,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Auto run</Name>
-    <Description>Enable the auto run behavior. This will make Cloud automatically run depending on how much the left analog stick is tilted.</Description>
+    <Name>Corsa automatica</Name>
+    <Description>Fa correre automaticamente Cloud in base all'inclinazione della levetta analogica sinistra.</Description>
     <DefaultValue>enable_auto_run = false</DefaultValue>
     <TrueSetting>enable_auto_run = true</TrueSetting>
     <FalseSetting>enable_auto_run = false</FalseSetting>
@@ -283,8 +283,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Horizontal Controls</Name>
-    <Description>Enable to invert the camera horizontal movement when controlling the camera in battles.</Description>
+    <Name>Inverti comandi orizzontali</Name>
+    <Description>Inverte il movimento orizzontale della telecamera durante le battaglie.</Description>
     <DefaultValue>enable_inverted_horizontal_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_horizontal_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_horizontal_camera_controls = false</FalseSetting>
@@ -292,8 +292,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Vertical Controls</Name>
-    <Description>Enable to invert the camera vertical movement when controlling the camera in battles.</Description>
+    <Name>Inverti comandi verticali</Name>
+    <Description>Inverte il movimento verticale della telecamera durante le battaglie.</Description>
     <DefaultValue>enable_inverted_vertical_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_vertical_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_vertical_camera_controls = false</FalseSetting>
@@ -320,7 +320,7 @@
   <Setting xsi:type="Checkbox">
     <Group>Avanzate</Group>
     <Name>PSX Mode</Name>
-    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <Description>Renderizza FF7 a 320x240 in formato 4:3 e ingrandisce l'immagine con il metodo del vicino più prossimo. Non si tratta di emulazione PlayStation.</Description>
     <DefaultValue>ff7_psx_mode = false</DefaultValue>
     <TrueSetting>ff7_psx_mode = true</TrueSetting>
     <FalseSetting>ff7_psx_mode = false</FalseSetting>
@@ -377,7 +377,7 @@
     <Description>Moltiplica la risoluzione interna 640x480 per il valore selezionato. Valori più alti richiedono una GPU più potente. Valori più alti possono rimuovere artefatti visivi, Valori con * sono ottimi valori tradeoff tra performance e qualità.</Description>
     <DefaultValue>internal_resolution_scale = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>Automatico</Text>
       <Settings>internal_resolution_scale = 0</Settings>
     </Option>
     <Option>

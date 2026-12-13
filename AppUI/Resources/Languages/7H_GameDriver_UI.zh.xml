@@ -10,7 +10,7 @@
     <Description>选择游戏的软件渲染方式。{0}如果遇到游戏闪退、场景黑屏等问题，可依次尝试每个选项，直到游戏正常。{0}DirectX 11是最稳定的选项。AMD显卡不建议选择OpenGL选项。</Description>
     <DefaultValue>renderer_backend = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>自动</Text>
       <Settings>renderer_backend = 0</Settings>
     </Option>
     <Option>
@@ -389,7 +389,7 @@
     <Description>将内部 640x480 分辨率乘以所选倍数。{0}倍数越高，对显卡性能的要求越高。{0}更高的倍数可消除缩放产生的画面瑕疵，带 * 的选项是性能与图像质量的最佳平衡。</Description>
     <DefaultValue>internal_resolution_scale = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>自动</Text>
       <Settings>internal_resolution_scale = 0</Settings>
     </Option>
     <Option>

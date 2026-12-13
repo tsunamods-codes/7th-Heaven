@@ -345,25 +345,60 @@ namespace AppUI.ViewModels
 
         public string SfxVolumeDisplayText
         {
-            get { return $"{ResourceHelper.Get(StringKey.Volume)}: {SfxVolumeValue}"; }
+            get
+            {
+                return string.Format(
+                    ResourceHelper.Get(StringKey.VolumeDisplayFormat),
+                    ResourceHelper.Get(StringKey.Volume),
+                    SfxVolumeValue
+                );
+            }
         }
 
         public string MusicVolumeDisplayText
         {
-            get { return $"{ResourceHelper.Get(StringKey.Volume)}: {MusicVolumeValue}"; }
+            get
+            {
+                return string.Format(
+                    ResourceHelper.Get(StringKey.VolumeDisplayFormat),
+                    ResourceHelper.Get(StringKey.Volume),
+                    MusicVolumeValue
+                );
+            }
         }
 
         public string VoiceVolumeDisplayText
         {
-            get { return $"{ResourceHelper.Get(StringKey.Volume)}: {VoiceVolumeValue}"; }
+            get
+            {
+                return string.Format(
+                    ResourceHelper.Get(StringKey.VolumeDisplayFormat),
+                    ResourceHelper.Get(StringKey.Volume),
+                    VoiceVolumeValue
+                );
+            }
         }
         public string AmbientVolumeDisplayText
         {
-            get { return $"{ResourceHelper.Get(StringKey.Volume)}: {AmbientVolumeValue}"; }
+            get
+            {
+                return string.Format(
+                    ResourceHelper.Get(StringKey.VolumeDisplayFormat),
+                    ResourceHelper.Get(StringKey.Volume),
+                    AmbientVolumeValue
+                );
+            }
         }
         public string MovieVolumeDisplayText
         {
-            get { return $"{ResourceHelper.Get(StringKey.Volume)}: {MovieVolumeValue}"; }
+            get
+            {
+                return string.Format(
+                    ResourceHelper.Get(StringKey.VolumeDisplayFormat),
+                    ResourceHelper.Get(StringKey.Volume),
+                    MovieVolumeValue
+                );
+            }
         }
 
         public bool IsProgramPopupOpen
@@ -444,9 +479,9 @@ namespace AppUI.ViewModels
             SelectedMidiDevice = loadingDevices;
             MidiDataFormats = new Dictionary<string, string>()
             {
-                { "General MIDI", "GENERAL_MIDI" },
-                { "Soundfont MIDI (Creative AWE32/AWE64)", "SOUNDFONT_MIDI" },
-                { "Yamaha XG MIDI", "YAMAHA_XG" },
+                { ResourceHelper.Get(StringKey.GeneralMidi), "GENERAL_MIDI" },
+                { ResourceHelper.Get(StringKey.SoundfontMidi), "SOUNDFONT_MIDI" },
+                { ResourceHelper.Get(StringKey.YamahaXgMidi), "YAMAHA_XG" },
             };
 
             if (Sys.Settings.FF7InstalledVersion != FF7Version.Original98)
@@ -457,8 +492,15 @@ namespace AppUI.ViewModels
 
         internal async Task InitDevicesAsync()
         {
-            Task<Dictionary<string, Guid>> soundTask = Task.Run(InitSoundDevices);
-            Task<Dictionary<string, int>> midiTask = Task.Run(InitMidiDevices);
+            string autoSoundDevice = ResourceHelper.Get(StringKey.AutoSwitchWindowsDefault);
+            string defaultMidiDevice = ResourceHelper.Get(StringKey.DefaultMidiDevice);
+            string midiDeviceNameFormat = ResourceHelper.Get(StringKey.MidiDeviceNameFormat);
+            Task<Dictionary<string, Guid>> soundTask = Task.Run(() =>
+                InitSoundDevices(autoSoundDevice)
+            );
+            Task<Dictionary<string, int>> midiTask = Task.Run(() =>
+                InitMidiDevices(defaultMidiDevice, midiDeviceNameFormat)
+            );
             await Task.WhenAll(soundTask, midiTask);
 
             SoundDeviceGuids = await soundTask;
@@ -793,11 +835,11 @@ namespace AppUI.ViewModels
             }
         }
 
-        private Dictionary<string, Guid> InitSoundDevices()
+        private Dictionary<string, Guid> InitSoundDevices(string autoSoundDevice)
         {
             var deviceGuids = new Dictionary<string, Guid>();
 
-            deviceGuids.Add("Auto-Switch (Windows Default)", Guid.Empty);
+            deviceGuids.Add(autoSoundDevice, Guid.Empty);
 
             for (int n = 0; n < WaveOut.DeviceCount; n++)
             {
@@ -842,7 +884,10 @@ namespace AppUI.ViewModels
             return deviceGuids;
         }
 
-        private Dictionary<string, int> InitMidiDevices()
+        private Dictionary<string, int> InitMidiDevices(
+            string defaultMidiDevice,
+            string deviceNameFormat
+        )
         {
             var deviceIDs = new Dictionary<string, int>();
 
@@ -852,12 +897,15 @@ namespace AppUI.ViewModels
             {
                 for (int n = 0; n < numofMidiDevices; n++)
                 {
-                    deviceIDs.Add($"{n}: " + MidiOut.DeviceInfo(n).ProductName, n);
+                    deviceIDs.Add(
+                        string.Format(deviceNameFormat, n, MidiOut.DeviceInfo(n).ProductName),
+                        n
+                    );
                 }
             }
             else
             {
-                deviceIDs.Add("0: Default MIDI Device", 0);
+                deviceIDs.Add(string.Format(deviceNameFormat, 0, defaultMidiDevice), 0);
             }
 
             return deviceIDs;

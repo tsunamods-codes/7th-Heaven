@@ -19,6 +19,11 @@ namespace AppUI.ViewModels
     {
         private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
 
+        private const string PackContextMenuKey =
+            @"HKEY_CLASSES_ROOT\Directory\shell\Pack into IRO";
+        private const string UnpackContextMenuKey =
+            @"HKEY_CLASSES_ROOT\7thHeavenIRO\shell\Unpack IRO";
+
         private string _fF7ExePathInput;
         private string _libraryPathInput;
         private bool _autoSortModsByDefault;
@@ -509,8 +514,8 @@ namespace AppUI.ViewModels
                         else
                         {
                             MessageDialogWindow.Show(
-                                "Looks like you're using a previously converted Steam to 1998 Game Copy. It is suggested to install a fresh copy of the game from Steam and relaunch this app. The application will now close.",
-                                "This installation is now unsupported",
+                                ResourceHelper.Get(StringKey.UnsupportedConvertedSteamMessage),
+                                ResourceHelper.Get(StringKey.UnsupportedConvertedSteamTitle),
                                 System.Windows.MessageBoxButton.OK,
                                 System.Windows.MessageBoxImage.Error
                             );
@@ -709,7 +714,7 @@ namespace AppUI.ViewModels
             {
                 var dialogResult = MessageDialogWindow.Show(
                     ResourceHelper.Get(StringKey.PromptMoveModsToNewLibrary),
-                    "Library Location Changed",
+                    ResourceHelper.Get(StringKey.LibraryLocationChanged),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question
                 );
@@ -758,7 +763,13 @@ namespace AppUI.ViewModels
 
                     Sys.Message(
                         new WMessage(
-                            $"Downloading and extracting the latest FFNx {Sys.Settings.FFNxUpdateChannel} version to {Sys.InstallPath}..."
+                            string.Format(
+                                ResourceHelper.Get(StringKey.FFNxDownloadingTo),
+                                LocalizedOptionConverter.GetDisplayName(
+                                    Sys.Settings.FFNxUpdateChannel
+                                ),
+                                Sys.InstallPath
+                            )
                         )
                     );
                     updater.DownloadAndExtractLatestVersion(Sys.Settings.FFNxUpdateChannel);
@@ -766,9 +777,7 @@ namespace AppUI.ViewModels
                 catch (Exception ex)
                 {
                     Sys.Message(
-                        new WMessage(
-                            $"Something went wrong while attempting to install FFNx. See logs."
-                        )
+                        new WMessage(ResourceHelper.Get(StringKey.FFNxInstallFailedSeeLog))
                     );
                     Logger.Error(ex);
                     return false;
@@ -820,6 +829,11 @@ namespace AppUI.ViewModels
             }
 
             RegistryHelper.CommitTransaction();
+
+            if (Sys.Settings.HasOption(GeneralOptions.Show7HInFileExplorerContextMenu))
+                VerifyExplorerContextMenuCaptions();
+            else
+                SHChangeNotify(0x08000000, 0x0000, IntPtr.Zero, IntPtr.Zero);
 
             // ensure only applying option if it has changed
             if (
@@ -1125,30 +1139,23 @@ namespace AppUI.ViewModels
             try
             {
                 // create registry keys for 'Pack IRO' for folders
+                RegistryHelper.SetValueIfChanged(PackContextMenuKey, "Icon", $"\"{Sys._7HExe}\"");
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\Directory\\shell\\Pack into IRO",
-                    "Icon",
-                    $"\"{Sys._7HExe}\""
-                );
-                RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\Directory\\shell\\Pack into IRO\\command",
+                    $"{PackContextMenuKey}\\command",
                     "",
                     $"\"{Sys._7HExe}\" /PACKIRO:\"%1\""
                 );
 
                 // create registry keys for 'Unpack IRO' for files
+                RegistryHelper.SetValueIfChanged(UnpackContextMenuKey, "Icon", $"\"{Sys._7HExe}\"");
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\7thHeavenIRO\\shell\\Unpack IRO",
-                    "Icon",
-                    $"\"{Sys._7HExe}\""
-                );
-                RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\7thHeavenIRO\\shell\\Unpack IRO\\command",
+                    $"{UnpackContextMenuKey}\\command",
                     "",
                     $"\"{Sys._7HExe}\" /UNPACKIRO:\"%1\""
                 );
 
-                SHChangeNotify(0x08000000, 0x0000, IntPtr.Zero, IntPtr.Zero);
+                var (packCaption, unpackCaption) = GetExplorerContextMenuCaptions();
+                QueueExplorerContextMenuCaptions(packCaption, unpackCaption);
 
                 return true;
             }
@@ -1175,10 +1182,8 @@ namespace AppUI.ViewModels
         {
             try
             {
-                RegistryHelper.DeleteKey("HKEY_CLASSES_ROOT\\Directory\\shell\\Pack into IRO");
-                RegistryHelper.DeleteKey("HKEY_CLASSES_ROOT\\7thHeavenIRO\\shell\\Unpack IRO");
-
-                SHChangeNotify(0x08000000, 0x0000, IntPtr.Zero, IntPtr.Zero);
+                RegistryHelper.DeleteKey(PackContextMenuKey);
+                RegistryHelper.DeleteKey(UnpackContextMenuKey);
 
                 return true;
             }
@@ -1193,6 +1198,123 @@ namespace AppUI.ViewModels
                     )
                 );
                 return false;
+            }
+        }
+
+        private static (string pack, string unpack) GetExplorerContextMenuCaptions()
+        {
+            string pack = ResourceHelper.Get(StringKey.ExplorerPackIro);
+            string unpack = ResourceHelper.Get(StringKey.UnpackIRO);
+            if (string.IsNullOrWhiteSpace(pack) || string.IsNullOrWhiteSpace(unpack))
+                throw new InvalidOperationException("Explorer context menu captions are missing.");
+            return (pack, unpack);
+        }
+
+        private static void QueueExplorerContextMenuCaptions(string pack, string unpack)
+        {
+            RegistryHelper.SetValueIfChanged(PackContextMenuKey, "MUIVerb", pack);
+            RegistryHelper.SetValueIfChanged(UnpackContextMenuKey, "MUIVerb", unpack);
+        }
+
+        private static bool ExplorerContextMenuCaptionsMatch(string pack, string unpack)
+        {
+            return string.Equals(
+                    RegistryHelper.GetValue(PackContextMenuKey, "MUIVerb") as string,
+                    pack,
+                    StringComparison.Ordinal
+                )
+                && string.Equals(
+                    RegistryHelper.GetValue(UnpackContextMenuKey, "MUIVerb") as string,
+                    unpack,
+                    StringComparison.Ordinal
+                );
+        }
+
+        private static void ReportExplorerContextMenuError(Exception error = null)
+        {
+            if (error != null)
+                Logger.Error(error);
+            Sys.Message(
+                new WMessage(
+                    StringKey.FailedToCreate7thHeavenContextMenuEntries,
+                    WMessageLogLevel.Error,
+                    error
+                )
+            );
+        }
+
+        private static void VerifyExplorerContextMenuCaptions()
+        {
+            try
+            {
+                var (pack, unpack) = GetExplorerContextMenuCaptions();
+                if (!ExplorerContextMenuCaptionsMatch(pack, unpack))
+                {
+                    ReportExplorerContextMenuError();
+                    return;
+                }
+
+                SHChangeNotify(0x08000000, 0x0000, IntPtr.Zero, IntPtr.Zero);
+            }
+            catch (Exception error)
+                when (error
+                        is IOException
+                            or UnauthorizedAccessException
+                            or System.Security.SecurityException
+                            or InvalidOperationException
+                )
+            {
+                ReportExplorerContextMenuError(error);
+            }
+        }
+
+        internal static void RefreshExplorerContextMenuCaptions()
+        {
+            if (!Sys.Settings.HasOption(GeneralOptions.Show7HInFileExplorerContextMenu))
+                return;
+
+            bool transactionStarted = false;
+            try
+            {
+                var (pack, unpack) = GetExplorerContextMenuCaptions();
+                if (ExplorerContextMenuCaptionsMatch(pack, unpack))
+                    return;
+
+                if (
+                    RegistryHelper.GetValue($"{PackContextMenuKey}\\command", "")
+                        is not string packCommand
+                    || string.IsNullOrWhiteSpace(packCommand)
+                    || RegistryHelper.GetValue($"{UnpackContextMenuKey}\\command", "")
+                        is not string unpackCommand
+                    || string.IsNullOrWhiteSpace(unpackCommand)
+                )
+                {
+                    ReportExplorerContextMenuError();
+                    return;
+                }
+
+                RegistryHelper.BeginTransaction();
+                transactionStarted = true;
+                QueueExplorerContextMenuCaptions(pack, unpack);
+                bool committed = RegistryHelper.TryCommitTransaction();
+                transactionStarted = false;
+                if (committed)
+                    VerifyExplorerContextMenuCaptions();
+            }
+            catch (Exception error)
+                when (error
+                        is IOException
+                            or UnauthorizedAccessException
+                            or System.Security.SecurityException
+                            or InvalidOperationException
+                )
+            {
+                ReportExplorerContextMenuError(error);
+            }
+            finally
+            {
+                if (transactionStarted)
+                    RegistryHelper.CancelTransaction();
             }
         }
 

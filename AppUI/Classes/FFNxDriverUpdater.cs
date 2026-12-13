@@ -118,8 +118,10 @@ namespace AppUI.Classes
                 },
                 SaveFilePath = GetUpdateInfoPath(),
                 Category = DownloadCategory.AppUpdate,
-                ItemName =
-                    $"Checking for FFNx Updates using channel {Sys.Settings.FFNxUpdateChannel.ToString()}...",
+                ItemName = string.Format(
+                    ResourceHelper.Get(StringKey.FFNxCheckingChannel),
+                    LocalizedOptionConverter.GetDisplayName(Sys.Settings.FFNxUpdateChannel)
+                ),
             };
 
             download.IProc = new Install.InstallProcedureCallback(e =>
@@ -146,8 +148,12 @@ namespace AppUI.Classes
                                     if (
                                         MessageDialogWindow
                                             .Show(
-                                                $"New FFNx driver version found!\n\nCurrently installed: {curVersion.ToString()}\nNew Version: {newVersion.ToString()}\n\nWould you like to update?",
-                                                "Update found!",
+                                                string.Format(
+                                                    ResourceHelper.Get(StringKey.FFNxUpdateConfirm),
+                                                    curVersion,
+                                                    newVersion
+                                                ),
+                                                ResourceHelper.Get(StringKey.UpdateFound),
                                                 System.Windows.MessageBoxButton.YesNo,
                                                 System.Windows.MessageBoxImage.Question
                                             )
@@ -175,7 +181,7 @@ namespace AppUI.Classes
                                         )
                                         {
                                             window.ViewModel.FFNxUpdateVersion =
-                                                $"{newVersion.ToString()} ({channel})";
+                                                $"{newVersion.ToString()} ({LocalizedOptionConverter.GetDisplayName(channel)})";
                                         }
                                     });
                                 }
@@ -183,8 +189,11 @@ namespace AppUI.Classes
                             case 0: // SAME
                                 if (manualCheck)
                                     MessageDialogWindow.Show(
-                                        "Your FFNx driver version is up to date!",
-                                        "No update found",
+                                        string.Format(
+                                            ResourceHelper.Get(StringKey.UpdateVersionCurrent),
+                                            "FFNx"
+                                        ),
+                                        ResourceHelper.Get(StringKey.UpdateNoUpdateFound),
                                         System.Windows.MessageBoxButton.OK,
                                         System.Windows.MessageBoxImage.Information
                                     );
@@ -195,8 +204,15 @@ namespace AppUI.Classes
                                     if (
                                         MessageDialogWindow
                                             .Show(
-                                                $"Your FFNx driver version is newer than the one offered by your channel management setting.\n\nCurrently installed: {curVersion.ToString()}\nVersion being offered: {newVersion.ToString()}\n\nContinue with the downgrade?",
-                                                "Update found!",
+                                                string.Format(
+                                                    ResourceHelper.Get(
+                                                        StringKey.UpdateDowngradeConfirm
+                                                    ),
+                                                    "FFNx",
+                                                    curVersion,
+                                                    newVersion
+                                                ),
+                                                ResourceHelper.Get(StringKey.UpdateFound),
                                                 System.Windows.MessageBoxButton.YesNo,
                                                 System.Windows.MessageBoxImage.Question
                                             )
@@ -213,16 +229,19 @@ namespace AppUI.Classes
                     catch (Exception)
                     {
                         MessageDialogWindow.Show(
-                            "Something went wrong while checking for FFNx updates. Please try again later.",
-                            "Error",
+                            string.Format(ResourceHelper.Get(StringKey.UpdateCheckFailed), "FFNx"),
+                            ResourceHelper.Get(StringKey.Error),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Error
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text =
-                                    $"Could not parse the FFNx release json at {GetUpdateChannel(channel)}",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateParseFailedStatus),
+                                    "FFNx",
+                                    GetUpdateChannel(channel)
+                                ),
                                 LoggedException = e.Error,
                             }
                         );
@@ -231,16 +250,19 @@ namespace AppUI.Classes
                 else
                 {
                     MessageDialogWindow.Show(
-                        "Something went wrong while checking for FFNx updates. Please try again later.",
-                        "Error",
+                        string.Format(ResourceHelper.Get(StringKey.UpdateCheckFailed), "FFNx"),
+                        ResourceHelper.Get(StringKey.Error),
                         System.Windows.MessageBoxButton.OK,
                         System.Windows.MessageBoxImage.Error
                     );
                     Sys.Message(
                         new WMessage()
                         {
-                            Text =
-                                $"Could not fetch for FFNx updates at {GetUpdateChannel(channel)}",
+                            Text = string.Format(
+                                ResourceHelper.Get(StringKey.UpdateFetchFailedStatus),
+                                "FFNx",
+                                GetUpdateChannel(channel)
+                            ),
                             LoggedException = e.Error,
                         }
                     );
@@ -262,8 +284,10 @@ namespace AppUI.Classes
                 },
                 SaveFilePath = GetUpdateInfoPath(),
                 Category = DownloadCategory.AppUpdate,
-                ItemName =
-                    $"Fetching the latest FFNx version using channel {Sys.Settings.FFNxUpdateChannel.ToString()}...",
+                ItemName = string.Format(
+                    ResourceHelper.Get(StringKey.FFNxFetchingLatest),
+                    LocalizedOptionConverter.GetDisplayName(Sys.Settings.FFNxUpdateChannel)
+                ),
             };
 
             download.IProc = new Install.InstallProcedureCallback(e =>
@@ -288,16 +312,19 @@ namespace AppUI.Classes
                     catch (Exception)
                     {
                         MessageDialogWindow.Show(
-                            "Something went wrong while checking for FFNx updates. Please try again later.",
-                            "Error",
+                            string.Format(ResourceHelper.Get(StringKey.UpdateCheckFailed), "FFNx"),
+                            ResourceHelper.Get(StringKey.Error),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Error
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text =
-                                    $"Could not parse the FFNx release json at {GetUpdateChannel(channel)}",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateParseFailedStatus),
+                                    "FFNx",
+                                    GetUpdateChannel(channel)
+                                ),
                                 LoggedException = e.Error,
                             }
                         );
@@ -306,16 +333,19 @@ namespace AppUI.Classes
                 else
                 {
                     MessageDialogWindow.Show(
-                        "Something went wrong while checking for FFNx updates. Please try again later.",
-                        "Error",
+                        string.Format(ResourceHelper.Get(StringKey.UpdateCheckFailed), "FFNx"),
+                        ResourceHelper.Get(StringKey.Error),
                         System.Windows.MessageBoxButton.OK,
                         System.Windows.MessageBoxImage.Error
                     );
                     Sys.Message(
                         new WMessage()
                         {
-                            Text =
-                                $"Could not fetch for FFNx updates at {GetUpdateChannel(channel)}",
+                            Text = string.Format(
+                                ResourceHelper.Get(StringKey.UpdateFetchFailedStatus),
+                                "FFNx",
+                                GetUpdateChannel(channel)
+                            ),
                             LoggedException = e.Error,
                         }
                     );
@@ -339,7 +369,11 @@ namespace AppUI.Classes
                         url.Substring(url.LastIndexOf("/") + 1)
                     ),
                     Category = DownloadCategory.AppUpdate,
-                    ItemName = $"Downloading FFNx Update {url}...",
+                    ItemName = string.Format(
+                        ResourceHelper.Get(StringKey.UpdateDownloadingFrom),
+                        "FFNx",
+                        url
+                    ),
                 };
 
                 download.IProc = new Install.InstallProcedureCallback(e =>
@@ -388,15 +422,22 @@ namespace AppUI.Classes
                         catch (Exception ex)
                         {
                             MessageDialogWindow.Show(
-                                "Something went wrong while installing the FFNx update. Please try again later.",
-                                "Error",
+                                string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateInstallFailed),
+                                    "FFNx"
+                                ),
+                                ResourceHelper.Get(StringKey.Error),
                                 System.Windows.MessageBoxButton.OK,
                                 System.Windows.MessageBoxImage.Error
                             );
                             Sys.Message(
                                 new WMessage()
                                 {
-                                    Text = $"Could not install the FFNx update {url}",
+                                    Text = string.Format(
+                                        ResourceHelper.Get(StringKey.UpdateInstallFailedStatus),
+                                        "FFNx",
+                                        url
+                                    ),
                                     LoggedException = ex,
                                     LogLevel = WMessageLogLevel.Error,
                                 }
@@ -407,30 +448,45 @@ namespace AppUI.Classes
                         SwitchToModPanel();
 
                         MessageDialogWindow.Show(
-                            $"Successfully updated FFNx to version {version}.\n\nEnjoy!",
-                            "Success",
+                            string.Format(
+                                ResourceHelper.Get(StringKey.UpdateInstalled),
+                                "FFNx",
+                                version
+                            ),
+                            ResourceHelper.Get(StringKey.UpdateSuccess),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Information
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text = $"Successfully updated FFNx to version {version}",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateInstalledStatus),
+                                    "FFNx",
+                                    version
+                                ),
                             }
                         );
                     }
                     else
                     {
                         MessageDialogWindow.Show(
-                            "Something went wrong while downloading the FFNx update. Please try again later.",
-                            "Error",
+                            string.Format(
+                                ResourceHelper.Get(StringKey.UpdateDownloadFailed),
+                                "FFNx"
+                            ),
+                            ResourceHelper.Get(StringKey.Error),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Error
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text = $"Could not download the FFNx update {url}",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateDownloadFailedStatus),
+                                    "FFNx",
+                                    url
+                                ),
                                 LoggedException = e.Error,
                             }
                         );
@@ -442,8 +498,8 @@ namespace AppUI.Classes
             else
             {
                 MessageDialogWindow.Show(
-                    "Something went wrong while downloading the FFNx update. Please try again later.",
-                    "Error",
+                    string.Format(ResourceHelper.Get(StringKey.UpdateDownloadFailed), "FFNx"),
+                    ResourceHelper.Get(StringKey.Error),
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Error
                 );

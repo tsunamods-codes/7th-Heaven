@@ -234,7 +234,11 @@ namespace AppUI.ViewModels
                         return false;
                     }
 
-                    Sys.Message(new WMessage($"Successfully applied patch {fileName}!"));
+                    Sys.Message(
+                        new WMessage(
+                            string.Format(ResourceHelper.Get(StringKey.ModPatchSucceeded), fileName)
+                        )
+                    );
                 }
                 else
                 {
@@ -246,7 +250,10 @@ namespace AppUI.ViewModels
                     );
                     Sys.Message(
                         new WMessage(
-                            $"{ResourceHelper.Get(StringKey.SuccessfullyImported)} {fileName}!"
+                            string.Format(
+                                ResourceHelper.Get(StringKey.ModImportSucceeded),
+                                fileName
+                            )
                         )
                     );
                 }
@@ -329,7 +336,7 @@ namespace AppUI.ViewModels
 
                 Sys.Message(
                     new WMessage(
-                        $"{ResourceHelper.Get(StringKey.SuccessfullyImported)} {folderName}!",
+                        string.Format(ResourceHelper.Get(StringKey.ModImportSucceeded), folderName),
                         true
                     )
                 );
@@ -416,7 +423,10 @@ namespace AppUI.ViewModels
 
                 Sys.Message(
                     new WMessage(
-                        $"{ResourceHelper.Get(StringKey.SuccessfullyImported)} {modImportCount} mod(s)!",
+                        string.Format(
+                            ResourceHelper.Get(StringKey.ModBatchImportSucceeded),
+                            modImportCount
+                        ),
                         true
                     )
                 );
@@ -426,7 +436,7 @@ namespace AppUI.ViewModels
             {
                 Logger.Error(de);
                 MessageDialogWindow.Show(
-                    $"{ResourceHelper.Get(StringKey.CanNotImportMod)}(s). {de.Message}",
+                    string.Format(ResourceHelper.Get(StringKey.ModBatchImportError), de.Message),
                     ResourceHelper.Get(StringKey.ImportError),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error

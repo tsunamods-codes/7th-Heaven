@@ -34,10 +34,10 @@
   <Setting xsi:type="DropDown">
     <Group>Gráficos</Group>
     <Name>Display</Name>
-    <Description>Sets the preferred display where to run the game.</Description>
+    <Description>Define la pantalla preferida para ejecutar el juego.</Description>
     <DefaultValue>display_index = -1</DefaultValue>
     <Option>
-      <Text>Primary Display</Text>
+      <Text>Pantalla principal</Text>
       <Settings>display_index = -1</Settings>
     </Option>
   </Setting>
@@ -97,8 +97,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Gráficos</Group>
-    <Name>Vertical Uncrop</Name>
-    <Description>Uncrops the image to remove the black bars on the top and bottom of the screen</Description>
+    <Name>Ampliar imagen verticalmente</Name>
+    <Description>Amplía la imagen para eliminar las franjas negras superior e inferior de la pantalla.</Description>
     <DefaultValue>enable_uncrop = true</DefaultValue>
     <TrueSetting>enable_uncrop = true</TrueSetting>
     <FalseSetting>enable_uncrop = false</FalseSetting>
@@ -106,7 +106,7 @@
 
   <Setting xsi:type="DropDown">
     <Group>Gráficos</Group>
-    <Name>Antialiasing</Name>
+    <Name>Suavizado de bordes</Name>
     <Description>Aplica un filtro MSAA de 2x / 4x / 8x / 16x. Reduce los dientes de sierra y mejora la calidad de la imagen. Puede afectar severamente al rendimiento.</Description>
     <DefaultValue>enable_antialiasing = 0</DefaultValue>
     <Option>
@@ -171,8 +171,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Gráficos</Group>
-    <Name>NTSC-J Gamut Mode</Name>
-    <Description>Simulate the color gamut of the 1990s Japanese television sets that FF7 was originally designed for.</Description>
+    <Name>Gama de colores NTSC-J</Name>
+    <Description>Simula la gama de colores de los televisores japoneses de los años 90 para los que se diseñó originalmente FF7.</Description>
     <DefaultValue>enable_ntscj_gamut_mode = false</DefaultValue>
     <TrueSetting>enable_ntscj_gamut_mode = true</TrueSetting>
     <FalseSetting>enable_ntscj_gamut_mode = false</FalseSetting>
@@ -274,8 +274,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Auto run</Name>
-    <Description>Enable the auto run behavior. This will make Cloud automatically run depending on how much the left analog stick is tilted.</Description>
+    <Name>Carrera automática</Name>
+    <Description>Hace que Cloud corra automáticamente según la inclinación de la palanca analógica izquierda.</Description>
     <DefaultValue>enable_auto_run = false</DefaultValue>
     <TrueSetting>enable_auto_run = true</TrueSetting>
     <FalseSetting>enable_auto_run = false</FalseSetting>
@@ -283,8 +283,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Horizontal Controls</Name>
-    <Description>Enable to invert the camera horizontal movement when controlling the camera in battles.</Description>
+    <Name>Invertir controles horizontales</Name>
+    <Description>Invierte el movimiento horizontal de la cámara durante las batallas.</Description>
     <DefaultValue>enable_inverted_horizontal_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_horizontal_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_horizontal_camera_controls = false</FalseSetting>
@@ -292,8 +292,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Vertical Controls</Name>
-    <Description>Enable to invert the camera vertical movement when controlling the camera in battles.</Description>
+    <Name>Invertir controles verticales</Name>
+    <Description>Invierte el movimiento vertical de la cámara durante las batallas.</Description>
     <DefaultValue>enable_inverted_vertical_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_vertical_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_vertical_camera_controls = false</FalseSetting>
@@ -321,7 +321,7 @@
   <Setting xsi:type="Checkbox">
     <Group>Avanzado</Group>
     <Name>PSX Mode</Name>
-    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <Description>Renderiza FF7 a 320x240 en formato 4:3 y amplía la imagen mediante el escalado por vecino más cercano. Esto no es una emulación de PlayStation.</Description>
     <DefaultValue>ff7_psx_mode = false</DefaultValue>
     <TrueSetting>ff7_psx_mode = true</TrueSetting>
     <FalseSetting>ff7_psx_mode = false</FalseSetting>
@@ -378,7 +378,7 @@
     <Description>Multiplica la resolución interna de 640x480 por el valor siguiente. Un valor más alto necesita una GPU más potente. Los valores más altos puede que eliminen los artefactos en el escalado, * Los valores son para conseguir una calidad del rendimiento óptima.</Description>
     <DefaultValue>internal_resolution_scale = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>Automático</Text>
       <Settings>internal_resolution_scale = 0</Settings>
     </Option>
     <Option>

@@ -332,7 +332,7 @@
   <Setting xsi:type="Checkbox">
     <Group>詳細設定</Group>
     <Name>PSX Mode</Name>
-    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <Description>FF7を4:3の320x240で描画し、ニアレストネイバー法で拡大します。PlayStationのエミュレーションではありません。</Description>
     <DefaultValue>ff7_psx_mode = false</DefaultValue>
     <TrueSetting>ff7_psx_mode = true</TrueSetting>
     <FalseSetting>ff7_psx_mode = false</FalseSetting>

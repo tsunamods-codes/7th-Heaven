@@ -86,7 +86,8 @@ namespace AppUI.Classes
                 Links = new List<string>() { LocationUtil.FormatHttpUrl(GetUpdateChannel()) },
                 SaveFilePath = GetUpdateInfoPath(),
                 Category = DownloadCategory.AppUpdate,
-                ItemName = $"{ResourceHelper.Get(StringKey.CheckingForUpdatesUsingChannel)} Stable",
+                ItemName =
+                    $"{ResourceHelper.Get(StringKey.CheckingForUpdatesUsingChannel)} {ResourceHelper.Get(StringKey.UpdateChannelStable)}",
             };
 
             download.IProc = new Install.InstallProcedureCallback(e =>
@@ -119,7 +120,12 @@ namespace AppUI.Classes
                                                 $"ReShade - {GetCurrentVersion()}",
                                                 newVersion.ToString()
                                             ),
-                                            "See https://reshade.me/ for more information.",
+                                            string.Format(
+                                                ResourceHelper.Get(
+                                                    StringKey.ReShadeMoreInformation
+                                                ),
+                                                "https://reshade.me/"
+                                            ),
                                             ResourceHelper.Get(StringKey.NewVersionAvailable),
                                             System.Windows.MessageBoxButton.YesNo,
                                             System.Windows.MessageBoxImage.Question
@@ -134,8 +140,11 @@ namespace AppUI.Classes
                             case 0: // SAME
                                 if (manualCheck)
                                     MessageDialogWindow.Show(
-                                        "ReShade version is up to date!",
-                                        "No update found",
+                                        string.Format(
+                                            ResourceHelper.Get(StringKey.UpdateVersionCurrent),
+                                            "ReShade"
+                                        ),
+                                        ResourceHelper.Get(StringKey.UpdateNoUpdateFound),
                                         System.Windows.MessageBoxButton.OK,
                                         System.Windows.MessageBoxImage.Information
                                     );
@@ -144,8 +153,15 @@ namespace AppUI.Classes
                                 if (
                                     MessageDialogWindow
                                         .Show(
-                                            $"Your ReShade version is newer than the one being offered by your channel management setting.\n\nCurrently installed: {curVersion.ToString()}\nVersion being offered: {newVersion.ToString()}\n\nContinue with the downgrade?",
-                                            "Update found!",
+                                            string.Format(
+                                                ResourceHelper.Get(
+                                                    StringKey.UpdateDowngradeConfirm
+                                                ),
+                                                "ReShade",
+                                                curVersion,
+                                                newVersion
+                                            ),
+                                            ResourceHelper.Get(StringKey.UpdateFound),
                                             System.Windows.MessageBoxButton.YesNo,
                                             System.Windows.MessageBoxImage.Question
                                         )
@@ -161,16 +177,22 @@ namespace AppUI.Classes
                     catch (Exception)
                     {
                         MessageDialogWindow.Show(
-                            "Something went wrong while checking for ReShade updates. Please try again later.",
-                            "Error",
+                            string.Format(
+                                ResourceHelper.Get(StringKey.UpdateCheckFailed),
+                                "ReShade"
+                            ),
+                            ResourceHelper.Get(StringKey.Error),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Error
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text =
-                                    $"Could not parse the ReShade release json at {GetUpdateChannel()}",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateParseFailedStatus),
+                                    "ReShade",
+                                    GetUpdateChannel()
+                                ),
                                 LoggedException = e.Error,
                             }
                         );
@@ -179,15 +201,19 @@ namespace AppUI.Classes
                 else
                 {
                     MessageDialogWindow.Show(
-                        "Something went wrong while checking for ReShade updates. Please try again later.",
-                        "Error",
+                        string.Format(ResourceHelper.Get(StringKey.UpdateCheckFailed), "ReShade"),
+                        ResourceHelper.Get(StringKey.Error),
                         System.Windows.MessageBoxButton.OK,
                         System.Windows.MessageBoxImage.Error
                     );
                     Sys.Message(
                         new WMessage()
                         {
-                            Text = $"Could not fetch for ReShade updates at {GetUpdateChannel()}",
+                            Text = string.Format(
+                                ResourceHelper.Get(StringKey.UpdateFetchFailedStatus),
+                                "ReShade",
+                                GetUpdateChannel()
+                            ),
                             LoggedException = e.Error,
                         }
                     );
@@ -211,7 +237,11 @@ namespace AppUI.Classes
                         url.Substring(url.LastIndexOf("/") + 1)
                     ),
                     Category = DownloadCategory.AppUpdate,
-                    ItemName = $"Downloading ReShade Update {url}...",
+                    ItemName = string.Format(
+                        ResourceHelper.Get(StringKey.UpdateDownloadingFrom),
+                        "ReShade",
+                        url
+                    ),
                 };
 
                 download.IProc = new Install.InstallProcedureCallback(e =>
@@ -254,31 +284,45 @@ namespace AppUI.Classes
                         SwitchToModPanel();
 
                         MessageDialogWindow.Show(
-                            $"Successfully updated ReShade to version {version}.\n\nEnjoy!",
-                            "Success",
+                            string.Format(
+                                ResourceHelper.Get(StringKey.UpdateInstalled),
+                                "ReShade",
+                                version
+                            ),
+                            ResourceHelper.Get(StringKey.UpdateSuccess),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Information
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text =
-                                    $"Successfully extracted the ReShade version {version}. Ready to launch the update.",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateExtractedStatus),
+                                    "ReShade",
+                                    version
+                                ),
                             }
                         );
                     }
                     else
                     {
                         MessageDialogWindow.Show(
-                            "Something went wrong while downloading the ReShade update. Please try again later.",
-                            "Error",
+                            string.Format(
+                                ResourceHelper.Get(StringKey.UpdateDownloadFailed),
+                                "ReShade"
+                            ),
+                            ResourceHelper.Get(StringKey.Error),
                             System.Windows.MessageBoxButton.OK,
                             System.Windows.MessageBoxImage.Error
                         );
                         Sys.Message(
                             new WMessage()
                             {
-                                Text = $"Could not download the ReShade update {url}",
+                                Text = string.Format(
+                                    ResourceHelper.Get(StringKey.UpdateDownloadFailedStatus),
+                                    "ReShade",
+                                    url
+                                ),
                                 LoggedException = e.Error,
                             }
                         );
@@ -290,8 +334,8 @@ namespace AppUI.Classes
             else
             {
                 MessageDialogWindow.Show(
-                    "Something went wrong while downloading the ReShade update. Please try again later.",
-                    "Error",
+                    string.Format(ResourceHelper.Get(StringKey.UpdateDownloadFailed), "ReShade"),
+                    ResourceHelper.Get(StringKey.Error),
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Error
                 );

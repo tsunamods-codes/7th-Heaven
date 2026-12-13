@@ -65,7 +65,7 @@
   <system:String x:Key="LinkLabel">Σύνδεσμος:</system:String>
   <system:String x:Key="ReadmeLabel">Διάβασέ με:</system:String>
   <system:String x:Key="ReleaseNotesLabel">Σημειώσεις Κυκλοφορίας:</system:String>
-  <system:String x:Key="DonationLinkLabel">Donation Link:</system:String>
+  <system:String x:Key="DonationLinkLabel">Σύνδεσμος δωρεών:</system:String>
 
   <system:String x:Key="NoPreviewImage">Καμιά εικόνα προεπισκόπισης</system:String>
 
@@ -168,9 +168,9 @@
   <system:String x:Key="MidiDataLabel">Δεδομένα MIDI:</system:String>
   <system:String x:Key="SFXVolumeLabel">Ενταση ηχητικών εφέ:</system:String>
   <system:String x:Key="MusicVolumeLabel">Ενταση της μουσικής:</system:String>
-  <system:String x:Key="VoiceVolumeLabel">Voice Volume:</system:String>
-  <system:String x:Key="AmbientVolumeLabel">Ambient Volume:</system:String>
-  <system:String x:Key="MovieVolumeLabel">Movie Volume:</system:String>
+  <system:String x:Key="VoiceVolumeLabel">Ένταση φωνών:</system:String>
+  <system:String x:Key="AmbientVolumeLabel">Ένταση περιβάλλοντος:</system:String>
+  <system:String x:Key="MovieVolumeLabel">Ένταση βίντεο:</system:String>
   <system:String x:Key="LogVolumeControl">Λογαριθμικός έλεγχος έντασης</system:String>
   <system:String x:Key="ReverseSpeakers">Αντιστροφή Ηχείων</system:String>
   <system:String
@@ -219,10 +219,10 @@
   <system:String x:Key="AreYouSureYouWantToExitPendingDownloads"
     >Είσαι σίγουρος πως θέλεις να βγεις; Υπάρχουν λήψεις που εκκρεμούν.</system:String>
   <system:String x:Key="ConfirmExit">Επιβεβαίωση Εξόδου</system:String>
-  <system:String x:Key="Exit">Exit</system:String>
+  <system:String x:Key="Exit">Έξοδος</system:String>
 
   <system:String x:Key="CannotExitWhileImporting"
-    >Your mods are currently being imported and closing 7th Heaven may lead to a serious corrupted state. Please wait for this process to finish and try again later.</system:String>
+    >Γίνεται εισαγωγή των mods σας. Αν κλείσετε τώρα το 7th Heaven, ενδέχεται να προκληθεί σοβαρή αλλοίωση δεδομένων. Περιμένετε να ολοκληρωθεί η διαδικασία και δοκιμάστε ξανά.</system:String>
 
   <!--MainWindowViewModel Strings-->
   <system:String x:Key="StartedClickHereToViewAppLog"
@@ -483,13 +483,13 @@
   <system:String x:Key="MissingFf7ExePath">Λείπει η διαδρομή FF7 Exe.</system:String>
   <system:String x:Key="MissingLibraryPath">Λείπει η διαδρομή βιβλιοθήκης.</system:String>
   <system:String x:Key="PromptMoveModsToNewLibrary"
-    >The library location has changed. Would you like to move your existing mods to the new location?</system:String>
+    >Η τοποθεσία της βιβλιοθήκης άλλαξε. Θέλετε να μετακινήσετε τα υπάρχοντα mods στη νέα τοποθεσία;</system:String>
   <system:String x:Key="MovedModsToNewLibrary"
-    >Mods have been moved to the new library location.</system:String>
+    >Τα mods μετακινήθηκαν στη νέα τοποθεσία της βιβλιοθήκης.</system:String>
   <system:String x:Key="FailedToMoveModsToNewLibrary"
-    >Failed to move mods to the new library location. Check the logs for details.</system:String>
+    >Δεν ήταν δυνατή η μετακίνηση των mods στη νέα τοποθεσία της βιβλιοθήκης. Ελέγξτε τα αρχεία καταγραφής για λεπτομέρειες.</system:String>
   <system:String x:Key="LibraryPathCannotBeGameOrApp"
-    >Library path can not be the same used by the Game or 7th Heaven. Use the default path or pick any other one that is none of them.</system:String>
+    >Η διαδρομή της βιβλιοθήκης δεν μπορεί να είναι ίδια με τη διαδρομή του παιχνιδιού ή του 7th Heaven. Χρησιμοποιήστε την προεπιλεγμένη διαδρομή ή επιλέξτε κάποια άλλη.</system:String>
 
   <system:String x:Key="FailedToRegisterIroModFilesWith7thHeaven"
     >Αποτυχία εγγραφής αρχείων τροποποίησης .iro με το 7th Heaven</system:String>
@@ -697,7 +697,7 @@
     >Αυτόματη Ενεργοποίηση Πρόσφατα Εγκατεστημένων Τροποποιήσεων</system:String>
   <system:String x:Key="ImportModsFromLibraryAutomatically"
     >Αυτόματη Εισαγωγή Τροποποιήσεων από τη Βιβλιοθήκη</system:String>
-  <system:String x:Key="AutoSortModsByDefault">Auto Sort Mods By Default</system:String>
+  <system:String x:Key="AutoSortModsByDefault">Αυτόματη ταξινόμηση mods από προεπιλογή</system:String>
   <system:String x:Key="AutoUpdateModsByDefault"
     >Αυτόματη Ενημέρωση Τροποποιήσεων ως Προκαθορισμένη επιλογή</system:String>
   <system:String x:Key="IgnoreModCompatibilityRestrictions"
@@ -776,14 +776,14 @@
   <system:String x:Key="CheckingFf7ExeExistsAt"
     >Έλέγχεται αν το FF7.exe είναι ενεργό στο</system:String>
   <system:String x:Key="CheckingFF7SteamInstalledCorrectly"
-    >Checking FF7 Steam if installed correctly...</system:String>
+    >Έλεγχος σωστής εγκατάστασης του FF7 από το Steam...</system:String>
   <system:String
     x:Key="FF7SteamNotInstalledCorrectly"
-    xml:space="preserve">No user configuration found. Looks like your Steam game installation has not been run yet.
-        
-7th Heaven will launch now the original game for you. Please make sure you click Play and run the game at least once.
-    
-Once done, do close the game and the launcher, and finally retry to click Play here on 7th Heaven.</system:String>
+    xml:space="preserve">Δεν βρέθηκε ρύθμιση χρήστη. Φαίνεται ότι το παιχνίδι από το Steam δεν έχει εκτελεστεί ακόμη.
+
+Το 7th Heaven θα εκκινήσει τώρα το αρχικό παιχνίδι. Πατήστε Play και εκτελέστε το παιχνίδι τουλάχιστον μία φορά.
+
+Έπειτα κλείστε το παιχνίδι και τον εκκινητή του και πατήστε ξανά Έναρξη στο 7th Heaven.</system:String>
   <system:String x:Key="FileNotFoundAborting"
     >Αδυναμία εύρεσης αρχείου. Γίνεται ακύρωση ...</system:String>
   <system:String x:Key="Ff7ExeNotFoundYouMayNeedToConfigure"
@@ -976,7 +976,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="FileNotFound">το αρχείο δε βρέθηκε...</system:String>
   <system:String
     x:Key="FFNxTomlNotFoundRunGameFirst"
-    xml:space="preserve">FFNx.toml file not found.\n\nPlease run the game at least once and try again.</system:String>
+    xml:space="preserve">Το αρχείο FFNx.toml δεν βρέθηκε.\n\nΕκτελέστε το παιχνίδι τουλάχιστον μία φορά και δοκιμάστε ξανά.</system:String>
   <system:String x:Key="CannotCopySourceFileBecauseItIsMissingAt"
     >Δεν είναι δυνατή η αντιγραφή του αρχείου προέλευσης επειδή λείπει στο</system:String>
   <system:String x:Key="CopyingFileFrom">αντιγραφή αρχείου από</system:String>
@@ -994,7 +994,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="Graphics">Γραφικά</system:String>
-  <system:String x:Key="Controls">Controls</system:String>
+  <system:String x:Key="Controls">Χειρισμός</system:String>
   <system:String x:Key="Cheats">Απατώ</system:String>
   <system:String x:Key="Advanced">Για προχωρημένους</system:String>
 
@@ -1060,7 +1060,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="BackgroundImage">Εικόνα φόντου:</system:String>
   <system:String x:Key="ControlsBackground">Έλεγχος Φόντου:</system:String>
   <system:String x:Key="ControlsForeground">Έλεγχος Προσκηνίου:</system:String>
-  <system:String x:Key="ControlsSecondary">Controls Secondary Text:</system:String>
+  <system:String x:Key="ControlsSecondary">Δευτερεύον κείμενο χειριστηρίων:</system:String>
   <system:String x:Key="ControlsMouseOver">Έλεγχος Κύλισης Κέρσορα:</system:String>
   <system:String x:Key="ControlsPressed">Έλεγχος κατά την Πίεση:</system:String>
   <system:String x:Key="ImportTheme">Εισαγωγή Θέματος</system:String>
@@ -1128,7 +1128,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="ClickToSelectWhereYourModLibraryIs"
     >Κάντε κλικ για να επιλέξετε πού βρίσκεται η βιβλιοθήκη της τροποποίησής σας</system:String>
 
-  <system:String x:Key="FF7ExeLabel">FF7 Exe:</system:String>
+  <system:String x:Key="FF7ExeLabel">Εκτελέσιμο αρχείο FF7:</system:String>
   <system:String x:Key="LibraryLabel">Βιβλιοθήκη:</system:String>
 
   <system:String x:Key="AddSubscriptionURL">Προσθήκη διεύθυνσης URL της συνδρομής</system:String>
@@ -1243,7 +1243,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Μπορείτε να κάνετε παύση και συνέχιση ορισμένων λήψεων.</system:String>
 
   <system:String x:Key="ModManagerForFinalFantasy7"
-    >Διαχειριστής Τροποποιήσεων για το Final Fantasy 7 ( Maintained by the Tsunamods Team )</system:String>
+    >Διαχειριστής τροποποιήσεων για το Final Fantasy 7 (συντηρείται από την ομάδα Tsunamods)</system:String>
 
   <system:String x:Key="ReleaseDateLabel">Ημερομηνία Κυκλοφορίας:</system:String>
   <system:String x:Key="ImageLinkLabel">Σύνδεσμος Εικόνας:</system:String>
@@ -1338,7 +1338,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="VerifyingEnglishGameFilesExist"
     >Υπάρχει επαλήθευση αρχείων αγγλικών παιχνιδιών ...</system:String>
   <system:String x:Key="ErrorOnlyEnglishLanguageSupported"
-    >ERROR: Only English language is supported. Consider installing FF7 in English (US) on Steam.</system:String>
+    >ΣΦΑΛΜΑ: Υποστηρίζεται μόνο η αγγλική γλώσσα. Εξετάστε το ενδεχόμενο εγκατάστασης του FF7 στα αγγλικά (ΗΠΑ) μέσω Steam.</system:String>
   <system:String x:Key="ExtractingLGPFiles">Εξαγωγή αρχείων .lgp ...</system:String>
   <system:String x:Key="RenamingLanguageSpecificFiles"
     >Μετονομασία αρχείων ειδικά για τη γλώσσα ...</system:String>
@@ -1355,27 +1355,128 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="FailedToStartAdditionalProgram"
     >Αποτυχία έναρξης πρόσθετου προγράμματος: {0}</system:String>
 
-  <system:String x:Key="CanaryWarningTitle">PLEASE READ THIS!</system:String>
+  <system:String x:Key="CanaryWarningTitle">ΔΙΑΒΑΣΤΕ ΠΡΟΣΕΚΤΙΚΑ!</system:String>
   <system:String x:Key="CanaryWarningMessage"
-    >Thank you for switching to the Canary channel.\n\nThis channel is suggested only for advanced users who are willing to support the development and report bugs. DO NOT USE this channel if you're willing to have a Stable gameplay experience.\n\nPlease be aware it may be prone to crashing and is NOT tested by anyone. Use this build AT YOUR OWN RISK!</system:String>
+    >Ευχαριστούμε που επιλέξατε το κανάλι Canary.\n\nΤο κανάλι προτείνεται μόνο σε προχωρημένους χρήστες που θέλουν να υποστηρίξουν την ανάπτυξη και να αναφέρουν σφάλματα. ΜΗΝ το χρησιμοποιείτε αν θέλετε σταθερή εμπειρία παιχνιδιού.\n\nΗ έκδοση μπορεί να παρουσιάσει σφάλματα και ΔΕΝ έχει δοκιμαστεί. Χρησιμοποιήστε την ΜΕ ΔΙΚΗ ΣΑΣ ΕΥΘΥΝΗ!</system:String>
 
   <system:String x:Key="PleaseUpdateFFNx"
-    >Could not load the settings from the FFNx.toml file. This likely happens when your current version of FFNx is outdated. Consider updating FFNx to the latest version available for your chosen Channel and try again.</system:String>
+    >Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων από το αρχείο FFNx.toml. Η έκδοση του FFNx ενδέχεται να είναι παλιά. Ενημερώστε το FFNx στην πιο πρόσφατη έκδοση του επιλεγμένου καναλιού και δοκιμάστε ξανά.</system:String>
 
-  <system:String x:Key="CheckForSystemDEPStatus">Checking System DEP status...</system:String>
-  <system:String x:Key="DEPDetected">DEP Detected</system:String>
+  <system:String x:Key="CheckForSystemDEPStatus">Έλεγχος κατάστασης DEP του συστήματος...</system:String>
+  <system:String x:Key="DEPDetected">Εντοπίστηκε DEP</system:String>
   <system:String x:Key="DoYouWantToDisableDEP"
-    >DEP is currently set for either a server environment, or not enabled at all. Would you like to change it to desktop mode?</system:String>
+    >Η DEP έχει ρυθμιστεί για περιβάλλον διακομιστή ή δεν είναι ενεργοποιημένη. Θέλετε να τη ρυθμίσετε για επιτραπέζιο υπολογιστή;</system:String>
   <system:String x:Key="SystemDEPDisabledPleaseReboot"
-    >DEP mode successfully updated. Please reboot the PC for the change to take effect.</system:String>
+    >Η ρύθμιση DEP ενημερώθηκε. Επανεκκινήστε τον υπολογιστή για να εφαρμοστεί η αλλαγή.</system:String>
   <system:String x:Key="CannotContinueWithDEPEnabled"
-    >DEP mode is incorrect. Please adjust it to continue, following the steps described here: https://7thheaven.rocks/help/dep.html</system:String>
+    >Η ρύθμιση DEP δεν είναι σωστή. Για να συνεχίσετε, αλλάξτε την ακολουθώντας τις οδηγίες εδώ: https://7thheaven.rocks/help/dep.html</system:String>
   <system:String x:Key="SomethingWentWrongWhileDisablingDEP"
-    >Something went wrong while trying to adjust DEP. You can still do it manually. Please follow steps described here: https://7thheaven.rocks/help/dep.html</system:String>
+    >Παρουσιάστηκε σφάλμα κατά τη ρύθμιση της DEP. Μπορείτε να την αλλάξετε χειροκίνητα ακολουθώντας τις οδηγίες εδώ: https://7thheaven.rocks/help/dep.html</system:String>
 
   <system:String x:Key="App4GBPatchRequired"
-    >Ensuring Game exe has the 4GB patch applied...</system:String>
-  <system:String x:Key="App4GBPatchApplied">4GB patch applied successfully.</system:String>
+    >Έλεγχος εφαρμογής της ενημέρωσης 4 GB στο εκτελέσιμο του παιχνιδιού...</system:String>
+  <system:String x:Key="App4GBPatchApplied">Η ενημέρωση 4 GB εφαρμόστηκε με επιτυχία.</system:String>
 
-  <system:String x:Key="OpenSaveGamePath">Open Save Directory...</system:String>
+  <system:String x:Key="OpenSaveGamePath">Άνοιγμα φακέλου αποθηκεύσεων...</system:String>
+  <system:String x:Key="AutoSwitchWindowsDefault">Αυτόματη εναλλαγή (προεπιλογή των Windows)</system:String>
+  <system:String x:Key="GeneralMidi">General MIDI</system:String>
+  <system:String x:Key="SoundfontMidi">Soundfont MIDI (Creative AWE32/AWE64)</system:String>
+  <system:String x:Key="YamahaXgMidi">Yamaha XG MIDI</system:String>
+  <system:String x:Key="DefaultMidiDevice">Προεπιλεγμένη συσκευή MIDI</system:String>
+  <!-- MIDI: {0} device number, {1} device name. Volume: {0} label, {1} value. -->
+  <system:String x:Key="MidiDeviceNameFormat">{0}: {1}</system:String>
+  <system:String x:Key="VolumeDisplayFormat">{0}: {1}</system:String>
+  <system:String x:Key="IdentifierLabel">ID:</system:String>
+  <system:String x:Key="CatalogNameLabel">Όνομα καταλόγου:</system:String>
+  <system:String x:Key="PreviewLabel">Προεπισκόπηση:</system:String>
+  <system:String x:Key="TagsLabel">Ετικέτες:</system:String>
+  <system:String x:Key="MetaVersionLabel">Έκδοση μεταδεδομένων:</system:String>
+  <system:String x:Key="ChannelManagement">Διαχείριση καναλιών</system:String>
+  <system:String x:Key="CheckForUpdatesButton">Έλεγχος για ενημερώσεις</system:String>
+  <system:String x:Key="ControlsSaved">Τα χειριστήρια αποθηκεύτηκαν</system:String>
+  <system:String x:Key="ControlsUpdated">Τα χειριστήρια του παιχνιδιού ενημερώθηκαν με επιτυχία</system:String>
+  <system:String x:Key="PrimaryDisplay">Κύρια οθόνη</system:String>
+  <system:String x:Key="ModUnavailableForGameLanguage">Δεν είναι διαθέσιμο για την επιλεγμένη γλώσσα παιχνιδιού.</system:String>
+  <system:String x:Key="UpdateNoUpdateFound">Δεν βρέθηκε ενημέρωση</system:String>
+  <system:String x:Key="UpdateFound">Βρέθηκε ενημέρωση!</system:String>
+  <system:String x:Key="UpdateVersionCurrent">Η έκδοση του {0} είναι ενημερωμένη!</system:String>
+  <system:String x:Key="UpdateDowngradeConfirm">Η εγκατεστημένη έκδοση του {0} είναι νεότερη από αυτήν που προσφέρει το επιλεγμένο κανάλι.\n\nΕγκατεστημένη έκδοση: {1}\nΠροσφερόμενη έκδοση: {2}\n\nΘέλετε να εγκαταστήσετε την παλαιότερη έκδοση;</system:String>
+  <system:String x:Key="UpdateCheckFailed">Παρουσιάστηκε σφάλμα κατά τον έλεγχο ενημερώσεων του {0}. Δοκιμάστε ξανά αργότερα.</system:String>
+  <system:String x:Key="FFNxUpdateConfirm">Βρέθηκε νέα έκδοση του προγράμματος οδήγησης FFNx!\n\nΕγκατεστημένη έκδοση: {0}\nΝέα έκδοση: {1}\n\nΘέλετε να ενημερώσετε;</system:String>
+  <system:String x:Key="UpdateSuccess">Επιτυχία</system:String>
+  <system:String x:Key="UpdateDownloadingFrom">Λήψη ενημέρωσης του {0}: {1}...</system:String>
+  <system:String x:Key="UpdateDownloadFailed">Παρουσιάστηκε σφάλμα κατά τη λήψη της ενημέρωσης του {0}. Δοκιμάστε ξανά αργότερα.</system:String>
+  <system:String x:Key="UpdateInstallFailed">Παρουσιάστηκε σφάλμα κατά την εγκατάσταση της ενημέρωσης του {0}. Δοκιμάστε ξανά αργότερα.</system:String>
+  <system:String x:Key="UpdateInstalled">Το {0} ενημερώθηκε στην έκδοση {1}.\n\nΚαλή διασκέδαση!</system:String>
+  <system:String x:Key="UpdateInstalledStatus">Το {0} ενημερώθηκε στην έκδοση {1}</system:String>
+  <system:String x:Key="UpdateExtractedStatus">Η έκδοση {1} του {0} αποσυμπιέστηκε. Η ενημέρωση είναι έτοιμη να ξεκινήσει.</system:String>
+  <system:String x:Key="AppUpdateDownloaded">Η έκδοση {0} λήφθηκε με επιτυχία.\n\nΗ ενημέρωση θα ξεκινήσει τώρα. Το 7th Heaven θα επανεκκινηθεί αυτόματα όταν ολοκληρωθεί.\n\nΚαλή διασκέδαση!</system:String>
+  <system:String x:Key="AppUpdateRunFailed">Παρουσιάστηκε σφάλμα κατά την ενημέρωση του 7th Heaven. Δείτε το αρχείο σφαλμάτων για λεπτομέρειες.</system:String>
+  <system:String x:Key="UpdateParseFailedStatus">Δεν ήταν δυνατή η ανάγνωση του JSON έκδοσης του {0} στη διεύθυνση {1}</system:String>
+  <system:String x:Key="UpdateFetchFailedStatus">Δεν ήταν δυνατή η ανάκτηση ενημερώσεων του {0} από τη διεύθυνση {1}</system:String>
+  <system:String x:Key="UpdateDownloadFailedStatus">Δεν ήταν δυνατή η λήψη της ενημέρωσης του {0}: {1}</system:String>
+  <system:String x:Key="UpdateInstallFailedStatus">Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης του {0}: {1}</system:String>
+  <system:String x:Key="FFNxFetchingLatest">Ανάκτηση της νεότερης έκδοσης FFNx από το κανάλι {0}...</system:String>
+  <system:String x:Key="FFNxCheckingChannel">Έλεγχος ενημερώσεων FFNx στο κανάλι {0}...</system:String>
+  <system:String x:Key="ReShadeMoreInformation">Για περισσότερες πληροφορίες δείτε το {0}.</system:String>
+  <system:String x:Key="UnsupportedConvertedSteamTitle">Αυτή η εγκατάσταση δεν υποστηρίζεται πλέον</system:String>
+  <system:String x:Key="UnsupportedConvertedSteamMessage">Φαίνεται ότι χρησιμοποιείτε αντίγραφο Steam που έχει μετατραπεί στην έκδοση του 1998. Εγκαταστήστε ένα νέο αντίγραφο από το Steam και επανεκκινήστε την εφαρμογή. Η εφαρμογή θα κλείσει τώρα.</system:String>
+  <system:String x:Key="LibraryLocationChanged">Η θέση της βιβλιοθήκης άλλαξε</system:String>
+  <system:String x:Key="FFNxDownloadingTo">Λήψη και αποσυμπίεση της νεότερης έκδοσης FFNx από το κανάλι {0} στο {1}...</system:String>
+  <system:String x:Key="FFNxInstallFailedSeeLog">Παρουσιάστηκε σφάλμα κατά την εγκατάσταση του FFNx. Δείτε τα αρχεία καταγραφής.</system:String>
+  <system:String x:Key="SelectFileDialogTitle">Επιλογή αρχείου</system:String>
+  <system:String x:Key="SaveNewFileDialogTitle">Αποθήκευση νέου αρχείου</system:String>
+  <system:String x:Key="DoNotAskAgain">Να μην ερωτηθώ ξανά</system:String>
+  <system:String x:Key="ThemeDark">Σκούρο θέμα</system:String>
+  <system:String x:Key="ThemeDarkWithBackground">Σκούρο θέμα με φόντο</system:String>
+  <system:String x:Key="ThemeLight">Φωτεινό θέμα</system:String>
+  <system:String x:Key="ThemeLightWithBackground">Φωτεινό θέμα με φόντο</system:String>
+  <system:String x:Key="ThemeCustom">Προσαρμοσμένο</system:String>
+  <system:String x:Key="AlignmentLeft">Αριστερά</system:String>
+  <system:String x:Key="AlignmentRight">Δεξιά</system:String>
+  <system:String x:Key="AlignmentTop">Πάνω</system:String>
+  <system:String x:Key="AlignmentBottom">Κάτω</system:String>
+  <system:String x:Key="AlignmentCenter">Κέντρο</system:String>
+  <system:String x:Key="AlignmentStretch">Τέντωμα</system:String>
+  <system:String x:Key="BackgroundStretchNone">Κανένα</system:String>
+  <system:String x:Key="BackgroundStretchFill">Γέμισμα</system:String>
+  <system:String x:Key="BackgroundStretchUniform">Ομοιόμορφο</system:String>
+  <system:String x:Key="BackgroundStretchUniformToFill">Ομοιόμορφο γέμισμα</system:String>
+  <system:String x:Key="UpdateChannelStable">Σταθερό</system:String>
+  <system:String x:Key="UpdateChannelCanary">Canary</system:String>
+  <system:String x:Key="FailedToApplyTheme">Αποτυχία εφαρμογής θέματος</system:String>
+  <system:String x:Key="ThemeXmlFiles">XML θέματος (*.xml)</system:String>
+  <system:String x:Key="ModImportSucceeded">Το {0} εισήχθη με επιτυχία!</system:String>
+  <system:String x:Key="ModPatchSucceeded">Η ενημέρωση {0} εφαρμόστηκε με επιτυχία!</system:String>
+  <system:String x:Key="ModBatchImportSucceeded">Mods που εισήχθησαν με επιτυχία: {0}!</system:String>
+  <system:String x:Key="ModBatchImportError">Δεν ήταν δυνατή η εισαγωγή των mods: {0}</system:String>
+  <system:String x:Key="PatchApplying">Εφαρμογή αρχείου ενημέρωσης {0}</system:String>
+  <system:String x:Key="PatchApplied">Η ενημέρωση {0} εφαρμόστηκε</system:String>
+  <system:String x:Key="PatchFailedCheckLog">Δεν ήταν δυνατή η εφαρμογή της ενημέρωσης {0}. Δείτε το αρχείο καταγραφής της εφαρμογής για λεπτομέρειες.</system:String>
+  <system:String x:Key="PatchFailedWithError">Δεν ήταν δυνατή η εφαρμογή της ενημέρωσης {0}: {1}</system:String>
+  <system:String x:Key="MegaLoginFailed">Αποτυχία σύνδεσης στο MEGA: {0}</system:String>
+  <system:String x:Key="MegaNodeNotFound">Δεν βρέθηκε κόμβος MEGA για το {0}</system:String>
+  <system:String x:Key="ControllerJoystickSetupFailed">Αποτυχία ρύθμισης joystick SDL: {0}</system:String>
+  <system:String x:Key="ControllerGamepadInitFailed">Αποτυχία αρχικοποίησης χειριστηρίου SDL: {0}</system:String>
+  <system:String x:Key="ControllerGamePathRequired">Ορίστε τη διαδρομή του εκτελέσιμου αρχείου FF7 πριν αντιστοιχίσετε τις εισόδους του χειριστηρίου.</system:String>
+  <system:String x:Key="ControllerGamePathDirectoryRequired">Η διαδρομή του εκτελέσιμου αρχείου FF7 πρέπει να περιλαμβάνει τον φάκελο του παιχνιδιού.</system:String>
+  <system:String x:Key="ControllerMappingsLoadFailed">Δεν ήταν δυνατή η φόρτωση των αντιστοιχίσεων χειριστηρίου SDL: {0}</system:String>
+  <system:String x:Key="ControllerEnumerationFailed">Αποτυχία απαρίθμησης χειριστηρίων SDL: {0}</system:String>
+  <system:String x:Key="ControllerCannotRumble">Το επιλεγμένο χειριστήριο δεν υποστηρίζει δόνηση.</system:String>
+  <system:String x:Key="ControllerHapticTestFailed">Αποτυχία δοκιμής απτικής ανάδρασης SDL: {0}</system:String>
+  <system:String x:Key="ControllerRumbleTestFailed">Αποτυχία δοκιμής δόνησης SDL: {0}</system:String>
+  <system:String x:Key="CatalogXmlFiles">XML καταλόγου (*.xml)</system:String>
+  <system:String x:Key="ModXmlFiles">XML mod (*.xml)</system:String>
+  <system:String x:Key="IroFiles">Αρχεία IRO (*.iro)</system:String>
+  <system:String x:Key="IroPatchFiles">Ενημερώσεις IRO (*.irop)</system:String>
+  <system:String x:Key="AllFiles">Όλα τα αρχεία</system:String>
+  <system:String x:Key="Ff7ExecutableFiles">Εκτελέσιμο αρχείο FF7 (ff7.exe, ff7_en.exe, FFVII.exe)</system:String>
+  <system:String x:Key="HelpOpen">Άνοιγμα βοήθειας</system:String>
+  <system:String x:Key="HelpOpenAbout">Σχετικά</system:String>
+  <system:String x:Key="BackgroundHorizontalAlignment">Οριζόντια στοίχιση φόντου:</system:String>
+  <system:String x:Key="BackgroundVerticalAlignment">Κάθετη στοίχιση φόντου:</system:String>
+  <system:String x:Key="BackgroundStretch">Προσαρμογή φόντου:</system:String>
+  <system:String x:Key="Automatic">Αυτόματο</system:String>
+  <system:String x:Key="ExplorerPackIro">Συμπίεση σε IRO</system:String>
+  <system:String x:Key="FailedToUpdateRegistrySettings">Δεν ήταν δυνατή η ενημέρωση των ρυθμίσεων μητρώου των Windows.</system:String>
 </ResourceDictionary>

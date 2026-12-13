@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
@@ -750,13 +749,9 @@ namespace AppUI.ViewModels
             if (FFNxConfigError != null)
             {
                 MessageDialogWindow.Show(
-                    "Something went wrong while parsing \""
-                        + Sys.PathToFFNxToml
-                        + "\".\n\n"
-                        + Encoding.UTF8.GetString(
-                            Encoding.Default.GetBytes(FFNxConfigError.Message)
-                        ),
-                    "Error",
+                    ResourceHelper.Get(StringKey.PleaseUpdateFFNx),
+                    $"{Sys.PathToFFNxToml}\n\n{FFNxConfigError.Message}",
+                    ResourceHelper.Get(StringKey.Error),
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Error
                 );

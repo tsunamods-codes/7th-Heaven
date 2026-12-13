@@ -599,7 +599,7 @@ namespace AppUI.ViewModels
             catch (Exception e)
             {
                 Logger.Warn(e);
-                StatusText = $"Failed to apply theme: {e.Message}";
+                StatusText = $"{ResourceHelper.Get(StringKey.FailedToApplyTheme)}: {e.Message}";
             }
 
             BackgroundPropsChanged?.Invoke(

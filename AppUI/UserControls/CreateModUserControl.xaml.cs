@@ -52,7 +52,7 @@ namespace AppUI.UserControls
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
             string pathToFile = FileDialogHelper.OpenSaveDialog(
-                "mod .xml|*.xml",
+                $"{ResourceHelper.Get(StringKey.ModXmlFiles)}|*.xml",
                 ResourceHelper.Get(StringKey.SaveModXml)
             );
 
@@ -65,7 +65,7 @@ namespace AppUI.UserControls
         private void btnLoad_Click(object sender, RoutedEventArgs e)
         {
             string pathToFile = FileDialogHelper.BrowseForFile(
-                "mod .xml|*.xml",
+                $"{ResourceHelper.Get(StringKey.ModXmlFiles)}|*.xml",
                 ResourceHelper.Get(StringKey.SelectModXmlToLoad)
             );
 

@@ -1236,7 +1236,10 @@ namespace AppUI.ViewModels
                                     {
                                         Sys.Message(
                                             new WMessage(
-                                                $"Failed to login to mega - {loginResult.Exception.GetBaseException().Message}",
+                                                string.Format(
+                                                    ResourceHelper.Get(StringKey.MegaLoginFailed),
+                                                    loginResult.Exception.GetBaseException().Message
+                                                ),
                                                 WMessageLogLevel.Error,
                                                 loginResult.Exception
                                             )
@@ -1339,7 +1342,10 @@ namespace AppUI.ViewModels
                                     {
                                         Sys.Message(
                                             new WMessage(
-                                                $"Failed to find mega node for {downloadInfo.ItemName}"
+                                                string.Format(
+                                                    ResourceHelper.Get(StringKey.MegaNodeNotFound),
+                                                    downloadInfo.ItemName
+                                                )
                                             )
                                         );
                                         downloadInfo.OnError?.Invoke();

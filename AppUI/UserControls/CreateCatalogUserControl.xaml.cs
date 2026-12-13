@@ -30,7 +30,7 @@ namespace AppUI.UserControls
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
             string pathToFile = FileDialogHelper.OpenSaveDialog(
-                "catalog .xml|*.xml",
+                $"{ResourceHelper.Get(StringKey.CatalogXmlFiles)}|*.xml",
                 ResourceHelper.Get(StringKey.SaveCatalogXml)
             );
 
@@ -43,7 +43,7 @@ namespace AppUI.UserControls
         private void btnLoad_Click(object sender, RoutedEventArgs e)
         {
             string pathToFile = FileDialogHelper.BrowseForFile(
-                "catalog .xml|*.xml",
+                $"{ResourceHelper.Get(StringKey.CatalogXmlFiles)}|*.xml",
                 ResourceHelper.Get(StringKey.SelectCatalogXmlToLoad)
             );
 
@@ -66,7 +66,7 @@ namespace AppUI.UserControls
         private void btnImport_Click(object sender, RoutedEventArgs e)
         {
             string pathToFile = FileDialogHelper.BrowseForFile(
-                "mod .xml|*.xml|iro file (*.iro)|*.iro",
+                $"{ResourceHelper.Get(StringKey.ModXmlFiles)}|*.xml|{ResourceHelper.Get(StringKey.IroFiles)}|*.iro",
                 ResourceHelper.Get(StringKey.SelectModXmlOrIroFileToLoad)
             );
 

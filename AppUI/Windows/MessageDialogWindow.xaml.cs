@@ -1,5 +1,7 @@
 ﻿using System.Windows;
+using AppCore;
 using AppUI;
+using AppUI.Classes;
 using AppUI.ViewModels;
 
 namespace AppUI.Windows
@@ -115,7 +117,7 @@ namespace AppUI.Windows
             string windowTitle,
             string prompt,
             MessageBoxButton buttons,
-            string checkText = "Don't ask me again",
+            string checkText = null,
             bool isChecked = false
         )
         {
@@ -125,7 +127,7 @@ namespace AppUI.Windows
             {
                 WindowTitle = windowTitle,
                 Message = prompt,
-                CheckboxText = checkText,
+                CheckboxText = checkText ?? ResourceHelper.Get(StringKey.DoNotAskAgain),
                 CheckboxVisibility = Visibility.Visible,
                 IsChecked = isChecked,
             };

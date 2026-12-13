@@ -34,10 +34,10 @@
   <Setting xsi:type="DropDown">
     <Group>Grafik</Group>
     <Name>Display</Name>
-    <Description>Sets the preferred display where to run the game.</Description>
+    <Description>Legt den bevorzugten Bildschirm für das Spiel fest.</Description>
     <DefaultValue>display_index = -1</DefaultValue>
     <Option>
-      <Text>Primary Display</Text>
+      <Text>Hauptbildschirm</Text>
       <Settings>display_index = -1</Settings>
     </Option>
   </Setting>
@@ -135,8 +135,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Grafik</Group>
-    <Name>Vertical Uncrop</Name>
-    <Description>Uncrops the image to remove the black bars on the top and bottom of the screen</Description>
+    <Name>Bild vertikal erweitern</Name>
+    <Description>Erweitert das Bild, um die schwarzen Balken oben und unten zu entfernen.</Description>
     <DefaultValue>enable_uncrop = true</DefaultValue>
     <TrueSetting>enable_uncrop = true</TrueSetting>
     <FalseSetting>enable_uncrop = false</FalseSetting>
@@ -285,8 +285,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Auto run</Name>
-    <Description>Enable the auto run behavior. This will make Cloud automatically run depending on how much the left analog stick is tilted.</Description>
+    <Name>Automatisch laufen</Name>
+    <Description>Cloud läuft automatisch, abhängig davon, wie weit der linke Analogstick bewegt wird.</Description>
     <DefaultValue>enable_auto_run = false</DefaultValue>
     <TrueSetting>enable_auto_run = true</TrueSetting>
     <FalseSetting>enable_auto_run = false</FalseSetting>
@@ -294,8 +294,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Horizontal Controls</Name>
-    <Description>Enable to invert the camera horizontal movement when controlling the camera in battles.</Description>
+    <Name>Horizontale Steuerung umkehren</Name>
+    <Description>Kehrt die horizontale Kamerabewegung in Kämpfen um.</Description>
     <DefaultValue>enable_inverted_horizontal_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_horizontal_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_horizontal_camera_controls = false</FalseSetting>
@@ -303,8 +303,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Vertical Controls</Name>
-    <Description>Enable to invert the camera vertical movement when controlling the camera in battles.</Description>
+    <Name>Vertikale Steuerung umkehren</Name>
+    <Description>Kehrt die vertikale Kamerabewegung in Kämpfen um.</Description>
     <DefaultValue>enable_inverted_vertical_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_vertical_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_vertical_camera_controls = false</FalseSetting>
@@ -365,7 +365,7 @@
   <Setting xsi:type="Checkbox">
     <Group>Erweitert</Group>
     <Name>PSX Mode</Name>
-    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <Description>Rendert FF7 mit 320x240 im Format 4:3 und vergrößert das Bild per Nächster-Nachbar-Skalierung. Dies ist keine PlayStation-Emulation.</Description>
     <DefaultValue>ff7_psx_mode = false</DefaultValue>
     <TrueSetting>ff7_psx_mode = true</TrueSetting>
     <FalseSetting>ff7_psx_mode = false</FalseSetting>

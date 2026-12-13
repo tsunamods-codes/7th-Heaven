@@ -61,7 +61,7 @@ namespace AppUI.Windows
                 new Iros.Workshop.ConfigSettings.DDOption()
                 {
                     Settings = "window_size_x = 0,window_size_y = 0",
-                    Text = "Auto",
+                    Text = ResourceHelper.Get(StringKey.Automatic),
                 }
             );
             foreach (SupportedResolution sr in PrimaryScreen.GetSupportedResolutions())
@@ -91,7 +91,7 @@ namespace AppUI.Windows
                 new Iros.Workshop.ConfigSettings.DDOption()
                 {
                     Settings = "display_index = -1",
-                    Text = "Primary Display",
+                    Text = ResourceHelper.Get(StringKey.PrimaryDisplay),
                 }
             );
             foreach (
@@ -131,7 +131,9 @@ namespace AppUI.Windows
 
             foreach (
                 var items in _spec
-                    .Settings.GroupBy(s => s.Group)
+                    .Settings.GroupBy(s =>
+                        s.Group == "Controls" ? ResourceHelper.Get(StringKey.Controls) : s.Group
+                    )
                     .Select(g => new { settingGroup = g, SortOrder = tabOrders[g.Key] })
                     .OrderBy(g => g.SortOrder)
                     .Select(g => g.settingGroup)

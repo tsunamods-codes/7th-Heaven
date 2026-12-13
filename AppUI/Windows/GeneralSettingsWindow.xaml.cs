@@ -69,7 +69,7 @@ namespace AppUI.Windows
             }
 
             string exePath = FileDialogHelper.BrowseForFile(
-                "FF7 executable (ff7.exe, ff7_en.exe, FFVII.exe)|ff7.exe;ff7_en.exe;FFVII.exe",
+                $"{ResourceHelper.Get(StringKey.Ff7ExecutableFiles)}|ff7.exe;ff7_en.exe;FFVII.exe",
                 ResourceHelper.Get(StringKey.SelectFf7Exe),
                 initialDir
             );

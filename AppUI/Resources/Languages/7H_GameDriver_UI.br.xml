@@ -34,10 +34,10 @@
   <Setting xsi:type="DropDown">
     <Group>Gráficos</Group>
     <Name>Display</Name>
-    <Description>Sets the preferred display where to run the game.</Description>
+    <Description>Define a tela preferida para executar o jogo.</Description>
     <DefaultValue>display_index = -1</DefaultValue>
     <Option>
-      <Text>Primary Display</Text>
+      <Text>Tela principal</Text>
       <Settings>display_index = -1</Settings>
     </Option>
   </Setting>
@@ -59,15 +59,15 @@
     <Description>Exibir jogo em janela com borda, ou tela cheia sem borda.</Description>
     <DefaultValue>fullscreen = false,borderless = false</DefaultValue>
     <Option>
-      <Text>Windowed</Text>
+      <Text>Em janela</Text>
       <Settings>fullscreen = false,borderless = false</Settings>
     </Option>
     <Option>
-      <Text>Fullscreen</Text>
+      <Text>Tela cheia</Text>
       <Settings>fullscreen = true,borderless = false</Settings>
     </Option>
     <Option>
-      <Text>Borderless</Text>
+      <Text>Sem bordas</Text>
       <Settings>fullscreen = false,borderless = true</Settings>
     </Option>
   </Setting>
@@ -86,19 +86,19 @@
       <Settings>aspect_ratio = 1</Settings>
     </Option>
     <Option>
-      <Text>Widescreen (16:9)</Text>
+      <Text>Tela ampla (16:9)</Text>
       <Settings>aspect_ratio = 2</Settings>
     </Option>
     <Option>
-      <Text>Widescreen (16:10)</Text>
+      <Text>Tela ampla (16:10)</Text>
       <Settings>aspect_ratio = 3</Settings>
     </Option>
   </Setting>
 
   <Setting xsi:type="Checkbox">
     <Group>Gráficos</Group>
-    <Name>Vertical Uncrop</Name>
-    <Description>Uncrops the image to remove the black bars on the top and bottom of the screen</Description>
+    <Name>Expandir imagem verticalmente</Name>
+    <Description>Expande a imagem para remover as barras pretas na parte superior e inferior da tela.</Description>
     <DefaultValue>enable_uncrop = true</DefaultValue>
     <TrueSetting>enable_uncrop = true</TrueSetting>
     <FalseSetting>enable_uncrop = false</FalseSetting>
@@ -106,7 +106,7 @@
 
   <Setting xsi:type="DropDown">
     <Group>Gráficos</Group>
-    <Name>Antialiasing</Name>
+    <Name>Suavização de serrilhado</Name>
     <Description>Aplica a filtragem 2x / 4x / 8x / 16x MSAA. Reduz bordas irregulares e melhora a qualidade da imagem. Pode afetar seriamente o desempenho.</Description>
     <DefaultValue>enable_antialiasing = 0</DefaultValue>
     <Option>
@@ -162,8 +162,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Gráficos</Group>
-    <Name>Advanced Lighting</Name>
-    <Description>Enable support for realtime lighting. NOTE: This feature requires a MODERN CPU. If you notice slowdows, please DISABLE this flag.</Description>
+    <Name>Iluminação avançada</Name>
+    <Description>Ativa a iluminação em tempo real. ATENÇÃO: este recurso exige uma CPU MODERNA. Se houver lentidão, DESATIVE esta opção.</Description>
     <DefaultValue>enable_lighting = false</DefaultValue>
     <TrueSetting>enable_lighting = true</TrueSetting>
     <FalseSetting>enable_lighting = false</FalseSetting>
@@ -171,8 +171,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Gráficos</Group>
-    <Name>NTSC-J Gamut Mode</Name>
-    <Description>Simulate the color gamut of the 1990s Japanese television sets that FF7 was originally designed for.</Description>
+    <Name>Modo de cores NTSC-J</Name>
+    <Description>Simula a gama de cores das televisões japonesas dos anos 1990 para as quais o FF7 foi desenvolvido.</Description>
     <DefaultValue>enable_ntscj_gamut_mode = false</DefaultValue>
     <TrueSetting>enable_ntscj_gamut_mode = true</TrueSetting>
     <FalseSetting>enable_ntscj_gamut_mode = false</FalseSetting>
@@ -265,7 +265,7 @@
   <!-- CONTROLS TAB -->
   <Setting xsi:type="Checkbox">
     <Group>Avançado</Group>
-    <Name>Analogue Controls</Name>
+    <Name>Controles analógicos</Name>
     <Description>Enable support for full omni-directional anaglogue control.</Description>
     <DefaultValue>enable_analogue_controls = false</DefaultValue>
     <TrueSetting>enable_analogue_controls = true</TrueSetting>
@@ -274,8 +274,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Auto run</Name>
-    <Description>Enable the auto run behavior. This will make Cloud automatically run depending on how much the left analog stick is tilted.</Description>
+    <Name>Corrida automática</Name>
+    <Description>Faz Cloud correr automaticamente conforme a inclinação do controle analógico esquerdo.</Description>
     <DefaultValue>enable_auto_run = false</DefaultValue>
     <TrueSetting>enable_auto_run = true</TrueSetting>
     <FalseSetting>enable_auto_run = false</FalseSetting>
@@ -283,8 +283,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Horizontal Controls</Name>
-    <Description>Enable to invert the camera horizontal movement when controlling the camera in battles.</Description>
+    <Name>Inverter controles horizontais</Name>
+    <Description>Inverte o movimento horizontal da câmera durante as batalhas.</Description>
     <DefaultValue>enable_inverted_horizontal_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_horizontal_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_horizontal_camera_controls = false</FalseSetting>
@@ -292,8 +292,8 @@
 
   <Setting xsi:type="Checkbox">
     <Group>Controls</Group>
-    <Name>Invert Vertical Controls</Name>
-    <Description>Enable to invert the camera vertical movement when controlling the camera in battles.</Description>
+    <Name>Inverter controles verticais</Name>
+    <Description>Inverte o movimento vertical da câmera durante as batalhas.</Description>
     <DefaultValue>enable_inverted_vertical_camera_controls = false</DefaultValue>
     <TrueSetting>enable_inverted_vertical_camera_controls = true</TrueSetting>
     <FalseSetting>enable_inverted_vertical_camera_controls = false</FalseSetting>
@@ -311,8 +311,8 @@
   <!-- ADVANCED TAB -->
   <Setting xsi:type="Checkbox">
     <Group>Avançado</Group>
-    <Name>Steam Compatibility</Name>
-    <Description>Enable Steam features (Game activity, Controller, and Achievements). REQUIRES Steam to be running.</Description>
+    <Name>Compatibilidade com Steam</Name>
+    <Description>Ativa os recursos da Steam (atividade de jogo, controle e conquistas). EXIGE que a Steam esteja em execução.</Description>
     <DefaultValue>enable_steam_achievements = false</DefaultValue>
     <TrueSetting>enable_steam_achievements = true</TrueSetting>
     <FalseSetting>enable_steam_achievements = false</FalseSetting>
@@ -320,7 +320,7 @@
   <Setting xsi:type="Checkbox">
     <Group>Avançado</Group>
     <Name>PSX Mode</Name>
-    <Description>Render FF7 at 320x240 in 4:3 and enlarge with nearest-neighbor scaling. This is not PlayStation emulation.</Description>
+    <Description>Renderiza o FF7 em 320x240 no formato 4:3 e amplia a imagem pelo método do vizinho mais próximo. Isto não é emulação de PlayStation.</Description>
     <DefaultValue>ff7_psx_mode = false</DefaultValue>
     <TrueSetting>ff7_psx_mode = true</TrueSetting>
     <FalseSetting>ff7_psx_mode = false</FalseSetting>
@@ -373,15 +373,15 @@
 
   <Setting xsi:type="DropDown">
     <Group>Avançado</Group>
-    <Name>Internal Resolution Scaler</Name>
-    <Description>Multiply 640x480 internal resolution by following amount. Higher values need more powerful GPU.  Higher values can remove scaling artefacts, * Values are optimal performance quality tradeoff.</Description>
+    <Name>Escala da resolução interna</Name>
+    <Description>Multiplica a resolução interna de 640x480 pelo valor selecionado. Valores maiores exigem uma GPU mais potente e podem reduzir artefatos de escala. Os valores marcados com * equilibram desempenho e qualidade.</Description>
     <DefaultValue>internal_resolution_scale = 0</DefaultValue>
     <Option>
-      <Text>Auto</Text>
+      <Text>Automático</Text>
       <Settings>internal_resolution_scale = 0</Settings>
     </Option>
     <Option>
-      <Text>1x (May cause artefacts)</Text>
+      <Text>1x (pode causar artefatos)</Text>
       <Settings>internal_resolution_scale = 1</Settings>
     </Option>
     <Option>

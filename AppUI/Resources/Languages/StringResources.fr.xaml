@@ -62,7 +62,7 @@
   <system:String x:Key="ReadmeLabel">Lisez-moi :</system:String>
   <system:String x:Key="ReleaseNotesLabel">Notes :</system:String>
   <system:String x:Key="NoPreviewImage">Pas d'aperçu</system:String>
-  <system:String x:Key="DonationLinkLabel">Donation Link:</system:String>
+  <system:String x:Key="DonationLinkLabel">Lien de don :</system:String>
 
   <!-- Browse Catalog Tab -->
   <system:String x:Key="Name">Nom</system:String>
@@ -156,9 +156,9 @@
   <system:String x:Key="MidiDataLabel">Données MIDI :</system:String>
   <system:String x:Key="SFXVolumeLabel">Volume SFX :</system:String>
   <system:String x:Key="MusicVolumeLabel">Volume de la Musique :</system:String>
-  <system:String x:Key="VoiceVolumeLabel">Voice Volume:</system:String>
-  <system:String x:Key="AmbientVolumeLabel">Ambient Volume:</system:String>
-  <system:String x:Key="MovieVolumeLabel">Movie Volume:</system:String>
+  <system:String x:Key="VoiceVolumeLabel">Volume des voix :</system:String>
+  <system:String x:Key="AmbientVolumeLabel">Volume ambiant :</system:String>
+  <system:String x:Key="MovieVolumeLabel">Volume des vidéos :</system:String>
   <system:String x:Key="LogVolumeControl">Contrôle de Volume logarithmique</system:String>
   <system:String x:Key="ReverseSpeakers">Inverser les canaux</system:String>
   <system:String
@@ -182,8 +182,8 @@
   <system:String x:Key="Section2">Section 2 Matrice de caméra</system:String>
   <system:String x:Key="Section3">Section 3 Chargeur de modèles</system:String>
   <system:String x:Key="Section4">Section 4 Palette</system:String>
-  <system:String x:Key="Section5">Section 5 Walkmesh</system:String>
-  <system:String x:Key="Section6">Section 6 TileMap (Inutilisé)</system:String>
+  <system:String x:Key="Section5">Section 5 Maillage praticable</system:String>
+  <system:String x:Key="Section6">Section 6 Carte de tuiles (inutilisée)</system:String>
   <system:String x:Key="Section7">Section 7 PNJ</system:String>
   <system:String x:Key="Section8">Section 8 Déclencheurs</system:String>
   <system:String x:Key="Section9">Section 9 Fond d'écran</system:String>
@@ -206,10 +206,10 @@ Vous ne devez utiliser cette option que lors du dépannage d'un seul mod actif a
   <system:String x:Key="AreYouSureYouWantToExitPendingDownloads"
     >Êtes-vous sûr de vouloir quitter ? Vous avez des téléchargements en attente.</system:String>
   <system:String x:Key="ConfirmExit">Confirmer la sortie</system:String>
-  <system:String x:Key="Exit">Exit</system:String>
+  <system:String x:Key="Exit">Quitter</system:String>
 
   <system:String x:Key="CannotExitWhileImporting"
-    >Your mods are currently being imported and closing 7th Heaven may lead to a serious corrupted state. Please wait for this process to finish and try again later.</system:String>
+    >Vos mods sont en cours d'importation. Fermer 7th Heaven maintenant pourrait gravement corrompre les données. Attendez la fin de l'opération avant de réessayer.</system:String>
 
   <!--MainWindowViewModel Strings-->
   <system:String x:Key="StartedClickHereToViewAppLog"
@@ -478,7 +478,7 @@ Cliquer sur 'Annuler' pour arrêter la copie.</system:String>
   <system:String x:Key="FailedToMoveModsToNewLibrary"
     >Échec du déplacement des mods vers le nouvel emplacement de la bibliothèque. Consultez les journaux pour plus de détails.</system:String>
   <system:String x:Key="LibraryPathCannotBeGameOrApp"
-    >Library path can not be the same used by the Game or 7th Heaven. Use the default path or pick any other one that is none of them.</system:String>
+    >Le chemin de la bibliothèque ne peut pas être celui du jeu ou de 7th Heaven. Utilisez le chemin par défaut ou choisissez un autre chemin.</system:String>
 
   <system:String x:Key="FailedToRegisterIroModFilesWith7thHeaven"
     >Échec de l'association des fichiers .iro avec 7th Heaven</system:String>
@@ -685,7 +685,7 @@ Cliquer sur 'Annuler' pour arrêter la copie.</system:String>
     >Activer automatiquement les mods nouvellement installés</system:String>
   <system:String x:Key="ImportModsFromLibraryAutomatically"
     >Importer automatiquement des mods de la Bibliothèque</system:String>
-  <system:String x:Key="AutoSortModsByDefault">Auto Sort Mods By Default</system:String>
+  <system:String x:Key="AutoSortModsByDefault">Trier automatiquement les mods par défaut</system:String>
   <system:String x:Key="AutoUpdateModsByDefault"
     >Mettre à jour automatiquement, les mods, par défaut</system:String>
   <system:String x:Key="IgnoreModCompatibilityRestrictions"
@@ -765,14 +765,14 @@ Cliquer sur Oui pour fermer toutes les instances actuelles de FF7. Cliquer sur N
   <system:String x:Key="CheckingFf7ExeExistsAt"
     >Vérification que l'exe de FF7 existe à</system:String>
   <system:String x:Key="CheckingFF7SteamInstalledCorrectly"
-    >Checking FF7 Steam if installed correctly...</system:String>
+    >Vérification de l'installation de FF7 sur Steam...</system:String>
   <system:String
     x:Key="FF7SteamNotInstalledCorrectly"
-    xml:space="preserve">No user configuration found. Looks like your Steam game installation has not been run yet.
-        
-7th Heaven will launch now the original game for you. Please make sure you click Play and run the game at least once.
-    
-Once done, do close the game and the launcher, and finally retry to click Play here on 7th Heaven.</system:String>
+    xml:space="preserve">Aucune configuration utilisateur n'a été trouvée. Il semble que votre jeu installé sur Steam n'ait pas encore été lancé.
+
+7th Heaven va lancer le jeu original. Cliquez sur Play et lancez le jeu au moins une fois.
+
+Fermez ensuite le jeu et son lanceur, puis cliquez à nouveau sur Jouer dans 7th Heaven.</system:String>
   <system:String x:Key="FileNotFoundAborting">fichier non trouvé. Abandon...</system:String>
   <system:String x:Key="Ff7ExeNotFoundYouMayNeedToConfigure"
     >Exe de FF7 non trouvé. Vous devrez peut-être configurer 7H en utilisant le menu Paramètres > Paramètres Généraux.</system:String>
@@ -867,7 +867,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Création d'un fichier de profil d'exécution, temporaire, dans</system:String>
 
   <system:String x:Key="AttemptingToInjectWithEasyHook"
-    >Tentative d'injection avec AppLoader : essai # {0} (de {1})...</system:String>
+    >Tentative d'injection avec AppLoader...</system:String>
   <system:String x:Key="ReceivedUnknownError">erreur inconnue reçue</system:String>
   <system:String x:Key="ErrorFailedToStartGame">Erreur - Le Jeu n'a pas Démarré</system:String>
   <system:String x:Key="GettingFf7Proc">Obtention du processus de FF7...</system:String>
@@ -977,7 +977,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="Graphics">Graphismes</system:String>
-  <system:String x:Key="Controls">Controls</system:String>
+  <system:String x:Key="Controls">Commandes</system:String>
   <system:String x:Key="Cheats">Fonctions de triche</system:String>
   <system:String x:Key="Advanced">Avancé</system:String>
 
@@ -1042,7 +1042,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="BackgroundImage">Image de Fond :</system:String>
   <system:String x:Key="ControlsBackground">Contrôles en arrière-plan :</system:String>
   <system:String x:Key="ControlsForeground">Contrôles au premier-plan :</system:String>
-  <system:String x:Key="ControlsSecondary">Controls Secondary Text:</system:String>
+  <system:String x:Key="ControlsSecondary">Texte secondaire des contrôles :</system:String>
   <system:String x:Key="ControlsMouseOver">Contrôles au survol de la souris :</system:String>
   <system:String x:Key="ControlsPressed">Contrôles appuyés :</system:String>
   <system:String x:Key="ImportTheme">Importer le thème</system:String>
@@ -1223,7 +1223,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
     >Vous pouvez mettre en pause et reprendre certains téléchargements.</system:String>
 
   <system:String x:Key="ModManagerForFinalFantasy7"
-    >Mod manager pour Final Fantasy 7 ( Maintained by the Tsunamods Team )</system:String>
+    >Gestionnaire de mods pour Final Fantasy 7 (maintenu par l'équipe Tsunamods)</system:String>
 
   <system:String x:Key="ReleaseDateLabel">Date de sortie :</system:String>
   <system:String x:Key="ImageLinkLabel">Lien de l'image :</system:String>
@@ -1319,7 +1319,7 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="VerifyingEnglishGameFilesExist"
     >Vérification que les fichiers de la version anglaise du jeu existent...</system:String>
   <system:String x:Key="ErrorOnlyEnglishLanguageSupported"
-    >ERROR: Only English language is supported. Consider installing FF7 in English (US) on Steam.</system:String>
+    >ERREUR : seule la langue anglaise est prise en charge. Envisagez d'installer FF7 en anglais (États-Unis) sur Steam.</system:String>
   <system:String x:Key="ExtractingLGPFiles">Extraction des fichiers .lgp...</system:String>
   <system:String x:Key="RenamingLanguageSpecificFiles"
     >Renommage des fichiers spécifiques à la langue...</system:String>
@@ -1337,27 +1337,129 @@ Once done, do close the game and the launcher, and finally retry to click Play h
   <system:String x:Key="FailedToStartAdditionalProgram"
     >Impossible de démarrer le programme supplémentaire: {0}</system:String>
 
-  <system:String x:Key="CanaryWarningTitle">PLEASE READ THIS!</system:String>
+  <system:String x:Key="CanaryWarningTitle">À LIRE ATTENTIVEMENT !</system:String>
   <system:String x:Key="CanaryWarningMessage"
-    >Thank you for switching to the Canary channel.\n\nThis channel is suggested only for advanced users who are willing to support the development and report bugs. DO NOT USE this channel if you're willing to have a Stable gameplay experience.\n\nPlease be aware it may be prone to crashing and is NOT tested by anyone. Use this build AT YOUR OWN RISK!</system:String>
+    >Merci d'avoir choisi le canal Canary.\n\nCe canal est recommandé uniquement aux utilisateurs expérimentés qui souhaitent soutenir le développement et signaler des bugs. NE L'UTILISEZ PAS si vous recherchez une expérience de jeu stable.\n\nCette version peut provoquer des plantages et n'est PAS testée. Utilisez-la À VOS RISQUES ET PÉRILS !</system:String>
 
   <system:String x:Key="PleaseUpdateFFNx"
-    >Could not load the settings from the FFNx.toml file. This likely happens when your current version of FFNx is outdated. Consider updating FFNx to the latest version available for your chosen Channel and try again.</system:String>
+    >Impossible de charger les paramètres du fichier FFNx.toml. Votre version de FFNx est peut-être obsolète. Mettez FFNx à jour vers la dernière version disponible pour le canal choisi, puis réessayez.</system:String>
 
-  <system:String x:Key="CheckForSystemDEPStatus">Checking System DEP status...</system:String>
-  <system:String x:Key="DEPDetected">DEP Detected</system:String>
+  <system:String x:Key="CheckForSystemDEPStatus">Vérification de l'état de la prévention de l'exécution des données (DEP)...</system:String>
+  <system:String x:Key="DEPDetected">DEP détectée</system:String>
   <system:String x:Key="DoYouWantToDisableDEP"
-    >DEP is currently set for either a server environment, or not enabled at all. Would you like to change it to desktop mode?</system:String>
+    >La DEP est configurée pour un environnement serveur ou n'est pas activée. Voulez-vous passer au mode bureau ?</system:String>
   <system:String x:Key="SystemDEPDisabledPleaseReboot"
-    >DEP mode successfully updated. Please reboot the PC for the change to take effect.</system:String>
+    >Le mode DEP a été mis à jour. Redémarrez l'ordinateur pour appliquer la modification.</system:String>
   <system:String x:Key="CannotContinueWithDEPEnabled"
-    >DEP mode is incorrect. Please adjust it to continue, following the steps described here: https://7thheaven.rocks/help/dep.html</system:String>
+    >Le mode DEP est incorrect. Pour continuer, modifiez-le en suivant les étapes décrites ici : https://7thheaven.rocks/help/dep.html</system:String>
   <system:String x:Key="SomethingWentWrongWhileDisablingDEP"
-    >Something went wrong while trying to adjust DEP. You can still do it manually. Please follow steps described here: https://7thheaven.rocks/help/dep.html</system:String>
+    >Une erreur s'est produite lors de la modification de la DEP. Vous pouvez encore la modifier manuellement en suivant les étapes décrites ici : https://7thheaven.rocks/help/dep.html</system:String>
 
   <system:String x:Key="App4GBPatchRequired"
-    >Ensuring Game exe has the 4GB patch applied...</system:String>
-  <system:String x:Key="App4GBPatchApplied">4GB patch applied successfully.</system:String>
+    >Vérification de l'application du correctif 4 Go à l'exécutable du jeu...</system:String>
+  <system:String x:Key="App4GBPatchApplied">Correctif 4 Go appliqué avec succès.</system:String>
 
-  <system:String x:Key="OpenSaveGamePath">Open Save Directory...</system:String>
+  <system:String x:Key="OpenSaveGamePath">Ouvrir le dossier des sauvegardes...</system:String>
+  <system:String x:Key="AutoSwitchWindowsDefault">Changement automatique (par défaut de Windows)</system:String>
+  <system:String x:Key="GeneralMidi">General MIDI</system:String>
+  <system:String x:Key="SoundfontMidi">Soundfont MIDI (Creative AWE32/AWE64)</system:String>
+  <system:String x:Key="YamahaXgMidi">Yamaha XG MIDI</system:String>
+  <system:String x:Key="DefaultMidiDevice">Périphérique MIDI par défaut</system:String>
+  <!-- MIDI: {0} device number, {1} device name. Volume: {0} label, {1} value. -->
+  <system:String x:Key="MidiDeviceNameFormat">{0} : {1}</system:String>
+  <system:String x:Key="VolumeDisplayFormat">{0} : {1}</system:String>
+  <system:String x:Key="IdentifierLabel">ID :</system:String>
+  <system:String x:Key="CatalogNameLabel">Nom du catalogue :</system:String>
+  <system:String x:Key="PreviewLabel">Aperçu :</system:String>
+  <system:String x:Key="TagsLabel">Étiquettes :</system:String>
+  <system:String x:Key="MetaVersionLabel">Version des métadonnées :</system:String>
+  <system:String x:Key="ChannelManagement">Gestion des canaux</system:String>
+  <system:String x:Key="CheckForUpdatesButton">Rechercher des mises à jour</system:String>
+  <system:String x:Key="ControlsSaved">Commandes enregistrées</system:String>
+  <system:String x:Key="ControlsUpdated">Les commandes du jeu ont été mises à jour</system:String>
+  <system:String x:Key="PrimaryDisplay">Écran principal</system:String>
+  <system:String x:Key="ModUnavailableForGameLanguage">Non disponible pour la langue de jeu sélectionnée.</system:String>
+  <system:String x:Key="UpdateNoUpdateFound">Aucune mise à jour trouvée</system:String>
+  <system:String x:Key="UpdateFound">Mise à jour trouvée !</system:String>
+  <system:String x:Key="UpdateVersionCurrent">La version de {0} est à jour !</system:String>
+  <system:String x:Key="UpdateDowngradeConfirm">La version installée de {0} est plus récente que celle proposée par le canal sélectionné.\n\nVersion installée : {1}\nVersion proposée : {2}\n\nInstaller la version antérieure ?</system:String>
+  <system:String x:Key="UpdateCheckFailed">Une erreur s'est produite lors de la recherche de mises à jour de {0}. Veuillez réessayer plus tard.</system:String>
+  <system:String x:Key="FFNxUpdateConfirm">Une nouvelle version du pilote FFNx a été trouvée !\n\nVersion installée : {0}\nNouvelle version : {1}\n\nVoulez-vous effectuer la mise à jour ?</system:String>
+  <system:String x:Key="UpdateSuccess">Succès</system:String>
+  <system:String x:Key="UpdateDownloadingFrom">Téléchargement de la mise à jour de {0} : {1}...</system:String>
+  <system:String x:Key="UpdateDownloadFailed">Une erreur s'est produite lors du téléchargement de la mise à jour de {0}. Veuillez réessayer plus tard.</system:String>
+  <system:String x:Key="UpdateInstallFailed">Une erreur s'est produite lors de l'installation de la mise à jour de {0}. Veuillez réessayer plus tard.</system:String>
+  <system:String x:Key="UpdateInstalled">{0} a été mis à jour vers la version {1}.\n\nBon jeu !</system:String>
+  <system:String x:Key="UpdateInstalledStatus">{0} a été mis à jour vers la version {1}</system:String>
+  <system:String x:Key="UpdateExtractedStatus">La version {1} de {0} a été extraite. La mise à jour peut être lancée.</system:String>
+  <system:String x:Key="AppUpdateDownloaded">La version {0} a été téléchargée.\n\nLa mise à jour va démarrer. 7th Heaven redémarrera automatiquement une fois celle-ci terminée.\n\nBon jeu !</system:String>
+  <system:String x:Key="AppUpdateRunFailed">Une erreur s'est produite lors de la mise à jour de 7th Heaven. Consultez le journal des erreurs pour plus de détails.</system:String>
+  <system:String x:Key="UpdateParseFailedStatus">Impossible d'analyser le JSON de la version de {0} à l'adresse {1}</system:String>
+  <system:String x:Key="UpdateFetchFailedStatus">Impossible de récupérer les mises à jour de {0} à l'adresse {1}</system:String>
+  <system:String x:Key="UpdateDownloadFailedStatus">Impossible de télécharger la mise à jour de {0} : {1}</system:String>
+  <system:String x:Key="UpdateInstallFailedStatus">Impossible d'installer la mise à jour de {0} : {1}</system:String>
+  <system:String x:Key="FFNxFetchingLatest">Récupération de la dernière version de FFNx sur le canal {0}...</system:String>
+  <system:String x:Key="FFNxCheckingChannel">Recherche de mises à jour de FFNx sur le canal {0}...</system:String>
+  <system:String x:Key="ReShadeMoreInformation">Consultez {0} pour plus d'informations.</system:String>
+  <system:String x:Key="UnsupportedConvertedSteamTitle">Cette installation n'est plus prise en charge</system:String>
+  <system:String x:Key="UnsupportedConvertedSteamMessage">Vous semblez utiliser une copie Steam précédemment convertie en version 1998. Installez une nouvelle copie depuis Steam et relancez l'application. L'application va maintenant se fermer.</system:String>
+  <system:String x:Key="LibraryLocationChanged">Emplacement de la bibliothèque modifié</system:String>
+  <system:String x:Key="FFNxDownloadingTo">Téléchargement et extraction de la dernière version de FFNx du canal {0} vers {1}...</system:String>
+  <system:String x:Key="FFNxInstallFailedSeeLog">Une erreur s'est produite lors de l'installation de FFNx. Consultez les journaux.</system:String>
+  <system:String x:Key="SelectFileDialogTitle">Sélectionner un fichier</system:String>
+  <system:String x:Key="SaveNewFileDialogTitle">Enregistrer un nouveau fichier</system:String>
+  <system:String x:Key="DoNotAskAgain">Ne plus me demander</system:String>
+  <system:String x:Key="ThemeDark">Mode sombre</system:String>
+  <system:String x:Key="ThemeDarkWithBackground">Mode sombre avec arrière-plan</system:String>
+  <system:String x:Key="ThemeLight">Mode clair</system:String>
+  <system:String x:Key="ThemeLightWithBackground">Mode clair avec arrière-plan</system:String>
+  <system:String x:Key="ThemeCustom">Personnalisé</system:String>
+  <system:String x:Key="AlignmentLeft">Gauche</system:String>
+  <system:String x:Key="AlignmentRight">Droite</system:String>
+  <system:String x:Key="AlignmentTop">Haut</system:String>
+  <system:String x:Key="AlignmentBottom">Bas</system:String>
+  <system:String x:Key="AlignmentCenter">Centre</system:String>
+  <system:String x:Key="AlignmentStretch">Étirer</system:String>
+  <system:String x:Key="BackgroundStretchNone">Aucun</system:String>
+  <system:String x:Key="BackgroundStretchFill">Remplir</system:String>
+  <system:String x:Key="BackgroundStretchUniform">Uniforme</system:String>
+  <system:String x:Key="BackgroundStretchUniformToFill">Remplir uniformément</system:String>
+  <system:String x:Key="UpdateChannelStable">Stable</system:String>
+  <system:String x:Key="UpdateChannelCanary">Canary</system:String>
+  <system:String x:Key="FailedToApplyTheme">Impossible d'appliquer le thème</system:String>
+  <system:String x:Key="ThemeXmlFiles">XML de thème (*.xml)</system:String>
+  <system:String x:Key="ModImportSucceeded">{0} a été importé avec succès !</system:String>
+  <system:String x:Key="ModPatchSucceeded">Le correctif {0} a été appliqué avec succès !</system:String>
+  <system:String x:Key="ModBatchImportSucceeded">Mods importés avec succès : {0} !</system:String>
+  <system:String x:Key="ModBatchImportError">Impossible d'importer les mods : {0}</system:String>
+  <system:String x:Key="PatchApplying">Application du fichier de correctif {0}</system:String>
+  <system:String x:Key="PatchApplied">Correctif {0} appliqué</system:String>
+  <system:String x:Key="PatchFailedCheckLog">Impossible d'appliquer le correctif {0}. Consultez le journal de l'application pour plus de détails.</system:String>
+  <system:String x:Key="PatchFailedWithError">Impossible d'appliquer le correctif {0} : {1}</system:String>
+  <system:String x:Key="MegaLoginFailed">Échec de la connexion à MEGA : {0}</system:String>
+  <system:String x:Key="MegaNodeNotFound">Impossible de trouver un nœud MEGA pour {0}</system:String>
+  <system:String x:Key="ControllerJoystickSetupFailed">Échec de la configuration du joystick SDL : {0}</system:String>
+  <system:String x:Key="ControllerGamepadInitFailed">Échec de l'initialisation de la manette SDL : {0}</system:String>
+  <system:String x:Key="ControllerGamePathRequired">Définissez le chemin de l'exécutable FF7 avant d'assigner les commandes de la manette.</system:String>
+  <system:String x:Key="ControllerGamePathDirectoryRequired">Le chemin de l'exécutable FF7 doit inclure le dossier du jeu.</system:String>
+  <system:String x:Key="ControllerMappingsLoadFailed">Impossible de charger les correspondances de la manette SDL : {0}</system:String>
+  <system:String x:Key="ControllerEnumerationFailed">Impossible d'énumérer les manettes SDL : {0}</system:String>
+  <system:String x:Key="ControllerCannotRumble">La manette sélectionnée ne peut pas vibrer.</system:String>
+  <system:String x:Key="ControllerHapticTestFailed">Échec du test haptique SDL : {0}</system:String>
+  <system:String x:Key="ControllerRumbleTestFailed">Échec du test de vibration SDL : {0}</system:String>
+  <system:String x:Key="CatalogXmlFiles">XML de catalogue (*.xml)</system:String>
+  <system:String x:Key="ModXmlFiles">XML de mod (*.xml)</system:String>
+  <system:String x:Key="IroFiles">Fichiers IRO (*.iro)</system:String>
+  <system:String x:Key="IroPatchFiles">Correctifs IRO (*.irop)</system:String>
+  <system:String x:Key="AllFiles">Tous les fichiers</system:String>
+  <system:String x:Key="Ff7ExecutableFiles">Exécutable FF7 (ff7.exe, ff7_en.exe, FFVII.exe)</system:String>
+  <system:String x:Key="HelpOpen">Ouvrir l'aide</system:String>
+  <system:String x:Key="HelpOpenAbout">À propos</system:String>
+  <system:String x:Key="BackgroundHorizontalAlignment">Alignement horizontal de l'arrière-plan :</system:String>
+  <system:String x:Key="BackgroundVerticalAlignment">Alignement vertical de l'arrière-plan :</system:String>
+  <system:String x:Key="BackgroundStretch">Étirement de l'arrière-plan :</system:String>
+  <system:String x:Key="ModShaders">Shaders</system:String>
+  <system:String x:Key="Automatic">Automatique</system:String>
+  <system:String x:Key="ExplorerPackIro">Compresser en IRO</system:String>
+  <system:String x:Key="FailedToUpdateRegistrySettings">Impossible de mettre à jour les paramètres du registre Windows.</system:String>
 </ResourceDictionary>

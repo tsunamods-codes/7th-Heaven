@@ -94,7 +94,7 @@ namespace AppUI.Windows
         private void btnLoad_Click(object sender, RoutedEventArgs e)
         {
             string themeFile = FileDialogHelper.BrowseForFile(
-                "theme xml(*.xml)|*.xml",
+                $"{ResourceHelper.Get(StringKey.ThemeXmlFiles)}|*.xml",
                 ResourceHelper.Get(StringKey.SelectCustomThemeXmlFile)
             );
 
@@ -113,7 +113,7 @@ namespace AppUI.Windows
         private void menuExport_Click(object sender, RoutedEventArgs e)
         {
             string saveFile = FileDialogHelper.OpenSaveDialog(
-                "theme xml (*.xml)|*.xml",
+                $"{ResourceHelper.Get(StringKey.ThemeXmlFiles)}|*.xml",
                 ResourceHelper.Get(StringKey.SaveCustomThemeXmlFile)
             );
 

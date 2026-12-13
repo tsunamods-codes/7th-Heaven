@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using AppCore;
 using Iros.Workshop;
 using SDL3;
 
@@ -72,11 +73,17 @@ namespace AppUI.Classes
                 && SDL.GetHint(SDL.Hints.JoystickAllowBackgroundEvents) != "1"
             )
                 throw new InvalidOperationException(
-                    $"SDL joystick configuration failed: {SDL.GetError()}"
+                    string.Format(
+                        ResourceHelper.Get(StringKey.ControllerJoystickSetupFailed),
+                        SDL.GetError()
+                    )
                 );
             if (!SDL.InitSubSystem(SDL.InitFlags.Gamepad))
                 throw new InvalidOperationException(
-                    $"SDL gamepad initialization failed: {SDL.GetError()}"
+                    string.Format(
+                        ResourceHelper.Get(StringKey.ControllerGamepadInitFailed),
+                        SDL.GetError()
+                    )
                 );
 
             _initialized = true;
@@ -86,17 +93,20 @@ namespace AppUI.Classes
 
             if (string.IsNullOrWhiteSpace(Sys.Settings?.FF7Exe))
                 throw new InvalidOperationException(
-                    "Set the FF7 executable path before mapping controller inputs."
+                    ResourceHelper.Get(StringKey.ControllerGamePathRequired)
                 );
             string gameDirectory = Path.GetDirectoryName(Sys.Settings.FF7Exe);
             if (string.IsNullOrEmpty(gameDirectory))
                 throw new InvalidOperationException(
-                    "The FF7 executable path must include its game directory."
+                    ResourceHelper.Get(StringKey.ControllerGamePathDirectoryRequired)
                 );
             string mappings = Path.Combine(gameDirectory, "gamecontrollerdb.txt");
             if (File.Exists(mappings) && SDL.AddGamepadMappingsFromFile(mappings) < 0)
                 throw new InvalidOperationException(
-                    $"SDL gamepad mappings could not be loaded: {SDL.GetError()}"
+                    string.Format(
+                        ResourceHelper.Get(StringKey.ControllerMappingsLoadFailed),
+                        SDL.GetError()
+                    )
                 );
         }
 
@@ -108,7 +118,10 @@ namespace AppUI.Classes
             uint[] devices = SDL.GetJoysticks(out _);
             if (devices == null)
                 throw new InvalidOperationException(
-                    $"SDL controller enumeration failed: {SDL.GetError()}"
+                    string.Format(
+                        ResourceHelper.Get(StringKey.ControllerEnumerationFailed),
+                        SDL.GetError()
+                    )
                 );
 
             if (
@@ -258,7 +271,9 @@ namespace AppUI.Classes
         internal void TestRumble()
         {
             if (!CanRumble || !SDL.JoystickConnected(_joystick))
-                throw new InvalidOperationException("The selected controller cannot rumble.");
+                throw new InvalidOperationException(
+                    ResourceHelper.Get(StringKey.ControllerCannotRumble)
+                );
 
             if (_haptic != IntPtr.Zero && (_preferHaptic || !_nativeRumble))
             {
@@ -266,7 +281,12 @@ namespace AppUI.Classes
                     return;
                 string error = SDL.GetError();
                 if (!_nativeRumble)
-                    throw new InvalidOperationException($"SDL haptic test failed: {error}");
+                    throw new InvalidOperationException(
+                        string.Format(
+                            ResourceHelper.Get(StringKey.ControllerHapticTestFailed),
+                            error
+                        )
+                    );
                 Logger.Warn("SDL haptic test failed; trying native rumble: {0}", error);
             }
 
@@ -294,7 +314,9 @@ namespace AppUI.Classes
                     Logger.Warn("SDL native rumble failed; used haptics instead: {0}", error);
                     return;
                 }
-                throw new InvalidOperationException($"SDL rumble test failed: {error}");
+                throw new InvalidOperationException(
+                    string.Format(ResourceHelper.Get(StringKey.ControllerRumbleTestFailed), error)
+                );
             }
         }
 
