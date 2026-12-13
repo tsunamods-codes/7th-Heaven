@@ -12,6 +12,8 @@ namespace AppUI.Windows
     /// </summary>
     public partial class GameLaunchSettingsWindow : Window
     {
+        private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+        private bool _isClosed;
         GameLaunchSettingsViewModel ViewModel { get; set; }
 
         public GameLaunchSettingsWindow()
@@ -305,6 +307,36 @@ namespace AppUI.Windows
         private void windowSettings_Loaded(object sender, RoutedEventArgs e)
         {
             ResizeWindowToFitContent();
+        }
+
+        private async void windowSettings_ContentRendered(object sender, EventArgs e)
+        {
+            ContentRendered -= windowSettings_ContentRendered;
+            try
+            {
+                await ViewModel.InitDevicesAsync();
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "Failed to load game launcher audio devices.");
+                if (!_isClosed)
+                {
+                    ViewModel.MarkDeviceLoadingFailed();
+                    MessageDialogWindow.Show(
+                        Title,
+                        ex.Message,
+                        ResourceHelper.Get(StringKey.Error),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error
+                    );
+                }
+            }
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            _isClosed = true;
+            base.OnClosed(e);
         }
 
         /// <summary>

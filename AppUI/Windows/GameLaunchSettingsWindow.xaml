@@ -13,6 +13,7 @@
   Deactivated="Window_Deactivated"
   WindowStartupLocation="CenterScreen"
   Loaded="windowSettings_Loaded"
+  ContentRendered="windowSettings_ContentRendered"
   ResizeMode="NoResize"
   Title="{DynamicResource GameLauncherSettings}"
   Width="470"
@@ -352,6 +353,7 @@
           ItemContainerStyle="{StaticResource TextComboBoxItemStyle}"
           SelectedItem="{Binding SelectedMidiDevice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
           ItemsSource="{Binding MidiDevices}"
+          IsEnabled="{Binding IsMidiDevicesLoaded}"
           HorizontalAlignment="Left"
           VerticalAlignment="Center"
           Margin="4,0,2,3"
@@ -696,6 +698,7 @@
         x:Name="btnDefaults"
         Content="{DynamicResource ResetDefaults}"
         Click="btnDefaults_Click"
+        IsEnabled="{Binding AreDevicesLoaded}"
         VerticalAlignment="Bottom"
       />
 
@@ -704,6 +707,7 @@
         Content="{DynamicResource Save}"
         MinWidth="80"
         Click="btnOk_Click"
+        IsEnabled="{Binding AreDevicesLoaded}"
         VerticalAlignment="Bottom"
       />
 

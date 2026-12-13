@@ -62,6 +62,7 @@ namespace AppUI.ViewModels
         private bool _isShowLauncherChecked;
         private VolumeSlider _lastVolumeSliderChanged;
         private bool _isSoundDevicesLoaded;
+        private bool _isMidiDevicesLoaded;
 
         private int _voiceVolumeValue;
         private int _ambientVolumeValue;
@@ -114,8 +115,22 @@ namespace AppUI.ViewModels
             {
                 _isSoundDevicesLoaded = value;
                 NotifyPropertyChanged();
+                NotifyPropertyChanged(nameof(AreDevicesLoaded));
             }
         }
+
+        public bool IsMidiDevicesLoaded
+        {
+            get { return _isMidiDevicesLoaded; }
+            private set
+            {
+                _isMidiDevicesLoaded = value;
+                NotifyPropertyChanged();
+                NotifyPropertyChanged(nameof(AreDevicesLoaded));
+            }
+        }
+
+        public bool AreDevicesLoaded => IsSoundDevicesLoaded && IsMidiDevicesLoaded;
 
         public bool AutoUpdatePathChecked
         {
@@ -422,25 +437,52 @@ namespace AppUI.ViewModels
             HasLoaded = false;
             LastVolumeSliderChanged = VolumeSlider.Music;
 
-            // initialize sound devices on background task because it can take up to 1-3 seconds to loop over audio devices and get their names
-            SelectedSoundDevice = ResourceHelper.Get(StringKey.LoadingDevices);
-            InitSoundDevicesAsync();
+            string loadingDevices = ResourceHelper.Get(StringKey.LoadingDevices);
+            SoundDeviceGuids = new Dictionary<string, Guid> { { loadingDevices, Guid.Empty } };
+            MidiDeviceIDs = new Dictionary<string, int> { { loadingDevices, 0 } };
+            SelectedSoundDevice = loadingDevices;
+            SelectedMidiDevice = loadingDevices;
+            MidiDataFormats = new Dictionary<string, string>()
+            {
+                { "General MIDI", "GENERAL_MIDI" },
+                { "Soundfont MIDI (Creative AWE32/AWE64)", "SOUNDFONT_MIDI" },
+                { "Yamaha XG MIDI", "YAMAHA_XG" },
+            };
 
             if (Sys.Settings.FF7InstalledVersion != FF7Version.Original98)
                 Sys.FFNxConfig.Reload();
 
-            InitMidiDevices();
             LoadSettings(Sys.Settings.GameLaunchSettings);
         }
 
-        internal Task InitSoundDevicesAsync()
+        internal async Task InitDevicesAsync()
         {
-            return Task.Factory.StartNew(() =>
-            {
-                InitSoundDevices();
-                SetSelectedSoundDeviceFromSettings(Sys.Settings.GameLaunchSettings);
-                IsSoundDevicesLoaded = true;
-            });
+            Task<Dictionary<string, Guid>> soundTask = Task.Run(InitSoundDevices);
+            Task<Dictionary<string, int>> midiTask = Task.Run(InitMidiDevices);
+            await Task.WhenAll(soundTask, midiTask);
+
+            SoundDeviceGuids = await soundTask;
+            NotifyPropertyChanged(nameof(SoundDevices));
+            SetSelectedSoundDeviceFromSettings(Sys.Settings.GameLaunchSettings);
+            IsSoundDevicesLoaded = true;
+
+            MidiDeviceIDs = await midiTask;
+            NotifyPropertyChanged(nameof(MidiDevices));
+            SetSelectedMidiDeviceFromSettings();
+            IsMidiDevicesLoaded = true;
+        }
+
+        internal void MarkDeviceLoadingFailed()
+        {
+            IsSoundDevicesLoaded = false;
+            IsMidiDevicesLoaded = false;
+            string error = ResourceHelper.Get(StringKey.Error);
+            SoundDeviceGuids = new Dictionary<string, Guid> { { error, Guid.Empty } };
+            MidiDeviceIDs = new Dictionary<string, int> { { error, 0 } };
+            NotifyPropertyChanged(nameof(SoundDevices));
+            NotifyPropertyChanged(nameof(MidiDevices));
+            SelectedSoundDevice = error;
+            SelectedMidiDevice = error;
         }
 
         private void LoadSettings(LaunchSettings launchSettings)
@@ -464,7 +506,8 @@ namespace AppUI.ViewModels
             AutoUpdatePathChecked = launchSettings.AutoUpdateDiscPath;
             IsShowLauncherChecked = launchSettings.ShowLauncherWindow;
 
-            SetSelectedSoundDeviceFromSettings(launchSettings);
+            if (IsSoundDevicesLoaded)
+                SetSelectedSoundDeviceFromSettings(launchSettings);
 
             SelectedMidiData = MidiDataFormats
                 .Where(s => s.Value == launchSettings.SelectedMidiData)
@@ -484,7 +527,8 @@ namespace AppUI.ViewModels
 
             GetVolumesFromRegistry();
 
-            SetSelectedMidiDeviceFromSettings();
+            if (IsMidiDevicesLoaded)
+                SetSelectedMidiDeviceFromSettings();
 
             IsReverseSpeakersChecked = launchSettings.ReverseSpeakers;
             IsLogVolumeChecked = launchSettings.LogarithmicVolumeControl;
@@ -695,6 +739,12 @@ namespace AppUI.ViewModels
 
         internal bool SaveSettings()
         {
+            if (!AreDevicesLoaded)
+            {
+                Logger.Warn("Cannot save game launcher settings before devices have loaded.");
+                return false;
+            }
+
             try
             {
                 Sys.Settings.ProgramsToLaunchPrior = GetUpdatedProgramsToRun();
@@ -743,7 +793,7 @@ namespace AppUI.ViewModels
             }
         }
 
-        private void InitSoundDevices()
+        private Dictionary<string, Guid> InitSoundDevices()
         {
             var deviceGuids = new Dictionary<string, Guid>();
 
@@ -789,19 +839,11 @@ namespace AppUI.ViewModels
                 }
             }
 
-            SoundDeviceGuids = deviceGuids;
-            NotifyPropertyChanged(nameof(SoundDevices));
+            return deviceGuids;
         }
 
-        private void InitMidiDevices()
+        private Dictionary<string, int> InitMidiDevices()
         {
-            MidiDataFormats = new Dictionary<string, string>()
-            {
-                { "General MIDI", "GENERAL_MIDI" },
-                { "Soundfont MIDI (Creative AWE32/AWE64)", "SOUNDFONT_MIDI" },
-                { "Yamaha XG MIDI", "YAMAHA_XG" },
-            };
-
             var deviceIDs = new Dictionary<string, int>();
 
             int numofMidiDevices = MidiOut.NumberOfDevices;
@@ -818,8 +860,7 @@ namespace AppUI.ViewModels
                 deviceIDs.Add("0: Default MIDI Device", 0);
             }
 
-            MidiDeviceIDs = deviceIDs;
-            NotifyPropertyChanged(nameof(MidiDevices));
+            return deviceIDs;
         }
 
         /// <summary>
