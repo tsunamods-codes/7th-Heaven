@@ -19,15 +19,11 @@
   <system:String x:Key="Language">Idioma...</system:String>
 
   <system:String x:Key="Tools">Herramientas</system:String>
-  <system:String x:Key="CatalogModCreationTool"
-    >Herramienta de Catálogo/Creación de Mods...</system:String>
-  <system:String x:Key="ChunkTool">Herramientas de Sección...</system:String>
   <system:String x:Key="IROTools">Herramientas IRO...</system:String>
 
   <system:String x:Key="Help">Ayuda</system:String>
 
   <!--DEV NOTE TO REMOVE: STRINGS BELOW ADDED 23/06/20-->
-  <system:String x:Key="HelpOpen">Abrir ayuda</system:String>
   <system:String x:Key="HelpOpenAbout">Acerca de</system:String>
 
   <system:String x:Key="MyMods">Mis Mods</system:String>
@@ -119,8 +115,6 @@
 
   <!--Window Titles-->
   <system:String x:Key="GameLauncherWindowTitle">Iniciando el juego</system:String>
-  <system:String x:Key="CatalogCreationWindowTitle"
-    >Herramienta del Catálogo y Creación de Mods</system:String>
   <system:String x:Key="GameDriverWindowTitle"
     >Configurar las opciones del Controlador del juego</system:String>
   <system:String x:Key="UnexpectedErrorWindowTitle">7th Heaven - ¡Error inesperado!</system:String>
@@ -129,11 +123,9 @@
   <system:String x:Key="Requirements">Requisitos</system:String>
   <system:String x:Key="ExternalDownload">¿Descarga externa?</system:String>
   <system:String x:Key="MissingPath">No se ha podido encontrar la ruta</system:String>
-  <system:String x:Key="ExtractComplete">Extracción completada</system:String>
   <system:String x:Key="InsertDisc">Introducir Disco</system:String>
   <system:String x:Key="MissingRequiredInput">Falta una entrada requerida</system:String>
   <system:String x:Key="IROToolsWindowTitle">Herramientas IRO</system:String>
-  <system:String x:Key="ChunkToolWindowTitle">Herramientas de Sección</system:String>
   <system:String x:Key="ManageProfiles">Gestionar perfiles</system:String>
   <system:String x:Key="SetLanguageWindowTitle">Elegir idioma</system:String>
 
@@ -180,24 +172,10 @@
   <system:String x:Key="ProgramArgsHint">Añade los argumentos del programa</system:String>
 
   <!--Catalog Creation Window-->
-  <system:String x:Key="CreateMod">Crear Mod</system:String>
-  <system:String x:Key="CreateCatalog">Crear Catálogo</system:String>
-  <system:String x:Key="MegaLinkGenerator">Generar Enlace de Mega</system:String>
 
   <!--Chunk Tool Window-->
-  <system:String x:Key="SelectFlevelLabel">Selecciona FLEVEL:</system:String>
   <system:String x:Key="OutputFolderLabel">Carpeta de salida:</system:String>
 
-  <system:String x:Key="SectionHeader" xml:space="preserve"> Sección # </system:String>
-  <system:String x:Key="Section1">Sección 1 Diálogos de scripts de campo</system:String>
-  <system:String x:Key="Section2">Sección 2 Matriz de cámara</system:String>
-  <system:String x:Key="Section3">Sección 3 Cargador de modelos</system:String>
-  <system:String x:Key="Section4">Sección 4 Paleta</system:String>
-  <system:String x:Key="Section5">Sección 5 Malla transitable</system:String>
-  <system:String x:Key="Section6">Sección 6 Mapa de mosaicos (sin usar)</system:String>
-  <system:String x:Key="Section7">Sección 7 Encuentros</system:String>
-  <system:String x:Key="Section8">Sección 8 Activadores</system:String>
-  <system:String x:Key="Section9">Sección 9 Fondo</system:String>
 
   <system:String x:Key="Extract">Extraer</system:String>
 
@@ -258,8 +236,6 @@ Activa este Mod solo si confías en su autor y comprendes los riesgos. Ejecutas 
 
 ¿Aun así quieres activar este Mod?</system:String>
 
-  <system:String x:Key="CannotOpenHelp"
-    >No se puede abrir la ayuda - archivo Resources/Help/index.html no encontrado</system:String>
 
   <system:String x:Key="SubscriptionIsAlreadyAdded"
     >La suscripción a {0} ya se había añadido.</system:String>
@@ -384,18 +360,10 @@ Puede que no funcione correctamente a menos que encuentres y instales los Mods r
   <system:String x:Key="Downloading">Descargando</system:String>
   <system:String x:Key="Installing">Instalando</system:String>
 
-  <!--ChunkToolViewModel Strings-->
-  <system:String x:Key="PathToFlevelRequired">Ubicación del Flevel necesaria.</system:String>
   <system:String x:Key="PathToOutputFolderRequired"
     >Ubicación de la carpeta de salida necesaria.</system:String>
-  <system:String x:Key="SelectTheSectionsToExtract">Elige las secciones a extraer.</system:String>
-  <system:String x:Key="FlevelFileDoesNotExistAtGivenPath"
-    >El archivo Flevel no existe en la ruta indicada.</system:String>
-  <system:String x:Key="OutputFolderDoesNotExist">La carpeta de salida no existe.</system:String>
 
   <system:String x:Key="Complete">¡Completado!</system:String>
-  <system:String x:Key="FailedToExtractTheErrorHasBeenLogged"
-    >Extracción fallida. El error ha sido anotado.</system:String>
 
   <!--ConfigureModViewModel Strings-->
   <system:String x:Key="ConfigureMod">Configurar Mod</system:String>
@@ -541,27 +509,10 @@ Haz clic en 'Cancelar' para detener el proceso.</system:String>
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >Introduce la ruta de una carpeta que contenga los archivos .iro y/o las carpetas del Mod.</system:String>
 
-  <!--MegaLinkGenUserControl Strings-->
-  <system:String x:Key="GenerateLinks">Generar enlaces</system:String>
 
-  <!--MegaLinkGenViewModel Strings-->
-  <system:String x:Key="GeneratingLinks">Generando enlaces ...</system:String>
-  <system:String x:Key="FailedToGenerateLinks">Error al generar enlaces</system:String>
-  <system:String x:Key="EnterMegaFolderIdToGenerateLinks"
-    >Introduce la ID de una carpeta de Mega para generar los enlaces.</system:String>
-  <system:String x:Key="NoLinksFoundInFolder"
-    >No se ha encontrado ningún enlace en la carpeta</system:String>
 
-  <!--CreateModUserControl Strings-->
-  <system:String x:Key="Generate">Generar</system:String>
   <system:String x:Key="Info">Info</system:String>
-  <system:String x:Key="MakeSureToCopyToTheRootFolder"
-    >Asegúrate de copiar {0} en la carpeta raíz de tu Mod para que la imagen de vista previa se cargue correctamente.</system:String>
 
-  <!--ModCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXml">No se ha podido cargar el .xml del Mod</system:String>
-  <system:String x:Key="CouldNotSaveModXml">No se ha podido guardar el .xml del Mod</system:String>
-  <system:String x:Key="SuccessfullySavedTo">Se ha guardado con éxito en</system:String>
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="LoadProfile">Cargar perfil</system:String>
@@ -656,15 +607,8 @@ Haz clic en 'Cancelar' para detener el proceso.</system:String>
     >Ha ocurrido un error durante la descompresión</system:String>
   <system:String x:Key="UnpackingComplete">¡Descompresión completada!</system:String>
 
-  <!--CreateCatalogUserControl Strings-->
-  <system:String x:Key="RemoveMod">Quitar Mod</system:String>
   <system:String x:Key="Add">Añadir</system:String>
 
-  <!--CatalogCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXmlFromIroFile"
-    >No se ha podido cargar el .xml del archivo .iro del Mod</system:String>
-  <system:String x:Key="CouldNotLoadCatalogXml"
-    >No se ha podido cargar el .xml del catálogo</system:String>
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
@@ -1033,7 +977,6 @@ Después, cierra el juego y el lanzador y vuelve a hacer clic en Jugar en 7th He
   <system:String x:Key="NoDownloadSelected">No hay ninguna descarga seleccionada.</system:String>
   <system:String x:Key="SelectAModFirst">Primero selecciona un Mod.</system:String>
 
-  <system:String x:Key="FailedToSaveCatalogXml">Error al guardar catalog xml</system:String>
 
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >El Mod no está activo. Solo se pueden configurar los Mods que están activos.</system:String>
@@ -1065,12 +1008,6 @@ Después, cierra el juego y el lanzador y vuelve a hacer clic en Jugar en 7th He
   <system:String x:Key="OriginalIro">IRO original:</system:String>
   <system:String x:Key="SourceIro">IRO fuente:</system:String>
 
-  <!--CreateModUserControl Strings-->
-  <system:String x:Key="OutputsCurrentModXmlToBelow"
-    >Muestra el archivo .xml del Mod actual en la zona de texto inferior.</system:String>
-  <system:String x:Key="SaveModXmlToFile">Guardar el archivo .xml del Mod</system:String>
-  <system:String x:Key="LoadModXmlFileToEdit"
-    >Cargar el archivo .xml de un Mod para editarlo</system:String>
 
   <system:String x:Key="GeneralSettingsTitle">Opciones generales</system:String>
 
@@ -1082,22 +1019,6 @@ Después, cierra el juego y el lanzador y vuelve a hacer clic en Jugar en 7th He
     >Mod {0}, opción {1} - no se ha podido encontrar una opción compatible. Todos los siguientes Mods limitan cómo se puede configurar:\n\n{2}</system:String>
   <system:String x:Key="ModChangedSettingTo">Mod {0} - cambiada la opción {1} a {2}</system:String>
 
-  <system:String x:Key="OutputsCurrentCatalogXmlToBelow"
-    >Muestra el .xml del catálogo actual en la zona de texto inferior.</system:String>
-  <system:String x:Key="SaveCatalogXmlToFile">Guardar el archivo .xml del catálogo</system:String>
-  <system:String x:Key="LoadCatalogXmlFileToEdit"
-    >Cargar el archivo .xml del catálogo para editarlo</system:String>
-  <system:String x:Key="AddModToCatalog">Añadir Mod al catálogo</system:String>
-  <system:String x:Key="ImportModFromModXmlOrIro">Importar Mod desde .xml o .iro</system:String>
-  <system:String x:Key="SaveCatalogXml">Guardar el .xml del catálogo</system:String>
-  <system:String x:Key="SelectCatalogXmlToLoad"
-    >Selecciona el .xml de un catálogo a Cargar</system:String>
-  <system:String x:Key="SelectModXmlOrIroFileToLoad"
-    >Selecciona el archivo .xml o .iro del Mod a Cargar</system:String>
-  <system:String x:Key="SelectImageToUse">Selecciona una imagen a usar</system:String>
-  <system:String x:Key="SaveModXml">Guardar el .xml del Mod</system:String>
-  <system:String x:Key="SelectModXmlToLoad"
-    >Selecciona el archivo .xml del Mod a Cargar</system:String>
 
   <system:String x:Key="SaveAsIroTitle">Guardar como .iro</system:String>
   <system:String x:Key="SaveAsIropTitle">Guardar como .irop</system:String>
@@ -1107,7 +1028,6 @@ Después, cierra el juego y el lanzador y vuelve a hacer clic en Jugar en 7th He
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >Selecciona una carpeta donde quieres desempaquetar los archivos.</system:String>
 
-  <system:String x:Key="SelectFLevelLgpFile">Selecciona el archivo FLevel.lgp</system:String>
 
   <system:String x:Key="GameLauncherSettings">Opciones del Lanzador del juego</system:String>
 
@@ -1191,8 +1111,6 @@ Después, cierra el juego y el lanzador y vuelve a hacer clic en Jugar en 7th He
     >Arregla la categoría 'Desconocido' de un antiguo Mod haciendo clic en la flecha en la columna Categoría en Mis Mods.</system:String>
   <system:String x:Key="AppHint25"
     >Puedes encontrar respuestas a varias preguntas o problemas en el foro, https://forums.qhimm.com.</system:String>
-  <system:String x:Key="AppHint26"
-    >Puedes encontrar respuestas a varias preguntas o problemas desde el menú de Ayuda.</system:String>
   <system:String x:Key="AppHint27"
     >Cambia las opciones gráficas del juego en Opciones>Controlador del juego...</system:String>
   <system:String x:Key="AppHint28"
@@ -1230,15 +1148,7 @@ Después, cierra el juego y el lanzador y vuelve a hacer clic en Jugar en 7th He
   <system:String x:Key="ModManagerForFinalFantasy7"
     >Gestor de Mods para Final Fantasy 7 ( Lo mantiene: Tsunamods Team )</system:String>
 
-  <system:String x:Key="ReleaseDateLabel">Fecha de lanzamiento:</system:String>
-  <system:String x:Key="ImageLinkLabel">Enlace de la imagen:</system:String>
-  <system:String x:Key="InfoLinkLabel">Enlace de la info:</system:String>
-  <system:String
-    x:Key="DownloadLinksHeader"
-    xml:space="preserve"> Enlaces de descarga </system:String>
-  <system:String x:Key="AddLink">Añadir enlace</system:String>
 
-  <system:String x:Key="MegaFolderID">ID de la carpeta de Mega:</system:String>
 
   <system:String x:Key="Miscellaneous">Misceláneo</system:String>
   <system:String x:Key="Animations">Animaciones</system:String>
@@ -1374,11 +1284,6 @@ Después, cierra el juego y el lanzador y vuelve a hacer clic en Jugar en 7th He
   <!-- MIDI: {0} device number, {1} device name. Volume: {0} label, {1} value. -->
   <system:String x:Key="MidiDeviceNameFormat">{0}: {1}</system:String>
   <system:String x:Key="VolumeDisplayFormat">{0}: {1}</system:String>
-  <system:String x:Key="IdentifierLabel">ID:</system:String>
-  <system:String x:Key="CatalogNameLabel">Nombre del catálogo:</system:String>
-  <system:String x:Key="PreviewLabel">Vista previa:</system:String>
-  <system:String x:Key="TagsLabel">Etiquetas:</system:String>
-  <system:String x:Key="MetaVersionLabel">Versión de metadatos:</system:String>
   <system:String x:Key="ChannelManagement">Gestión de canales</system:String>
   <system:String x:Key="CheckForUpdatesButton">Buscar actualizaciones</system:String>
   <system:String x:Key="ControlsSaved">Controles guardados</system:String>
@@ -1453,9 +1358,6 @@ Después, cierra el juego y el lanzador y vuelve a hacer clic en Jugar en 7th He
   <system:String x:Key="ControllerCannotRumble">El mando seleccionado no puede vibrar.</system:String>
   <system:String x:Key="ControllerHapticTestFailed">Error en la prueba háptica de SDL: {0}</system:String>
   <system:String x:Key="ControllerRumbleTestFailed">Error en la prueba de vibración de SDL: {0}</system:String>
-  <system:String x:Key="CatalogXmlFiles">XML de catálogo (*.xml)</system:String>
-  <system:String x:Key="ModXmlFiles">XML de mod (*.xml)</system:String>
-  <system:String x:Key="IroFiles">Archivos IRO (*.iro)</system:String>
   <system:String x:Key="IroPatchFiles">Parches IRO (*.irop)</system:String>
   <system:String x:Key="AllFiles">Todos los archivos</system:String>
   <system:String x:Key="Ff7ExecutableFiles">Ejecutable de FF7 (ff7.exe, ff7_en.exe, FFVII.exe)</system:String>

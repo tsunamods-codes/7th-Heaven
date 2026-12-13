@@ -19,12 +19,9 @@
   <system:String x:Key="Language">界面语言...</system:String>
 
   <system:String x:Key="Tools">工具</system:String>
-  <system:String x:Key="CatalogModCreationTool">Catalog/Mod 创建工具...</system:String>
-  <system:String x:Key="ChunkTool">Chunk 工具...</system:String>
   <system:String x:Key="IROTools">IRO 工具...</system:String>
 
   <system:String x:Key="Help">帮助</system:String>
-  <system:String x:Key="HelpOpen">打开帮助文档</system:String>
   <system:String x:Key="HelpOpenAbout">关于第七天堂</system:String>
 
   <system:String x:Key="MyMods">我的模组</system:String>
@@ -110,7 +107,6 @@
 
   <!--Window Titles-->
   <system:String x:Key="GameLauncherWindowTitle">正在启动游戏……</system:String>
-  <system:String x:Key="CatalogCreationWindowTitle">模组与目录创建工具</system:String>
   <system:String x:Key="GameDriverWindowTitle">配置游戏驱动设置</system:String>
   <system:String x:Key="UnexpectedErrorWindowTitle">第七天堂 - 未知的错误！</system:String>
   <system:String x:Key="AllowModToRun">允许加载模组吗？</system:String>
@@ -118,11 +114,9 @@
   <system:String x:Key="Requirements">必须的要求</system:String>
   <system:String x:Key="ExternalDownload">从外部下载吗？</system:String>
   <system:String x:Key="MissingPath">路径缺失</system:String>
-  <system:String x:Key="ExtractComplete">提取完成</system:String>
   <system:String x:Key="InsertDisc">插入光盘</system:String>
   <system:String x:Key="MissingRequiredInput">缺少必要的输入</system:String>
   <system:String x:Key="IROToolsWindowTitle">IRO 工具</system:String>
-  <system:String x:Key="ChunkToolWindowTitle">Chunk 工具</system:String>
   <system:String x:Key="ManageProfiles">管理预设文件</system:String>
   <system:String x:Key="SetLanguageWindowTitle">选择语言</system:String>
 
@@ -164,24 +158,10 @@
   <system:String x:Key="ProgramArgsHint">输入程序参数</system:String>
 
   <!--Catalog Creation Window-->
-  <system:String x:Key="CreateMod">创建模组 Mod</system:String>
-  <system:String x:Key="CreateCatalog">创建目录 Catalog</system:String>
-  <system:String x:Key="MegaLinkGenerator">Mega网盘链接生成器</system:String>
 
   <!--Chunk Tool Window-->
-  <system:String x:Key="SelectFlevelLabel">选择 FLEVEL:</system:String>
   <system:String x:Key="OutputFolderLabel">输出文件夹:</system:String>
 
-  <system:String x:Key="SectionHeader" xml:space="preserve"> 区段 # </system:String>
-  <system:String x:Key="Section1">区段 1 场景对话 Field Script Dialog</system:String>
-  <system:String x:Key="Section2">区段 2 镜头矩阵 Camera Matrix</system:String>
-  <system:String x:Key="Section3">区段 3 模型加载器 Model Loader</system:String>
-  <system:String x:Key="Section4">区段 4 调色板 Palette</system:String>
-  <system:String x:Key="Section5">区段 5 可行走网格 Walkmesh</system:String>
-  <system:String x:Key="Section6">区段 6 瓦片地图 TileMap (Unused)</system:String>
-  <system:String x:Key="Section7">区段 7 随机战斗Encounter</system:String>
-  <system:String x:Key="Section8">区段 8 触发器 Triggers</system:String>
-  <system:String x:Key="Section9">区段 9 背景 Background</system:String>
 
   <system:String x:Key="Extract">提取</system:String>
 
@@ -241,8 +221,6 @@
 
 你仍然要启用此模组吗？</system:String>
 
-  <system:String x:Key="CannotOpenHelp"
-    >无法打开帮助文档 - 软件根目录下 Resources/Help/index.html 文件丢失</system:String>
 
   <system:String x:Key="SubscriptionIsAlreadyAdded">模组 {0} 已经存在。</system:String>
   <system:String x:Key="AddedToSubscriptions">将在线模组 {0} 添加到“我的模组”中。</system:String>
@@ -359,16 +337,9 @@
   <system:String x:Key="Downloading">正在下载</system:String>
   <system:String x:Key="Installing">正在安装</system:String>
 
-  <!--ChunkToolViewModel Strings-->
-  <system:String x:Key="PathToFlevelRequired">需要 Flevel 所在的文件夹路径。</system:String>
   <system:String x:Key="PathToOutputFolderRequired">需要输出文件夹路径。</system:String>
-  <system:String x:Key="SelectTheSectionsToExtract">选择要提取的区段。</system:String>
-  <system:String x:Key="FlevelFileDoesNotExistAtGivenPath"
-    >无法在指定的文件夹路径找到 Flevel文件。</system:String>
-  <system:String x:Key="OutputFolderDoesNotExist">输出文件夹不存在。</system:String>
 
   <system:String x:Key="Complete">完成！</system:String>
-  <system:String x:Key="FailedToExtractTheErrorHasBeenLogged">提取失败。错误已记录。</system:String>
 
   <!--ConfigureModViewModel Strings-->
   <system:String x:Key="ConfigureMod">自定义配置</system:String>
@@ -494,26 +465,10 @@
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >请输入包含 .iro文件、模组文件夹的路径。</system:String>
 
-  <!--MegaLinkGenUserControl Strings-->
-  <system:String x:Key="GenerateLinks">生成链接</system:String>
 
-  <!--MegaLinkGenViewModel Strings-->
-  <system:String x:Key="GeneratingLinks">正在生成链接 ...</system:String>
-  <system:String x:Key="FailedToGenerateLinks">生成链接失败</system:String>
-  <system:String x:Key="EnterMegaFolderIdToGenerateLinks"
-    >请输入要生成链接的 Mega网盘文件夹ID。</system:String>
-  <system:String x:Key="NoLinksFoundInFolder">文件夹中找不到链接</system:String>
 
-  <!--CreateModUserControl Strings-->
-  <system:String x:Key="Generate">生成</system:String>
   <system:String x:Key="Info">信息</system:String>
-  <system:String x:Key="MakeSureToCopyToTheRootFolder"
-    >将 {0} 复制到模组根目录，才能正确加载预览图像。</system:String>
 
-  <!--ModCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXml">无法加载模组xml</system:String>
-  <system:String x:Key="CouldNotSaveModXml">无法保存模组xml</system:String>
-  <system:String x:Key="SuccessfullySavedTo">已成功保存到</system:String>
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="LoadProfile">加载预设文件</system:String>
@@ -590,13 +545,8 @@
   <system:String x:Key="AnErrorOccuredWhileUnpacking">解包过程出错</system:String>
   <system:String x:Key="UnpackingComplete">解包完成！</system:String>
 
-  <!--CreateCatalogUserControl Strings-->
-  <system:String x:Key="RemoveMod">移除模组</system:String>
   <system:String x:Key="Add">添加</system:String>
 
-  <!--CatalogCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXmlFromIroFile">无法从.iro文件中加载模组xml</system:String>
-  <system:String x:Key="CouldNotLoadCatalogXml">无法加载目录xml</system:String>
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
@@ -932,7 +882,6 @@
   <system:String x:Key="NoDownloadSelected">没有选择要下载的内容。</system:String>
   <system:String x:Key="SelectAModFirst">先选择一个模组。</system:String>
 
-  <system:String x:Key="FailedToSaveCatalogXml">目录xml保存失败</system:String>
 
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >模组未开启。先开启，再自定义配置。</system:String>
@@ -967,11 +916,6 @@
   <system:String x:Key="OriginalIro">原本的IRO:</system:String>
   <system:String x:Key="SourceIro">IRO源文件:</system:String>
 
-  <!--CreateModUserControl Strings-->
-  <system:String x:Key="OutputsCurrentModXmlToBelow"
-    >将当前 mod.xml 输出到下方文本区域。</system:String>
-  <system:String x:Key="SaveModXmlToFile">保存 mod.xml文件</system:String>
-  <system:String x:Key="LoadModXmlFileToEdit">加载一个 mod.xml文件并进行编辑</system:String>
 
   <system:String x:Key="GeneralSettingsTitle">常规设置</system:String>
 
@@ -983,19 +927,6 @@
     >模组 {0}, 设置 {1} - 无法找到兼容选项。以下模组限制了它的配置方式:\n\n{2}</system:String>
   <system:String x:Key="ModChangedSettingTo">模组 {0} - 已将设置 {1} 更改为 {2}</system:String>
 
-  <system:String x:Key="OutputsCurrentCatalogXmlToBelow"
-    >将当前 catalog.xml 输出到下方文本区域。</system:String>
-  <system:String x:Key="SaveCatalogXmlToFile">保存 catalog.xml文件</system:String>
-  <system:String x:Key="LoadCatalogXmlFileToEdit">加载一个 catalog.xml文件并进行编辑</system:String>
-  <system:String x:Key="AddModToCatalog">将模组添加到目录</system:String>
-  <system:String x:Key="ImportModFromModXmlOrIro">从 mod.xml 或.iro 导入模组</system:String>
-  <system:String x:Key="SaveCatalogXml">保存 catalog.xml</system:String>
-  <system:String x:Key="SelectCatalogXmlToLoad">选择要加载 catalog.xml</system:String>
-  <system:String x:Key="SelectModXmlOrIroFileToLoad"
-    >选择要加载的 mod.xml 或 .iro文件</system:String>
-  <system:String x:Key="SelectImageToUse">选择要使用的图片</system:String>
-  <system:String x:Key="SaveModXml">保存 mod.xml</system:String>
-  <system:String x:Key="SelectModXmlToLoad">选择要加载的 mod.xml</system:String>
 
   <system:String x:Key="SaveAsIroTitle">将.iro 另存为</system:String>
   <system:String x:Key="SaveAsIropTitle">将.irop 另存为</system:String>
@@ -1005,7 +936,6 @@
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >选择一个文件夹，用于存放解包后的文件。</system:String>
 
-  <system:String x:Key="SelectFLevelLgpFile">选择 FLevel.lgp文件</system:String>
 
   <system:String x:Key="GameLauncherSettings">游戏启动器设置</system:String>
 
@@ -1081,7 +1011,6 @@
     >在“我的模组”界面点击“类型”列中的▼，可以给未知类型“Unknown”的模组手动指定模组类型。</system:String>
   <system:String x:Key="AppHint25"
     >你可以前往Qhimm论坛 https://forums.qhimm.com 寻找疑难问题的解答。</system:String>
-  <system:String x:Key="AppHint26">你可以在“帮助”菜单里找到很多问题的解决方案。</system:String>
   <system:String x:Key="AppHint27">打开“设置 → 游戏驱动”，可以修改游戏画面设置。</system:String>
   <system:String x:Key="AppHint28"
     >在左侧“模组信息”界面的“版本”中，点击▼可以选择模组更新需求（自动升级、提醒或忽略）。</system:String>
@@ -1113,13 +1042,7 @@
   <system:String x:Key="ModManagerForFinalFantasy7"
     >最终幻想VII 模组管理器 ( 由 Tsunamods Team 维护 | FF7原作高清计划项目组 汉化)</system:String>
 
-  <system:String x:Key="ReleaseDateLabel">发布日期:</system:String>
-  <system:String x:Key="ImageLinkLabel">图片链接:</system:String>
-  <system:String x:Key="InfoLinkLabel">信息链接:</system:String>
-  <system:String x:Key="DownloadLinksHeader" xml:space="preserve"> 下载链接 </system:String>
-  <system:String x:Key="AddLink">添加链接</system:String>
 
-  <system:String x:Key="MegaFolderID">Mega网盘ID:</system:String>
 
   <system:String x:Key="Miscellaneous">模组设置及更新</system:String>
   <system:String x:Key="Animations">动态资源</system:String>
@@ -1242,11 +1165,6 @@
   <!-- MIDI: {0} device number, {1} device name. Volume: {0} label, {1} value. -->
   <system:String x:Key="MidiDeviceNameFormat">{0}：{1}</system:String>
   <system:String x:Key="VolumeDisplayFormat">{0}：{1}</system:String>
-  <system:String x:Key="IdentifierLabel">ID：</system:String>
-  <system:String x:Key="CatalogNameLabel">目录名称：</system:String>
-  <system:String x:Key="PreviewLabel">预览：</system:String>
-  <system:String x:Key="TagsLabel">标签：</system:String>
-  <system:String x:Key="MetaVersionLabel">元数据版本：</system:String>
   <system:String x:Key="ChannelManagement">频道管理</system:String>
   <system:String x:Key="CheckForUpdatesButton">检查更新</system:String>
   <system:String x:Key="ControlsSaved">控制设置已保存</system:String>
@@ -1321,9 +1239,6 @@
   <system:String x:Key="ControllerCannotRumble">所选手柄不支持振动。</system:String>
   <system:String x:Key="ControllerHapticTestFailed">SDL 触觉反馈测试失败：{0}</system:String>
   <system:String x:Key="ControllerRumbleTestFailed">SDL 振动测试失败：{0}</system:String>
-  <system:String x:Key="CatalogXmlFiles">目录 XML (*.xml)</system:String>
-  <system:String x:Key="ModXmlFiles">模组 XML (*.xml)</system:String>
-  <system:String x:Key="IroFiles">IRO 文件 (*.iro)</system:String>
   <system:String x:Key="IroPatchFiles">IRO 补丁 (*.irop)</system:String>
   <system:String x:Key="AllFiles">所有文件</system:String>
   <system:String x:Key="Ff7ExecutableFiles">FF7 可执行文件 (ff7.exe, ff7_en.exe, FFVII.exe)</system:String>

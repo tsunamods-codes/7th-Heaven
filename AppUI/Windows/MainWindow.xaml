@@ -301,16 +301,6 @@
           <cls:ButtonWithImage.ContextMenu>
             <ContextMenu x:Name="menuTools" Closed="menuTools_Closed">
               <MenuItem
-                x:Name="menuItemCatalogCreation"
-                Header="{DynamicResource CatalogModCreationTool}"
-                Click="menuItemCatalogCreation_Click"
-              />
-              <MenuItem
-                x:Name="menuItemChunkTool"
-                Header="{DynamicResource ChunkTool}"
-                Click="menuItemChunkTool_Click"
-              />
-              <MenuItem
                 x:Name="menuItemIroCreation"
                 Header="{DynamicResource IROTools}"
                 Click="menuItemIroCreation_Click"
@@ -341,11 +331,6 @@
         >
           <cls:ButtonWithImage.ContextMenu>
             <ContextMenu x:Name="menuHelp" Closed="menuHelp_Closed">
-              <MenuItem
-                x:Name="menuItemHelp"
-                Header="{DynamicResource HelpOpen}"
-                Click="btnHelpOpen_Click"
-              />
               <MenuItem
                 x:Name="menuItemAbout"
                 Header="{DynamicResource HelpOpenAbout}"

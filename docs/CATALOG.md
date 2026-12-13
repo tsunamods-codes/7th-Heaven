@@ -64,7 +64,7 @@ The file is deserialized by 7th Heaven's catalog model. XML element names and ne
 | `<Requirement>` | Optional mod dependency. Include a `<ModID>` GUID and a user-facing `<Description>`. |
 | `<Patch VerFrom="..." VerTo="..." DownloadSize="...">link</Patch>` | Optional incremental update patch. `VerFrom` may list source versions separated by commas; `VerTo` is the target version; the element text is the patch download link. |
 
-`LatestVersion` also accepts `<ExtractInto>`, `<ExtractSubFolder>`, and repeated `<ApplyPatch>` elements for advanced packaging and update behavior. Use the Catalog/Mod Creation Tool to format download links and fill in standard catalog metadata.
+`LatestVersion` also accepts `<ExtractInto>`, `<ExtractSubFolder>`, and repeated `<ApplyPatch>` elements for advanced packaging and update behavior.
 
 ## Game Language
 
@@ -87,17 +87,13 @@ Add one or more `<GameLanguage>` elements directly inside the catalog `<Mod>` en
 
 `ANY` is a wildcard that matches every selected game language and is intended for mods that support all languages. If no codes are provided, the entry defaults to English only. The selected game language is used to disable incompatible entries in Browse Catalog while keeping them visible. This catalog metadata should match the languages declared by the mod's own `mod.xml`. `ANY` is metadata only and is not a selectable game language.
 
-The built-in Catalog/Mod Creation Tool currently does not expose a game-language field. After generating or saving the catalog, add `<GameLanguage>` manually to each applicable `<Mod>` entry before hosting it.
-
 ## Create a Catalog
 
-1. In 7th Heaven, open **Tools > Catalog/Mod Creation Tool** and select the **Create Catalog** tab.
-2. Enter a catalog name. To edit an existing catalog, use **Load**.
-3. Add each mod. Use **Import** to populate fields from an existing mod or its `mod.xml`, or enter the information manually. Use the same mod GUID as the mod's `mod.xml`.
-4. Add one or more download links for the `.iro` or other package. The tool formats links according to the selected link kind. Fill in the release version and other metadata.
-5. Click **Add** for each mod, then **Generate** to create the catalog XML. Use **Save** to save it as a `.xml` file.
-6. If needed, open the saved XML in a text editor and add `<GameLanguage>` entries inside the corresponding `<Mod>` elements.
-7. Upload the XML file to a stable host that 7th Heaven can download directly. Keep the URL stable when updating the catalog.
+1. Create an XML file using the example and reference above, and give the catalog a name.
+2. Add a `<Mod>` entry for each mod, using the same GUID as its `mod.xml`.
+3. Add release metadata and one or more `iros://` download links for each package.
+4. Add `<GameLanguage>` entries where needed.
+5. Upload the XML file to a stable host that 7th Heaven can download directly. Keep the URL stable when updating the catalog.
 
 The catalog only describes the mod and where to download it; it does not host the mod package. Make sure every download URL is reachable and points to the intended file.
 

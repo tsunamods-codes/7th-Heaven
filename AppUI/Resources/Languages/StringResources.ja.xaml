@@ -20,12 +20,9 @@
   <system:String x:Key="Language">言語</system:String>
 
   <system:String x:Key="Tools">ツール</system:String>
-  <system:String x:Key="CatalogModCreationTool">カタログ・MOD作成ツール</system:String>
-  <system:String x:Key="ChunkTool">チャンクツール</system:String>
   <system:String x:Key="IROTools">IROツール</system:String>
 
   <system:String x:Key="Help">ヘルプ</system:String>
-  <system:String x:Key="HelpOpen">ヘルプを開く</system:String>
   <system:String x:Key="HelpOpenAbout">7th Heavenについて</system:String>
 
   <system:String x:Key="MyMods">インストール済みMOD</system:String>
@@ -114,7 +111,6 @@
 
   <!--Window Titles-->
   <system:String x:Key="GameLauncherWindowTitle">ゲームを起動中…</system:String>
-  <system:String x:Key="CatalogCreationWindowTitle">カタログ・MOD作成ツール</system:String>
   <system:String x:Key="GameDriverWindowTitle">ゲームドライバー設定</system:String>
   <system:String x:Key="UnexpectedErrorWindowTitle">7th Heaven - 予期しないエラー！</system:String>
   <system:String x:Key="AllowModToRun">MODの実行を許可しますか？</system:String>
@@ -122,11 +118,9 @@
   <system:String x:Key="Requirements">必要条件</system:String>
   <system:String x:Key="ExternalDownload">外部からダウンロードしますか？</system:String>
   <system:String x:Key="MissingPath">パスが見つかりません</system:String>
-  <system:String x:Key="ExtractComplete">展開完了</system:String>
   <system:String x:Key="InsertDisc">ディスクを挿入してください</system:String>
   <system:String x:Key="MissingRequiredInput">未入力項目</system:String>
   <system:String x:Key="IROToolsWindowTitle">IROツール</system:String>
-  <system:String x:Key="ChunkToolWindowTitle">チャンクツール</system:String>
   <system:String x:Key="ManageProfiles">プロファイル管理</system:String>
   <system:String x:Key="SetLanguageWindowTitle">言語設定</system:String>
 
@@ -181,24 +175,10 @@
   <system:String x:Key="ProgramArgsHint">プログラムの引数</system:String>
 
   <!--Catalog Creation Window-->
-  <system:String x:Key="CreateMod">MODを作成</system:String>
-  <system:String x:Key="CreateCatalog">カタログを作成</system:String>
-  <system:String x:Key="MegaLinkGenerator">MEGAリンクを作成</system:String>
 
   <!--Chunk Tool Window-->
-  <system:String x:Key="SelectFlevelLabel">FLEVELを選択：</system:String>
   <system:String x:Key="OutputFolderLabel">出力フォルダー：</system:String>
 
-  <system:String x:Key="SectionHeader" xml:space="preserve"> チャンク </system:String>
-  <system:String x:Key="Section1">1 - フィールドスクリプト・台詞テキスト</system:String>
-  <system:String x:Key="Section2">2 - カメラ行列</system:String>
-  <system:String x:Key="Section3">3 - モデルローダー</system:String>
-  <system:String x:Key="Section4">4 - カラーパレット</system:String>
-  <system:String x:Key="Section5">5 - ウォークメッシュ</system:String>
-  <system:String x:Key="Section6">6 - タイルマップ（未使用）</system:String>
-  <system:String x:Key="Section7">7 - エンカウント</system:String>
-  <system:String x:Key="Section8">8 - トリガー</system:String>
-  <system:String x:Key="Section9">9 - 背景</system:String>
 
   <system:String x:Key="Extract">抽出</system:String>
 
@@ -258,8 +238,6 @@
 
 それでもこのMODを有効にしますか？</system:String>
 
-  <system:String x:Key="CannotOpenHelp"
-    >ヘルプを開けません。Resources/Help/index.htmlのファイルが見つかりません</system:String>
 
   <system:String x:Key="SubscriptionIsAlreadyAdded"
     >{0}はすでに購読カタログに追加されています</system:String>
@@ -389,19 +367,10 @@
   <system:String x:Key="Downloading">ダウンロード中：</system:String>
   <system:String x:Key="Installing">インストール中：</system:String>
 
-  <!--ChunkToolViewModel Strings-->
-  <system:String x:Key="PathToFlevelRequired">FLEVELのパスを指定してください</system:String>
   <system:String x:Key="PathToOutputFolderRequired"
     >出力フォルダーのパスを指定してください</system:String>
-  <system:String x:Key="SelectTheSectionsToExtract"
-    >抽出するチャンクを選択してください</system:String>
-  <system:String x:Key="FlevelFileDoesNotExistAtGivenPath"
-    >指定されたパスにFLEVELが存在しません</system:String>
-  <system:String x:Key="OutputFolderDoesNotExist">出力フォルダーが存在しません</system:String>
 
   <system:String x:Key="Complete">完了！</system:String>
-  <system:String x:Key="FailedToExtractTheErrorHasBeenLogged"
-    >抽出に失敗しました。エラーはログに記録されました</system:String>
 
   <!--ConfigureModViewModel Strings-->
   <system:String x:Key="ConfigureMod">MOD設定</system:String>
@@ -547,26 +516,10 @@
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >.iroファイルまたはMODフォルダーを含むフォルダーのパスを入力してください</system:String>
 
-  <!--MegaLinkGenUserControl Strings-->
-  <system:String x:Key="GenerateLinks">リンクを生成</system:String>
 
-  <!--MegaLinkGenViewModel Strings-->
-  <system:String x:Key="GeneratingLinks">リンクを生成中…</system:String>
-  <system:String x:Key="FailedToGenerateLinks">リンクの生成に失敗しました</system:String>
-  <system:String x:Key="EnterMegaFolderIdToGenerateLinks"
-    >リンクを生成するには、MEGAフォルダーIDを入力してください</system:String>
-  <system:String x:Key="NoLinksFoundInFolder">フォルダーにリンクが見つかりません</system:String>
 
-  <!--CreateModUserControl Strings-->
-  <system:String x:Key="Generate">生成</system:String>
   <system:String x:Key="Info">情報</system:String>
-  <system:String x:Key="MakeSureToCopyToTheRootFolder"
-    >プレビュー画像が正しく読み込まれるように、{0}をMODのルートフォルダーにコピーしてください</system:String>
 
-  <!--ModCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXml">MODのXMLを読み込めませんでした</system:String>
-  <system:String x:Key="CouldNotSaveModXml">MODのXMLを保存できませんでした</system:String>
-  <system:String x:Key="SuccessfullySavedTo">次のパスに正常に保存しました：</system:String>
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="LoadProfile">プロファイルを読み込む</system:String>
@@ -659,14 +612,8 @@
   <system:String x:Key="AnErrorOccuredWhileUnpacking">展開中にエラーが発生しました</system:String>
   <system:String x:Key="UnpackingComplete">展開が完了しました！</system:String>
 
-  <!--CreateCatalogUserControl Strings-->
-  <system:String x:Key="RemoveMod">MODを削除</system:String>
   <system:String x:Key="Add">追加</system:String>
 
-  <!--CatalogCreationViewModel Strings-->
-  <system:String x:Key="CouldNotLoadModXmlFromIroFile"
-    >.iroファイルからMODのXMLを読み込めませんでした</system:String>
-  <system:String x:Key="CouldNotLoadCatalogXml">カタログのXMLを読み込めませんでした</system:String>
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
@@ -1048,7 +995,6 @@
   <system:String x:Key="NoDownloadSelected">ダウンロードが選択されていません</system:String>
   <system:String x:Key="SelectAModFirst">最初にMODを選択してください</system:String>
 
-  <system:String x:Key="FailedToSaveCatalogXml">カタログXMLの保存に失敗しました</system:String>
 
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >MODが有効になっていません。設定できるのは有効にされたMODのみです</system:String>
@@ -1081,14 +1027,6 @@
   <system:String x:Key="OriginalIro">元のIRO：</system:String>
   <system:String x:Key="SourceIro">ソースIRO：</system:String>
 
-  <!--CreateModUserControl Strings-->
-  <system:String x:Key="OutputsCurrentModXmlToBelow"
-    >現在のmod.xmlを下のテキストエリアに出力します</system:String>
-  <system:String x:Key="SaveModXmlToFile">mod.xmlをファイルに保存</system:String>
-  <system:String x:Key="LoadModXmlFileToEdit">編集するmod.xmlファイルを読み込む</system:String>
-  <system:String x:Key="AddModToCatalog">カタログにMODを追加</system:String>
-  <system:String x:Key="ImportModFromModXmlOrIro"
-    >mod.xmlまたは.iroからMODをインポート</system:String>
 
   <system:String x:Key="GeneralSettingsTitle">一般設定</system:String>
 
@@ -1100,13 +1038,6 @@
     >MOD{0}、設定{1}：互換性のあるオプションが見つかりません。以下のMODが設定方法を制限しています：\n\n{2}</system:String>
   <system:String x:Key="ModChangedSettingTo">MOD{0}：設定{1}を{2}に変更しました</system:String>
 
-  <system:String x:Key="SaveCatalogXml">カタログの.xmlを保存</system:String>
-  <system:String x:Key="SelectCatalogXmlToLoad">読み込むcatalog.xmlを選択</system:String>
-  <system:String x:Key="SelectModXmlOrIroFileToLoad"
-    >読み込むmod.xmlまたは.iroファイルを選択</system:String>
-  <system:String x:Key="SelectImageToUse">使用する画像を選択</system:String>
-  <system:String x:Key="SaveModXml">MODの.xmlを保存</system:String>
-  <system:String x:Key="SelectModXmlToLoad">読み込むmod.xmlを選択</system:String>
 
   <system:String x:Key="SaveAsIroTitle">.iroとして保存</system:String>
   <system:String x:Key="SaveAsIropTitle">.iropとして保存</system:String>
@@ -1116,7 +1047,6 @@
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >展開したファイルの出力フォルダーを選択してください</system:String>
 
-  <system:String x:Key="SelectFLevelLgpFile">FLevel.lgpファイルを選択</system:String>
 
   <system:String x:Key="ClickToSelectFf7ExeFile">クリックしてFF7のEXEファイルを選択</system:String>
   <system:String x:Key="ClickToSelectWhereYourMovieFolderIs"
@@ -1195,8 +1125,6 @@
     >古いMODのカテゴリーが「不明」になっている場合は、「インストール済みMOD」の「カテゴリー」列にある矢印をクリックして修正できます</system:String>
   <system:String x:Key="AppHint25"
     >多くの質問や問題への回答は、https://forums.qhimm.comで見つけることができます</system:String>
-  <system:String x:Key="AppHint26"
-    >多くの質問や問題への回答は、「ヘルプ」に確認できます</system:String>
   <system:String x:Key="AppHint27"
     >「設定」>「ゲームドライバー」から、ゲームのグラフィック設定を変更できます</system:String>
   <system:String x:Key="AppHint28"
@@ -1233,15 +1161,7 @@
   <system:String x:Key="ModManagerForFinalFantasy7"
     >ファイナルファンタジーVII用のMODマネージャー（TSUNAMODSチームによるメンテナンス）</system:String>
 
-  <system:String x:Key="ReleaseDateLabel">公開日：</system:String>
-  <system:String x:Key="ImageLinkLabel">画像リンク：</system:String>
-  <system:String x:Key="InfoLinkLabel">情報リンク：</system:String>
-  <system:String
-    x:Key="DownloadLinksHeader"
-    xml:space="preserve"> ダウンロードリンク </system:String>
-  <system:String x:Key="AddLink">リンクを追加</system:String>
 
-  <system:String x:Key="MegaFolderID">MegaフォルダーのID：</system:String>
 
   <system:String x:Key="Miscellaneous">その他</system:String>
   <system:String x:Key="Animations">アニメーション</system:String>
@@ -1373,11 +1293,6 @@
   <!-- MIDI: {0} device number, {1} device name. Volume: {0} label, {1} value. -->
   <system:String x:Key="MidiDeviceNameFormat">{0}：{1}</system:String>
   <system:String x:Key="VolumeDisplayFormat">{0}：{1}</system:String>
-  <system:String x:Key="IdentifierLabel">ID：</system:String>
-  <system:String x:Key="CatalogNameLabel">カタログ名：</system:String>
-  <system:String x:Key="PreviewLabel">プレビュー：</system:String>
-  <system:String x:Key="TagsLabel">タグ：</system:String>
-  <system:String x:Key="MetaVersionLabel">メタデータのバージョン：</system:String>
   <system:String x:Key="ChannelManagement">チャンネル管理</system:String>
   <system:String x:Key="CheckForUpdatesButton">更新を確認</system:String>
   <system:String x:Key="ControlsSaved">操作設定を保存しました</system:String>
@@ -1452,17 +1367,11 @@
   <system:String x:Key="ControllerCannotRumble">選択したコントローラーは振動に対応していません。</system:String>
   <system:String x:Key="ControllerHapticTestFailed">SDLハプティクステストに失敗しました：{0}</system:String>
   <system:String x:Key="ControllerRumbleTestFailed">SDL振動テストに失敗しました：{0}</system:String>
-  <system:String x:Key="CatalogXmlFiles">カタログXML (*.xml)</system:String>
-  <system:String x:Key="ModXmlFiles">Mod XML (*.xml)</system:String>
-  <system:String x:Key="IroFiles">IROファイル (*.iro)</system:String>
   <system:String x:Key="IroPatchFiles">IROパッチ (*.irop)</system:String>
   <system:String x:Key="AllFiles">すべてのファイル</system:String>
   <system:String x:Key="Ff7ExecutableFiles">FF7実行ファイル (ff7.exe, ff7_en.exe, FFVII.exe)</system:String>
   <system:String x:Key="ControlsDisabledBackground">無効なコントロールの背景：</system:String>
   <system:String x:Key="ControlsDisabledForeground">無効なコントロールの前景：</system:String>
-  <system:String x:Key="OutputsCurrentCatalogXmlToBelow">現在の catalog.xml を下のテキスト欄に出力します。</system:String>
-  <system:String x:Key="SaveCatalogXmlToFile">catalog.xml をファイルに保存</system:String>
-  <system:String x:Key="LoadCatalogXmlFileToEdit">編集する catalog.xml ファイルを読み込む</system:String>
   <system:String x:Key="GameLauncherSettings">ゲームランチャー設定</system:String>
   <system:String x:Key="ClickToSelectWhereYourModLibraryIs">クリックしてModライブラリの場所を選択</system:String>
   <system:String x:Key="Cancelling">キャンセル中</system:String>

@@ -65,7 +65,6 @@ namespace AppUI.ViewModels
             ResourceHelper.Get(StringKey.AppHint23),
             ResourceHelper.Get(StringKey.AppHint24),
             ResourceHelper.Get(StringKey.AppHint25),
-            ResourceHelper.Get(StringKey.AppHint26),
             ResourceHelper.Get(StringKey.AppHint27),
             ResourceHelper.Get(StringKey.AppHint28),
             ResourceHelper.Get(StringKey.AppHint29),
@@ -1669,26 +1668,6 @@ namespace AppUI.ViewModels
             AvailableFilters = newList;
         }
 
-        /// <summary>
-        /// Opens /Resources/Help/index.html if it exists as a new process
-        /// </summary>
-        internal void LaunchHelpPage()
-        {
-            string helpFile = Path.Combine(
-                new string[] { Sys._7HFolder, "Resources", "Help", "index.html" }
-            );
-
-            if (!File.Exists(helpFile))
-            {
-                Sys.Message(new WMessage(ResourceHelper.Get(StringKey.CannotOpenHelp)));
-                return;
-            }
-
-            ProcessStartInfo startInfo = new ProcessStartInfo(helpFile) { UseShellExecute = true };
-
-            Process.Start(startInfo);
-        }
-
         internal string GetRandomHint()
         {
             if (AppHints == null)
@@ -1919,15 +1898,6 @@ namespace AppUI.ViewModels
             }
         }
 
-        internal void ShowChunkToolWindow()
-        {
-            ChunkToolWindow toolWindow = new ChunkToolWindow()
-            {
-                WindowStartupLocation = WindowStartupLocation.CenterScreen,
-            };
-            toolWindow.ShowDialog();
-        }
-
         internal void ShowGeneralSettingsWindow()
         {
             string previousGameExe = Sys.Settings.FF7Exe;
@@ -2052,12 +2022,6 @@ namespace AppUI.ViewModels
                 CheckedCategories,
                 CheckedTags
             );
-        }
-
-        internal void ShowCatalogCreationTool()
-        {
-            CatalogCreationToolWindow window = new CatalogCreationToolWindow();
-            window.Show();
         }
 
         #endregion

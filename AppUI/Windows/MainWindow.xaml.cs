@@ -263,11 +263,6 @@ namespace AppUI
             ViewModel.IsPlayToggleButtonEnabled = true;
         }
 
-        private void btnHelpOpen_Click(object sender, RoutedEventArgs e)
-        {
-            ViewModel.LaunchHelpPage();
-        }
-
         private void btnOpenModLink_Click(object sender, RoutedEventArgs e)
         {
             ViewModel.OpenPreviewModLink();
@@ -291,11 +286,6 @@ namespace AppUI
         private void menuItemOpenProfile_Click(object sender, RoutedEventArgs e)
         {
             ViewModel.ShowProfilesWindow();
-        }
-
-        private void menuItemChunkTool_Click(object sender, RoutedEventArgs e)
-        {
-            ViewModel.ShowChunkToolWindow();
         }
 
         private void btnFilters_Click(object sender, RoutedEventArgs e)
@@ -475,11 +465,6 @@ namespace AppUI
         private void menuItemLaunchSettings_Click(object sender, RoutedEventArgs e)
         {
             ViewModel.ShowGameLaunchSettingsWindow();
-        }
-
-        private void menuItemCatalogCreation_Click(object sender, RoutedEventArgs e)
-        {
-            ViewModel.ShowCatalogCreationTool();
         }
 
         private void btnUpdateMod_Click(object sender, RoutedEventArgs e)
