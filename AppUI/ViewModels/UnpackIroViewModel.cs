@@ -154,7 +154,7 @@ namespace AppUI.ViewModels
                     {
                         Logger.Warn(result.Exception.GetBaseException());
                         StatusText =
-                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhileUnpacking)}: {result.Exception.GetBaseException().Message}";
+                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhileUnpacking)}: {ResourceHelper.ExceptionMessage(result.Exception.GetBaseException())}";
                         return;
                     }
 

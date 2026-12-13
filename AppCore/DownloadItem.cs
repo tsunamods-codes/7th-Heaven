@@ -61,6 +61,7 @@ namespace AppCore
 
         public string ItemName { get; set; }
         public StringKey? ItemNameTranslationKey { get; set; }
+        public object[] ItemNameTranslationArguments { get; set; }
         public double PercentComplete { get; set; }
         public string DownloadSpeed { get; set; }
         public string RemainingTime { get; set; }

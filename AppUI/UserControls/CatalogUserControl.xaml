@@ -217,7 +217,7 @@
             x:Name="colDownloadName"
             Header="{DynamicResource Item}"
             Width="Auto"
-            DisplayMemberBinding="{Binding ItemName, FallbackValue='item text'}"
+            DisplayMemberBinding="{Binding ItemName}"
           />
           <GridViewColumn x:Name="colProgress" Header="{DynamicResource Progress}" Width="Auto">
             <GridViewColumn.CellTemplate>
@@ -234,12 +234,12 @@
           <GridViewColumn
             Header="{DynamicResource Speed}"
             Width="90"
-            DisplayMemberBinding="{Binding DownloadSpeed, FallbackValue='32.5 kb/s'}"
+            DisplayMemberBinding="{Binding DownloadSpeed}"
           />
           <GridViewColumn
             Header="{DynamicResource TimeLeft}"
             Width="90"
-            DisplayMemberBinding="{Binding RemainingTime, FallbackValue='54 sec'}"
+            DisplayMemberBinding="{Binding RemainingTime}"
           />
         </GridView>
       </ListView.View>
@@ -257,7 +257,7 @@
         TabIndex="13"
         ToolTipService.ShowOnDisabled="True"
         IsEnabled="{Binding PauseDownloadIsEnabled}"
-        ToolTip="{Binding PauseDownloadToolTip, FallbackValue='Pause/Resume Selected Download'}"
+        ToolTip="{Binding PauseDownloadToolTip, FallbackValue={StaticResource PauseResumeSelectedDownload}}"
         Click="btnPause_Click"
         Margin="0,0,0,0"
       >

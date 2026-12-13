@@ -182,7 +182,8 @@ namespace AppUI.ViewModels
                         ),
                         AppWrapper.ArchiveFlags.None,
                         compressType,
-                        IroProgress
+                        IroProgress,
+                        ResourceHelper.FormatIroCreateProgress
                     );
             });
 
@@ -196,7 +197,7 @@ namespace AppUI.ViewModels
                     {
                         Logger.Warn(result.Exception.GetBaseException());
                         StatusText =
-                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhilePacking)}: {result.Exception.GetBaseException().Message}";
+                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhilePacking)}: {ResourceHelper.ExceptionMessage(result.Exception.GetBaseException())}";
                         return;
                     }
 

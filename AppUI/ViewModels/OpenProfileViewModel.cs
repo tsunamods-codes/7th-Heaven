@@ -261,7 +261,7 @@ namespace AppUI.ViewModels
                 );
                 Directory.CreateDirectory(tempFolder);
 
-                IEnumerable<string> profileDetails = profileToView.GetDetails();
+                IEnumerable<string> profileDetails = profileToView.GetDetails(ResourceHelper.Get);
 
                 File.WriteAllLines(tempFile, profileDetails);
 

@@ -21,7 +21,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedDropdownOptionText, FallbackValue='Dark Mode'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedDropdownOptionText}" d:Text="Dark Mode"
           Margin="0,0,15,0"
           TextWrapping="Wrap"
         />
@@ -42,7 +42,7 @@
               BorderThickness="0"
               Background="{DynamicResource PrimaryControlBackground}"
             >
-              <TextBlock Text="{Binding DisplayText, FallbackValue='Value Name'}" Margin="3" />
+              <TextBlock Text="{Binding DisplayText}" d:Text="Value Name" Margin="3" />
             </Border>
 
             <ControlTemplate.Triggers>
@@ -94,7 +94,7 @@
               </Grid.ColumnDefinitions>
 
               <TextBlock
-                Text="{Binding DisplayName, FallbackValue='Setting Name:'}"
+                Text="{Binding DisplayName}" d:Text="Setting Name:"
                 Margin="0,4,5,0"
                 Grid.Column="1"
                 HorizontalAlignment="Left"
@@ -157,7 +157,7 @@
       TextWrapping="Wrap"
       Margin="10,352,10.333,5"
       MaxWidth="420"
-      Text="{Binding StatusMessage, FallbackValue='This is a description of a option or message to the user'}"
+      Text="{Binding StatusMessage}" d:Text="This is a description of a option or message to the user"
     />
 
     <TextBlock
@@ -167,7 +167,7 @@
       TextWrapping="Wrap"
       Margin="10,10,0,0"
       MaxWidth="100"
-      Text="{Binding StatusMessage, FallbackValue='FFNx v0.0.0.0'}"
+      Text="{Binding StatusMessage}" d:Text="FFNx v0.0.0.0"
       Grid.Row="1"
     />
 

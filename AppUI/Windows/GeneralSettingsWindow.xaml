@@ -415,7 +415,7 @@
       HorizontalAlignment="Left"
       Margin="10,10,0,10"
       TextTrimming="CharacterEllipsis"
-      Text="{Binding StatusMessage, FallbackValue='Select a subscription to edit.'}"
+      Text="{Binding StatusMessage, FallbackValue={StaticResource SelectSubscriptionToEdit}}"
     />
 
     <WrapPanel
@@ -513,7 +513,7 @@
 
         <TextBlock
           x:Name="txtNameHint"
-          Text="{Binding SubscriptionNameHintText, FallbackValue='Enter name for catalog'}"
+          Text="{Binding SubscriptionNameHintText, FallbackValue={StaticResource EnterNameForCatalog}}"
           Grid.Row="1"
           Foreground="{DynamicResource PrimaryControlDisabledForeground}"
           IsHitTestVisible="False"

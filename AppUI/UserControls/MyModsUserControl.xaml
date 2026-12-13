@@ -18,7 +18,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.Category, FallbackValue='Value Name'}"
+          Text="{Binding ElementName=gd, Path=DataContext.Category}" d:Text="Value Name"
           Margin="0,0,15,0"
           TextTrimming="CharacterEllipsis"
         />

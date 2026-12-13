@@ -6,7 +6,7 @@
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:local="clr-namespace:AppUI.Windows"
   mc:Ignorable="d"
-  Title="{Binding WindowTitle, FallbackValue='MessageBox With Checkbox'}"
+  Title="{Binding WindowTitle}" d:Title="MessageBox With Checkbox"
   Style="{StaticResource MainWindowStyle}"
   WindowStartupLocation="CenterScreen"
   Topmost="True"
@@ -67,7 +67,7 @@
         Margin="0,5,10,5"
         FontSize="14"
         TextWrapping="Wrap"
-        Text="{Binding Message, FallbackValue='The following mods are incompatible:'}"
+        Text="{Binding Message}" d:Text="The following mods are incompatible:"
         Grid.ColumnSpan="2"
       />
 
@@ -83,7 +83,7 @@
         IsReadOnly="True"
         Background="Transparent"
         VerticalAlignment="Stretch"
-        Text="{Binding Details, FallbackValue='Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details  about stuff. Here are alot of de tails about stuff. Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details about stuff. '}"
+        Text="{Binding Details}" d:Text="Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details  about stuff. Here are alot of de tails about stuff. Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details about stuff. "
         Grid.ColumnSpan="2"
       />
     </Grid>
@@ -104,13 +104,13 @@
         Foreground="{DynamicResource PrimaryControlForeground}"
         FontSize="14"
         TextWrapping="Wrap"
-        Text="{Binding Message, FallbackValue='This is going to run code for a mod that can be dangerous and stuff so is some more text to make it wrap and be long'}"
+        Text="{Binding Message}" d:Text="This is going to run code for a mod that can be dangerous and stuff so is some more text to make it wrap and be long"
       />
     </ScrollViewer>
 
     <CheckBox
       x:Name="chkOption"
-      Content="{Binding CheckboxText, FallbackValue='Dont ask me again'}"
+      Content="{Binding CheckboxText, FallbackValue={StaticResource DoNotAskAgain}}"
       Grid.ColumnSpan="2"
       IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
       Visibility="{Binding CheckboxVisibility, FallbackValue='Visible'}"

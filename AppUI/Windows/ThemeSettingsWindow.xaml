@@ -304,7 +304,7 @@
           VerticalContentAlignment="Center"
           FontSize="13"
           Foreground="{DynamicResource PrimaryControlDisabledForeground}"
-          Text="{Binding BackgroundImageText, FallbackValue='imagename.png'}"
+          Text="{Binding BackgroundImageText}" d:Text="imagename.png"
           HorizontalAlignment="Stretch"
         />
 
@@ -631,7 +631,7 @@
       Grid.Column="1"
       Grid.ColumnSpan="2"
       FontSize="13"
-      Text="{Binding StatusText, FallbackValue='Something about applying the theme'}"
+      Text="{Binding StatusText}" d:Text="Something about applying the theme"
       TextWrapping="Wrap"
       Margin="0,0,235,5"
     />

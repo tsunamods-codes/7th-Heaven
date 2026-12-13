@@ -88,16 +88,28 @@ namespace Iros.Workshop
     {
         public IEnumerable<string> VerifySettings()
         {
+            return VerifySettings(null);
+        }
+
+        public IEnumerable<string> VerifySettings(Func<StringKey, string> getString)
+        {
             bool validexe = System.IO.File.Exists(FF7Exe);
             if (!validexe)
-                yield return "FF7 Exe: " + FF7Exe + " not found";
+                yield return getString == null
+                    ? "FF7 Exe: " + FF7Exe + " not found"
+                    : string.Format(getString(StringKey.SettingsFf7ExeMissing), FF7Exe);
             foreach (
                 var al in ProgramsToLaunchPrior.Where(s =>
                     !String.IsNullOrWhiteSpace(s.PathToProgram)
                 )
             )
                 if (!System.IO.File.Exists(al.PathToProgram))
-                    yield return "AlsoLaunch: " + al.PathToProgram + " not found";
+                    yield return getString == null
+                        ? "AlsoLaunch: " + al.PathToProgram + " not found"
+                        : string.Format(
+                            getString(StringKey.SettingsLaunchProgramMissing),
+                            al.PathToProgram
+                        );
             if (validexe)
             {
                 string ff7folder = System.IO.Path.GetDirectoryName(FF7Exe);
@@ -105,7 +117,9 @@ namespace Iros.Workshop
                 {
                     string path = System.IO.Path.Combine(ff7folder, extra);
                     if (!System.IO.Directory.Exists(path))
-                        yield return "Extra Folder: " + path + " not found";
+                        yield return getString == null
+                            ? "Extra Folder: " + path + " not found"
+                            : string.Format(getString(StringKey.SettingsExtraFolderMissing), path);
                 }
             }
         }

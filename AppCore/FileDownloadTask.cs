@@ -160,6 +160,8 @@ namespace AppCore
                     {
                         Text = $"Starting download using URL: {_sourceUrl}",
                         LogLevel = WMessageLogLevel.Info,
+                        TextTranslationKey = StringKey.DownloadStartingUrl,
+                        TextTranslationArguments = new object[] { _sourceUrl },
                     }
                 );
 
@@ -198,9 +200,9 @@ namespace AppCore
                 catch (Exception dohEx)
                 {
                     downloadItem.OnCancel?.Invoke();
-                    throw new Exception(
-                        "Failed to download - Please report this in the Tsunamods Discord",
-                        new AggregateException(primaryEx, dohEx)
+                    throw new DownloadFailedException(
+                        new AggregateException(primaryEx, dohEx),
+                        reportToDiscord: true
                     );
                 }
             }
@@ -390,7 +392,9 @@ namespace AppCore
                             DownloadFileCompleted?.Invoke(
                                 this,
                                 new AsyncCompletedEventArgs(
-                                    result.Exception.GetBaseException(),
+                                    result.Exception.InnerException is DownloadFailedException failure
+                                        ? failure
+                                        : result.Exception.GetBaseException(),
                                     false,
                                     _userState
                                 )
@@ -403,7 +407,7 @@ namespace AppCore
             }
             catch (Exception ex)
             {
-                throw new Exception("Failed to download", ex);
+                throw new DownloadFailedException(ex);
             }
         }
 
@@ -587,7 +591,7 @@ namespace AppCore
                         File.Delete(_destination); // delete temp html file just downloaded
                         BytesWritten = 0;
 
-                        throw new Exception($"Failed to download", ex);
+                        throw new DownloadFailedException(ex);
                     }
                 }
                 else

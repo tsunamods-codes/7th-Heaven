@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using AppCore;
 using Iros.Workshop;
 using Tomlyn;
 using Tomlyn.Model;
@@ -68,6 +69,8 @@ namespace Iros.Workshop.ConfigSettings
                     new WMessage()
                     {
                         Text = $"Something went wrong while parsing \"{_pathToFFNxToml}\"",
+                        TextTranslationKey = StringKey.FfnxConfigParseError,
+                        TextTranslationArguments = new object[] { _pathToFFNxToml },
                         LoggedException = _lastException,
                         LogLevel = WMessageLogLevel.Error,
                     }

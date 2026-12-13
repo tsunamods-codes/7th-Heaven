@@ -31,7 +31,7 @@
       MinHeight="40"
       MaxHeight="60"
       TextTrimming="CharacterEllipsis"
-      Text="{Binding ImportStatusMessage, FallbackValue='Copying some movie to this path and this will wrap to test wrapping wrap wrap wrap '}"
+      Text="{Binding ImportStatusMessage}" d:Text="Copying some movie to this path and this will wrap to test wrapping wrap wrap wrap "
     />
 
     <cls:ButtonWithImage

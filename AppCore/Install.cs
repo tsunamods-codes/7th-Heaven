@@ -68,7 +68,8 @@ namespace Iros.Workshop
                         ex
                     )
                     {
-                        TextTranslationKey = StringKey.ErrorOccurredDownloadingInstalling,
+                        TextTranslationKey = StringKey.InstallErrorWithDetails,
+                        TextTranslationArguments = new object[] { m.Name, ex },
                     }
                 );
                 Sys.RevertStatus(m.ID);
@@ -109,7 +110,13 @@ namespace Iros.Workshop
                         Category = DownloadCategory.ModPatch,
                         ItemName =
                             $"[{StringKey.Downloading}] {m.Name} patch {install.LatestInstalled.VersionDetails.Version} -> {m.LatestVersion.Version}",
-                        ItemNameTranslationKey = StringKey.Downloading,
+                        ItemNameTranslationKey = StringKey.DownloadPatchName,
+                        ItemNameTranslationArguments = new object[]
+                        {
+                            StringKey.Downloading,
+                            m.Name,
+                            $"{install.LatestInstalled.VersionDetails.Version} -> {m.LatestVersion.Version}",
+                        },
                         OnCancel = onCancel,
                     };
 
@@ -163,7 +170,13 @@ namespace Iros.Workshop
                         SaveFilePath = Path.Combine(temppath, pfile),
                         ItemName =
                             $"[{StringKey.Downloading}] {m.Name} patch {linksPerVersion.Key}",
-                        ItemNameTranslationKey = StringKey.Downloading,
+                        ItemNameTranslationKey = StringKey.DownloadPatchName,
+                        ItemNameTranslationArguments = new object[]
+                        {
+                            StringKey.Downloading,
+                            m.Name,
+                            linksPerVersion.Key,
+                        },
                         Category = DownloadCategory.ModPatch,
                         OnCancel = onCancel,
                     };
@@ -223,7 +236,8 @@ namespace Iros.Workshop
                         ex
                     )
                     {
-                        TextTranslationKey = StringKey.ErrorOccurredDownloadingInstalling,
+                        TextTranslationKey = StringKey.InstallErrorQueued,
+                        TextTranslationArguments = new object[] { m.Name },
                     }
                 );
                 Sys.SetStatus(m.ID, ModStatus.PendingInstall);
@@ -302,7 +316,7 @@ namespace Iros.Workshop
                         if (Install == null)
                         {
                             // don't go any further since mod is not installed
-                            Error(new Exception($"{Mod.Name} not installed"));
+                            Error(new ModNotInstalledException(Mod.Name));
                             return;
                         }
                     }

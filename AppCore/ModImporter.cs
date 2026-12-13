@@ -12,8 +12,24 @@ namespace AppCore
 {
     public class ModImporter
     {
+        public const string DefaultDescription = "Imported mod";
+
         public delegate void OnImportProgressChanged(string message, double percentComplete);
         public event OnImportProgressChanged ImportProgressChanged;
+        private readonly Func<StringKey, string> _getString;
+
+        public ModImporter()
+            : this(null) { }
+
+        public ModImporter(Func<StringKey, string> getString)
+        {
+            _getString = getString;
+        }
+
+        private string FormatMessage(StringKey key, string english, params object[] args)
+        {
+            return string.Format(_getString == null ? english : _getString(key), args);
+        }
 
         private static bool TryParseIDFromXmlDoc(Mod modRef, XmlDocument doc)
         {
@@ -143,7 +159,14 @@ namespace AppCore
                 if (existingItem.LatestInstalled.VersionDetails.Version >= m.LatestVersion.Version)
                 {
                     throw new DuplicateModException(
-                        $"A mod ({existingItem.CachedDetails.Name} v{existingItem.LatestInstalled.VersionDetails.Version}) with the same ID already exists in your library."
+                        FormatMessage(
+                            StringKey.ImportDuplicateMod,
+                            "A mod ({0} v{1}) with the same ID already exists in your library.",
+                            existingItem.CachedDetails.Name,
+                            existingItem.LatestInstalled.VersionDetails.Version
+                        ),
+                        existingItem.CachedDetails.Name,
+                        existingItem.LatestInstalled.VersionDetails.Version
                     );
                 }
                 else
@@ -170,7 +193,10 @@ namespace AppCore
 
                 if (iroMode)
                 {
-                    RaiseProgressChanged("Copying .iro file to library", 75);
+                    RaiseProgressChanged(
+                        FormatMessage(StringKey.ImportCopyingIro, "Copying .iro file to library"),
+                        75
+                    );
                     destFileName += ".iro";
                     File.Copy(
                         source,
@@ -200,7 +226,12 @@ namespace AppCore
 
                         double newProgress = 50.0 + (((double)i / allFiles.Length) * 40); // start at 50 and eventually increment to 90 (i.e. 50 + 40 = 90)
                         RaiseProgressChanged(
-                            $"Copying files from folder {i} / {allFiles.Length}",
+                            FormatMessage(
+                                StringKey.ImportCopyingFiles,
+                                "Copying files from folder {0} / {1}",
+                                i,
+                                allFiles.Length
+                            ),
                             newProgress
                         );
                         i++;
@@ -208,7 +239,10 @@ namespace AppCore
                 }
             }
 
-            RaiseProgressChanged("Finalizing import", 95);
+            RaiseProgressChanged(
+                FormatMessage(StringKey.ImportFinalizing, "Finalizing import"),
+                95
+            );
 
             Sys.Library.AddInstall(
                 new InstalledItem()
@@ -241,7 +275,7 @@ namespace AppCore
                 );
             }
 
-            RaiseProgressChanged("Import complete", 100);
+            RaiseProgressChanged(FormatMessage(StringKey.ImportComplete, "Import complete"), 100);
             return m;
         }
 
@@ -256,18 +290,31 @@ namespace AppCore
 
             if (!File.Exists(sourcePatchFile))
             {
-                RaiseProgressChanged($"Patch file does not exist at {sourcePatchFile}", 0);
+                RaiseProgressChanged(
+                    FormatMessage(
+                        StringKey.ImportPatchMissing,
+                        "Patch file does not exist at {0}",
+                        sourcePatchFile
+                    ),
+                    0
+                );
                 return false;
             }
 
             // check for mod.xml in .irop file and load xml to get mod id
-            RaiseProgressChanged($"Getting mod info from .irop file", 25);
+            RaiseProgressChanged(
+                FormatMessage(StringKey.ImportReadingPatch, "Getting mod info from .irop file"),
+                25
+            );
             using (var patch = new IrosArc(sourcePatchFile))
             {
                 if (!patch.HasFile("mod.xml"))
                 {
                     RaiseProgressChanged(
-                        $"Failed to apply patch due to missing mod.xml file in .irop patch",
+                        FormatMessage(
+                            StringKey.ImportPatchMissingXml,
+                            "Failed to apply patch due to missing mod.xml file in .irop patch"
+                        ),
                         0
                     );
                     return false; // no mod.xml found in patch
@@ -279,7 +326,13 @@ namespace AppCore
 
             if (doc == null)
             {
-                RaiseProgressChanged($"Failed to load mod.xml file from patch", 0);
+                RaiseProgressChanged(
+                    FormatMessage(
+                        StringKey.ImportPatchXmlFailed,
+                        "Failed to load mod.xml file from patch"
+                    ),
+                    0
+                );
                 return false;
             }
 
@@ -288,7 +341,10 @@ namespace AppCore
             if (!TryParseIDFromXmlDoc(parsedMod, doc))
             {
                 RaiseProgressChanged(
-                    $"Failed to apply patch due to Mod ID is missing from mod.xml in patch",
+                    FormatMessage(
+                        StringKey.ImportPatchMissingId,
+                        "Failed to apply patch because Mod ID is missing from mod.xml in patch"
+                    ),
                     0
                 );
                 return false;
@@ -297,7 +353,10 @@ namespace AppCore
             if (!TryParseVersionFromXmlDoc(parsedMod, doc))
             {
                 RaiseProgressChanged(
-                    $"Failed to apply patch due to Mod Version is missing from mod.xml in patch",
+                    FormatMessage(
+                        StringKey.ImportPatchMissingVersion,
+                        "Failed to apply patch because Mod Version is missing from mod.xml in patch"
+                    ),
                     0
                 );
                 return false;
@@ -308,7 +367,14 @@ namespace AppCore
 
             if (installedMod == null)
             {
-                RaiseProgressChanged($"No mod is installed with the ID {parsedMod.ID}", 0);
+                RaiseProgressChanged(
+                    FormatMessage(
+                        StringKey.ImportPatchModNotInstalled,
+                        "No mod is installed with the ID {0}",
+                        parsedMod.ID
+                    ),
+                    0
+                );
                 return false; // mod is not installed
             }
 
@@ -319,12 +385,26 @@ namespace AppCore
             )
             {
                 throw new DuplicateModException(
-                    $"A mod ({installedMod.CachedDetails.Name} v{installedMod.LatestInstalled.VersionDetails.Version}) with the same ID already exists in your library."
+                    FormatMessage(
+                        StringKey.ImportDuplicateMod,
+                        "A mod ({0} v{1}) with the same ID already exists in your library.",
+                        installedMod.CachedDetails.Name,
+                        installedMod.LatestInstalled.VersionDetails.Version
+                    ),
+                    installedMod.CachedDetails.Name,
+                    installedMod.LatestInstalled.VersionDetails.Version
                 );
             }
 
             // open .iro for patching and apply patch
-            RaiseProgressChanged($"Applying patch to '{installedMod.CachedDetails.Name}'", 50);
+            RaiseProgressChanged(
+                FormatMessage(
+                    StringKey.ImportApplyingPatch,
+                    "Applying patch to '{0}'",
+                    installedMod.CachedDetails.Name
+                ),
+                50
+            );
 
             string sourceFileName = installedMod.LatestInstalled.InstalledLocation;
             string sourceIro = Path.Combine(Sys.Settings.LibraryLocation, sourceFileName);
@@ -333,16 +413,21 @@ namespace AppCore
             {
                 using (var patch = new IrosArc(sourcePatchFile))
                 {
-                    iro.ApplyPatch(patch, (d, msg) =>
-                    {
-                        RaiseProgressChanged(msg, 50);
-                    });
+                    iro.ApplyPatch(
+                        patch,
+                        (d, msg) => RaiseProgressChanged(msg, 50),
+                        _getString == null ? null : FormatPatchProgress
+                    );
                 }
             }
 
             // update the cached mod details by re-reading the mod.xml
             RaiseProgressChanged(
-                $"Updating cached details of '{installedMod.CachedDetails.Name}'",
+                FormatMessage(
+                    StringKey.ImportUpdatingDetails,
+                    "Updating cached details of '{0}'",
+                    installedMod.CachedDetails.Name
+                ),
                 75
             );
 
@@ -374,7 +459,8 @@ namespace AppCore
                 defaultModIfMissing = new Mod()
                 {
                     Author = String.Empty,
-                    Description = "Imported mod",
+                    Description = DefaultDescription,
+                    IsDefaultDescription = true,
                     Category = "Unknown",
                     ID = ParseModGuidFromFileOrFolderName(sourceFileOrFolder),
                     Link = String.Empty,
@@ -405,13 +491,21 @@ namespace AppCore
 
             if (isIroFile)
             {
-                RaiseProgressChanged("Getting mod.xml data from .iro", 10);
+                RaiseProgressChanged(
+                    FormatMessage(StringKey.ImportReadingIroXml, "Getting mod.xml data from .iro"),
+                    10
+                );
 
                 arc = new IrosArc(sourceFileOrFolder, patchable: false, (i, fileCount) =>
                 {
                     double newProgress = 10.0 + ((double)i / fileCount) * 30.0;
                     RaiseProgressChanged(
-                        $"Scanning .iro archive files {i} / {fileCount}",
+                        FormatMessage(
+                            StringKey.ImportScanningIroFiles,
+                            "Scanning .iro archive files {0} / {1}",
+                            i,
+                            fileCount
+                        ),
                         newProgress
                     );
                 });
@@ -422,7 +516,13 @@ namespace AppCore
                     doc.Load(arc.GetData("mod.xml"));
                 }
 
-                RaiseProgressChanged($"Scanning .iro archive files for movie and music files", 45);
+                RaiseProgressChanged(
+                    FormatMessage(
+                        StringKey.ImportScanningIroMedia,
+                        "Scanning .iro archive files for movie and music files"
+                    ),
+                    45
+                );
                 foreach (string file in arc.AllFileNames())
                 {
                     if (
@@ -459,14 +559,26 @@ namespace AppCore
             {
                 string pathToModXml = Path.Combine(sourceFileOrFolder, "mod.xml");
 
-                RaiseProgressChanged("Getting mod.xml data from file", 10);
+                RaiseProgressChanged(
+                    FormatMessage(
+                        StringKey.ImportReadingFolderXml,
+                        "Getting mod.xml data from file"
+                    ),
+                    10
+                );
                 if (File.Exists(pathToModXml))
                 {
                     doc = new System.Xml.XmlDocument();
                     doc.Load(pathToModXml);
                 }
 
-                RaiseProgressChanged($"Scanning mod folder for movie and music files", 25);
+                RaiseProgressChanged(
+                    FormatMessage(
+                        StringKey.ImportScanningFolderMedia,
+                        "Scanning mod folder for movie and music files"
+                    ),
+                    25
+                );
                 foreach (string file in FileUtils.GetAllFilesInDirectory(sourceFileOrFolder))
                 {
                     if (
@@ -502,7 +614,10 @@ namespace AppCore
 
             if (doc != null)
             {
-                RaiseProgressChanged("Parsing information from mod.xml", 50);
+                RaiseProgressChanged(
+                    FormatMessage(StringKey.ImportParsingXml, "Parsing information from mod.xml"),
+                    50
+                );
 
                 //If mod.xml contains an ID GUID, then use that instead of generating random one
                 bool didParseId = TryParseIDFromXmlDoc(parsedMod, doc);
@@ -546,6 +661,7 @@ namespace AppCore
                 if (string.IsNullOrWhiteSpace(parsedMod.Description))
                 {
                     parsedMod.Description = defaultModIfMissing.Description;
+                    parsedMod.IsDefaultDescription = defaultModIfMissing.IsDefaultDescription;
                 }
 
                 parsedMod.Category = doc.SelectSingleNode("/ModInfo/Category").NodeTextS();
@@ -627,6 +743,28 @@ namespace AppCore
         public void RaiseProgressChanged(string message, double percentComplete)
         {
             ImportProgressChanged?.Invoke(message, percentComplete);
+        }
+
+        private string FormatPatchProgress(IroPatchProgress progress, string value)
+        {
+            return progress switch
+            {
+                IroPatchProgress.RemovedFiles => FormatMessage(
+                    StringKey.ImportPatchRemovedFiles,
+                    "Removed {0} deleted files",
+                    value
+                ),
+                IroPatchProgress.ProcessedFile => FormatMessage(
+                    StringKey.ImportPatchProcessedFile,
+                    "Processed {0}",
+                    value
+                ),
+                IroPatchProgress.WroteDirectory => FormatMessage(
+                    StringKey.ImportPatchWroteDirectory,
+                    "Wrote directory"
+                ),
+                _ => throw new ArgumentOutOfRangeException(nameof(progress), progress, null),
+            };
         }
     }
 }

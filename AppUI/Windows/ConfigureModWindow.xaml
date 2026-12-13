@@ -10,7 +10,7 @@
   xmlns:gif="https://github.com/XamlAnimatedGif/XamlAnimatedGif"
   mc:Ignorable="d"
   Style="{StaticResource MainWindowStyle}"
-  Title="{Binding WindowTitle, FallbackValue='Configure Mod'}"
+  Title="{Binding WindowTitle, FallbackValue={StaticResource ConfigureMod}}"
   WindowStartupLocation="CenterScreen"
   Closed="Window_Closed"
   Height="600"
@@ -21,7 +21,7 @@
 >
   <Window.Resources>
     <DataTemplate x:Key="optionItem">
-      <TextBlock Text="{Binding OptionName, FallbackValue='Option Name'}" />
+      <TextBlock Text="{Binding OptionName}" d:Text="Option Name" />
     </DataTemplate>
 
     <DataTemplate x:Key="dropdownItemTemplate">
@@ -31,7 +31,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedDropdownText, FallbackValue='Value Name'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedDropdownText}" d:Text="Value Name"
           Margin="0,0,15,0"
           TextWrapping="Wrap"
         />
@@ -133,7 +133,7 @@
               BorderThickness="0"
               Background="{DynamicResource PrimaryControlBackground}"
             >
-              <TextBlock Text="{Binding ValueName, FallbackValue='Value Name'}" Margin="3" />
+              <TextBlock Text="{Binding ValueName}" d:Text="Value Name" Margin="3" />
             </Border>
 
             <ControlTemplate.Triggers>
@@ -229,12 +229,12 @@
           Grid.Column="1"
           Margin="5,10,5,0"
           TextWrapping="Wrap"
-          Text="{Binding Description, FallbackValue='This is some text about the option.'}"
+          Text="{Binding Description}" d:Text="This is some text about the option."
         />
 
         <CheckBox
           x:Name="chkOption"
-          Content="{Binding CheckBoxText, FallbackValue='My Checked Option'}"
+          Content="{Binding CheckBoxText}" d:Content="My Checked Option"
           Visibility="{Binding CheckBoxVisibility, FallbackValue='Hidden'}"
           IsEnabled="{Binding CheckBoxIsEnabled}"
           IsChecked="{Binding IsOptionChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -285,7 +285,7 @@
           Margin="5,0,5,5"
           VerticalAlignment="Top"
           TextWrapping="Wrap"
-          Text="{Binding CompatibilityNote, FallbackValue='This is some text about compatibility with the mod option.... '}"
+          Text="{Binding CompatibilityNote}" d:Text="This is some text about compatibility with the mod option.... "
         />
       </Grid>
     </GroupBox>

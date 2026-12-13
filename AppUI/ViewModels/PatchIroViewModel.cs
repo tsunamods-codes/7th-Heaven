@@ -237,7 +237,8 @@ namespace AppUI.ViewModels
                                 newiro,
                                 fs,
                                 compressType,
-                                IroProgress
+                                IroProgress,
+                                ResourceHelper.FormatIroCreateProgress
                             );
                     }
                 }
@@ -253,7 +254,7 @@ namespace AppUI.ViewModels
                     {
                         Logger.Warn(result.Exception.GetBaseException());
                         StatusText =
-                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhilePatching)}: {result.Exception.GetBaseException().Message}";
+                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhilePatching)}: {ResourceHelper.ExceptionMessage(result.Exception.GetBaseException())}";
                         return;
                     }
 
@@ -298,7 +299,8 @@ namespace AppUI.ViewModels
                         files,
                         AppWrapper.ArchiveFlags.Patch,
                         compressType,
-                        IroProgress
+                        IroProgress,
+                        ResourceHelper.FormatIroCreateProgress
                     );
             });
 
@@ -312,7 +314,7 @@ namespace AppUI.ViewModels
                     {
                         Logger.Warn(result.Exception.GetBaseException());
                         StatusText =
-                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhilePatching)}: {result.Exception.GetBaseException().Message}";
+                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhilePatching)}: {ResourceHelper.ExceptionMessage(result.Exception.GetBaseException())}";
                         return;
                     }
 

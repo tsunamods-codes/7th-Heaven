@@ -18,7 +18,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedCompressionOptionText, FallbackValue='Nothing'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedCompressionOptionText}" d:Text="Nothing"
           Margin="0,0,15,0"
           TextWrapping="Wrap"
         />
@@ -161,7 +161,7 @@
     />
 
     <TextBlock
-      Text="{Binding StatusText, FallbackValue='This is a message about the patching process'}"
+      Text="{Binding StatusText}" d:Text="This is a message about the patching process"
       Grid.Row="5"
       Grid.Column="1"
       Grid.ColumnSpan="4"

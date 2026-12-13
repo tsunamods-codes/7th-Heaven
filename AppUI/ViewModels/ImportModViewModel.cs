@@ -214,7 +214,7 @@ namespace AppUI.ViewModels
             ModImporter importer = null;
             try
             {
-                importer = new ModImporter();
+                importer = new ModImporter(ResourceHelper.Get);
                 importer.ImportProgressChanged += Importer_ImportProgressChanged;
 
                 string fileName = Path.GetFileNameWithoutExtension(PathToIroArchiveInput);
@@ -325,7 +325,7 @@ namespace AppUI.ViewModels
             {
                 string folderName = new DirectoryInfo(PathToModFolderInput).Name;
 
-                importer = new ModImporter();
+                importer = new ModImporter(ResourceHelper.Get);
                 importer.ImportProgressChanged += Importer_ImportProgressChanged;
                 importer.Import(
                     PathToModFolderInput,
@@ -398,7 +398,7 @@ namespace AppUI.ViewModels
 
             try
             {
-                importer = new ModImporter();
+                importer = new ModImporter(ResourceHelper.Get);
                 importer.ImportProgressChanged += Importer_ImportProgressChanged;
 
                 int modImportCount = 0;

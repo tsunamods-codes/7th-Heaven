@@ -7,7 +7,7 @@
   xmlns:local="clr-namespace:AppUI.Windows"
   mc:Ignorable="d"
   WindowStartupLocation="CenterScreen"
-  Title="{Binding WindowTitle, FallbackValue='Input Window'}"
+  Title="{Binding WindowTitle}" d:Title="Input Window"
   Style="{StaticResource MainWindowStyle}"
   ResizeMode="NoResize"
   MinHeight="150"
@@ -33,7 +33,7 @@
         VerticalAlignment="Top"
         Margin="10,10,10,0"
         TextWrapping="Wrap"
-        Text="{Binding Message, FallbackValue='Enter a new profile name.'}"
+        Text="{Binding Message}" d:Text="Enter a new profile name."
       />
     </ScrollViewer>
 

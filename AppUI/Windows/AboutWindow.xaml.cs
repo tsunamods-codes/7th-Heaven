@@ -1,7 +1,9 @@
 ﻿using System.Diagnostics;
 using System.Windows;
 using System.Windows.Navigation;
+using AppCore;
 using AppUI;
+using AppUI.Classes;
 using AppUI.ViewModels;
 
 namespace AppUI.Windows
@@ -15,7 +17,11 @@ namespace AppUI.Windows
         {
             InitializeComponent();
 
-            this.Title = $"About {App.GetAppName()} v{App.GetAppVersion().ToString()}";
+            this.Title = string.Format(
+                ResourceHelper.Get(StringKey.AboutWindowTitle),
+                App.GetAppName(),
+                App.GetAppVersion()
+            );
             btnClose.Focus();
         }
 

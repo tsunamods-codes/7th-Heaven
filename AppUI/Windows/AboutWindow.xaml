@@ -6,7 +6,7 @@
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:local="clr-namespace:AppUI.Windows"
   mc:Ignorable="d"
-  Title="{Binding WindowTitle, FallbackValue='About 7th Heaven'}"
+  Title="{DynamicResource HelpOpenAbout}"
   Style="{StaticResource MainWindowStyle}"
   WindowStartupLocation="CenterScreen"
   Topmost="True"
@@ -32,7 +32,7 @@
         Margin="0,5,10,5"
         FontSize="14"
         TextWrapping="Wrap"
-        Text="{Binding Message, FallbackValue='The following mods are incompatible:'}"
+        Text="{Binding Message}" d:Text="The following mods are incompatible:"
         Grid.ColumnSpan="2"
       />
 
@@ -48,7 +48,7 @@
         IsReadOnly="True"
         Background="Transparent"
         VerticalAlignment="Stretch"
-        Text="{Binding Details, FallbackValue='Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details  about stuff. Here are alot of de tails about stuff. Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details about stuff. '}"
+        Text="{Binding Details}" d:Text="Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details  about stuff. Here are alot of de tails about stuff. Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details about stuff. "
         Grid.ColumnSpan="2"
       />
     </Grid>
@@ -63,9 +63,9 @@
       TextWrapping="Wrap"
       Height="126"
     >
-            7th heaven is provided as is without warranty, while we will make every effort to support you via discord please remember this.
-            <LineBreak /><LineBreak />
-            7th heaven is made possible by <Hyperlink
+      <Run Text="{DynamicResource AboutWarranty}" />
+      <LineBreak /><LineBreak />
+      <Run Text="{DynamicResource AboutFfnxAttribution}" /><Run Text=" " /><Hyperlink
         NavigateUri="https://github.com/julianxhokaxhiu/FFNx/"
         RequestNavigate="Hyperlink_RequestNavigate"
         >FFNx</Hyperlink>

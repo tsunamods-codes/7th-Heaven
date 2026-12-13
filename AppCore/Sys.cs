@@ -78,6 +78,7 @@ namespace Iros.Workshop
         }
 
         public StringKey? TextTranslationKey { get; set; }
+        public object[] TextTranslationArguments { get; set; }
         public string Text { get; set; }
         public bool IsImportant { get; set; }
         public WMessageLogLevel LogLevel { get; set; }
@@ -707,6 +708,23 @@ namespace Iros.Workshop
                                 );
                                 ModImporter.ImportMod(folder, modName, false, true);
                             }
+                            catch (DuplicateModException ex) when (ex.ModVersion.HasValue)
+                            {
+                                Sys.Message(
+                                    new WMessage($"Failed to import mod {name}: {ex.Message}", true)
+                                    {
+                                        TextTranslationKey = StringKey.AutoImportDuplicate,
+                                        TextTranslationArguments = new object[]
+                                        {
+                                            name,
+                                            ex.ModName,
+                                            ex.ModVersion.Value,
+                                        },
+                                        LoggedException = ex,
+                                    }
+                                );
+                                continue;
+                            }
                             catch (Exception ex)
                             {
                                 Sys.Message(
@@ -768,6 +786,23 @@ namespace Iros.Workshop
                                     Path.GetFileNameWithoutExtension(iro)
                                 );
                                 ModImporter.ImportMod(iro, modName, true, true);
+                            }
+                            catch (DuplicateModException ex) when (ex.ModVersion.HasValue)
+                            {
+                                Sys.Message(
+                                    new WMessage($"Failed to import mod {name}: {ex.Message}", true)
+                                    {
+                                        TextTranslationKey = StringKey.AutoImportDuplicate,
+                                        TextTranslationArguments = new object[]
+                                        {
+                                            name,
+                                            ex.ModName,
+                                            ex.ModVersion.Value,
+                                        },
+                                        LoggedException = ex,
+                                    }
+                                );
+                                continue;
                             }
                             catch (AppWrapper.IrosArcException ae)
                             {

@@ -21,7 +21,7 @@
 >
   <Window.Resources>
     <DataTemplate x:Key="programItem">
-      <TextBlock Text="{Binding DisplayName, FallbackValue='Program Name And Args'}" />
+      <TextBlock Text="{Binding DisplayName}" d:Text="Program Name And Args" />
     </DataTemplate>
 
     <Style
@@ -70,7 +70,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedMountOption, FallbackValue='Mount Disc With PowerShell'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedMountOption}" d:Text="Mount Disc With PowerShell"
           Margin="0,0,15,0"
           TextWrapping="NoWrap"
           TextTrimming="CharacterEllipsis"
@@ -201,7 +201,7 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedRenderer, FallbackValue='Custom 7H Game Driver'}"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedRenderer}" d:Text="Custom 7H Game Driver"
           Margin="0,0,15,0"
           TextWrapping="NoWrap"
           TextTrimming="CharacterEllipsis"

@@ -656,7 +656,7 @@ namespace AppUI.ViewModels
             }
             else
             {
-                IEnumerable<string> errors = Sys.Settings.VerifySettings();
+                IEnumerable<string> errors = Sys.Settings.VerifySettings(ResourceHelper.Get);
                 if (errors.Any())
                 {
                     string msg =
@@ -979,7 +979,10 @@ namespace AppUI.ViewModels
             PreviewModReleaseDate = selected.ReleaseDate;
             PreviewModReleaseNotes = selected.InstallInfo.CachedDetails.LatestVersion.ReleaseNotes;
             PreviewModCategory = selected.Category;
-            PreviewModDescription = selected.InstallInfo.CachedDetails.Description;
+            PreviewModDescription = ResourceHelper.ModDescription(
+                selected.InstallInfo.CachedDetails,
+                includeLegacyDefault: true
+            );
             PreviewModLink = selected.InstallInfo.CachedDetails.Link;
             PreviewDonationModLink = selected.InstallInfo.CachedDetails.DonationLink;
 
@@ -1041,7 +1044,7 @@ namespace AppUI.ViewModels
             PreviewModReleaseDate = selected.ReleaseDate;
             PreviewModReleaseNotes = selected.Mod.LatestVersion.ReleaseNotes;
             PreviewModCategory = selected.Category;
-            PreviewModDescription = selected.Mod.Description;
+            PreviewModDescription = ResourceHelper.ModDescription(selected.Mod);
             PreviewModLink = selected.Mod.Link;
             PreviewDonationModLink = selected.Mod.DonationLink;
             PreviewModHasReadMe = false; // no READMEs for catalog (only installed mods)
@@ -1158,7 +1161,20 @@ namespace AppUI.ViewModels
             string receivedMessage = e.Message.Text;
 
             // translate message if needed
-            if (string.IsNullOrEmpty(receivedMessage) && e.Message.TextTranslationKey.HasValue)
+            if (e.Message.TextTranslationKey.HasValue && e.Message.TextTranslationArguments != null)
+            {
+                receivedMessage = string.Format(
+                    ResourceHelper.Get(e.Message.TextTranslationKey.Value),
+                    e.Message.TextTranslationArguments
+                        .Select(argument =>
+                            argument is Exception exception
+                                ? ResourceHelper.ExceptionMessage(exception)
+                                : argument
+                        )
+                        .ToArray()
+                );
+            }
+            else if (string.IsNullOrEmpty(receivedMessage) && e.Message.TextTranslationKey.HasValue)
             {
                 receivedMessage = ResourceHelper.Get(e.Message.TextTranslationKey.Value);
             }

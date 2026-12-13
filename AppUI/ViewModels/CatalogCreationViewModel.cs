@@ -308,7 +308,7 @@ namespace AppUI.ViewModels
                         ModLoadOrder.GetCategoryKey(_modToEdit.Category)
                     );
                     TagsInput = string.Join("\n", _modToEdit.Tags);
-                    DescriptionInput = _modToEdit.Description;
+                    DescriptionInput = ResourceHelper.ModDescription(_modToEdit);
                     InfoLinkInput = _modToEdit.Link;
                     DonationLinkInput = _modToEdit.DonationLink;
                     ReleaseNotesInput = _modToEdit.LatestVersion.ReleaseNotes;
@@ -429,7 +429,7 @@ namespace AppUI.ViewModels
                 NameInput = parsedMod.Name;
                 CategoryInput = ResourceHelper.Get(ModLoadOrder.GetCategoryKey(parsedMod.Category));
                 AuthorInput = parsedMod.Author;
-                DescriptionInput = parsedMod.Description;
+                DescriptionInput = ResourceHelper.ModDescription(parsedMod);
                 VersionInput = parsedMod.LatestVersion.Version.ToString();
                 MetaVersionInput = "1.00";
                 PreviewImageInput = "";
@@ -454,7 +454,7 @@ namespace AppUI.ViewModels
             {
                 Sys.Message(
                     new WMessage(
-                        $"{ResourceHelper.Get(StringKey.CouldNotLoadModXmlFromIroFile)}: {e.Message}",
+                        $"{ResourceHelper.Get(StringKey.CouldNotLoadModXmlFromIroFile)}: {ResourceHelper.ExceptionMessage(e)}",
                         true
                     )
                     {

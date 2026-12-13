@@ -14,10 +14,46 @@ using Microsoft.Win32.SafeHandles;
 
 namespace AppWrapper
 {
+    public enum IroCreateProgress
+    {
+        WroteHeader,
+        WrittenFile,
+        Complete,
+        AddingDeletedEntries,
+        AddingNewEntries,
+        CheckingFile,
+    }
+
+    public enum IroArchiveError
+    {
+        SignatureMismatch,
+        InvalidHeaderVersion,
+        EmptyArchive,
+        InvalidEntryFlags,
+        InvalidCompressionFlags,
+    }
+
+    public enum IroPatchProgress
+    {
+        RemovedFiles,
+        ProcessedFile,
+        WroteDirectory,
+    }
+
     public class IrosArcException : Exception
     {
         public IrosArcException(string msg)
             : base(msg) { }
+
+        public IrosArcException(string msg, IroArchiveError error, params object[] arguments)
+            : base(msg)
+        {
+            Error = error;
+            Arguments = arguments;
+        }
+
+        public IroArchiveError? Error { get; }
+        public object[] Arguments { get; }
     }
 
     [Flags]
@@ -80,14 +116,25 @@ namespace AppWrapper
             public void Open(System.IO.Stream s)
             {
                 if (s.ReadInt() != SIG)
-                    throw new IrosArcException("Signature mismatch");
+                    throw new IrosArcException(
+                        "Signature mismatch",
+                        IroArchiveError.SignatureMismatch
+                    );
                 Version = s.ReadInt();
                 Flags = (ArchiveFlags)s.ReadInt();
                 Directory = s.ReadInt();
                 if (Version < MIN_VERSION)
-                    throw new IrosArcException("Invalid header version " + Version.ToString());
+                    throw new IrosArcException(
+                        "Invalid header version " + Version.ToString(),
+                        IroArchiveError.InvalidHeaderVersion,
+                        Version
+                    );
                 if (Version > MAX_VERSION)
-                    throw new IrosArcException("Invalid header version " + Version.ToString());
+                    throw new IrosArcException(
+                        "Invalid header version " + Version.ToString(),
+                        IroArchiveError.InvalidHeaderVersion,
+                        Version
+                    );
             }
 
             public void Save(System.IO.Stream s)
@@ -281,8 +328,23 @@ namespace AppWrapper
             Action<double, string> onProgress
         )
         {
+            Create(output, files, flags, compress, onProgress, null);
+        }
+
+        public static void Create(
+            System.IO.Stream output,
+            IEnumerable<ArchiveCreateEntry> files,
+            ArchiveFlags flags,
+            CompressType compress,
+            Action<double, string> onProgress,
+            Func<IroCreateProgress, object[], string> formatProgress
+        )
+        {
             if (!files.Any())
-                throw new IrosArcException("Can't create an archive that contains no files");
+                throw new IrosArcException(
+                    "Can't create an archive that contains no files",
+                    IroArchiveError.EmptyArchive
+                );
             var sw = new System.Diagnostics.Stopwatch();
             sw.Start();
             double total = files.Count() + 2;
@@ -302,7 +364,12 @@ namespace AppWrapper
             h.Save(output);
             output.WriteInt(entries.Count);
             long position = h.Directory + dsize + 4;
-            onProgress(++count / total, "Wrote header");
+            onProgress(
+                ++count / total,
+                formatProgress == null
+                    ? "Wrote header"
+                    : formatProgress(IroCreateProgress.WroteHeader, Array.Empty<object>())
+            );
             int index = 0;
             var combined = entries.Zip(files, (d, e) => new { Dir = d, ACE = e }).ToList();
 
@@ -335,7 +402,15 @@ namespace AppWrapper
                 output.Write(data, 0, data.Length);
 
                 position += entry.Dir.Length;
-                onProgress(++count / total, "Written " + entry.ACE.Filename);
+                onProgress(
+                    ++count / total,
+                    formatProgress == null
+                        ? "Written " + entry.ACE.Filename
+                        : formatProgress(
+                            IroCreateProgress.WrittenFile,
+                            new object[] { entry.ACE.Filename }
+                        )
+                );
                 index++;
                 filesDone++;
             }
@@ -348,12 +423,22 @@ namespace AppWrapper
             sw.Stop();
             onProgress(
                 ++count / total,
-                String.Format(
-                    "Complete: {0} files, {1:0.0}MB in {2} seconds",
-                    entries.Count,
-                    output.Length / (1024f * 1024f),
-                    sw.Elapsed.TotalSeconds
-                )
+                formatProgress == null
+                    ? String.Format(
+                        "Complete: {0} files, {1:0.0}MB in {2} seconds",
+                        entries.Count,
+                        output.Length / (1024f * 1024f),
+                        sw.Elapsed.TotalSeconds
+                    )
+                    : formatProgress(
+                        IroCreateProgress.Complete,
+                        new object[]
+                        {
+                            entries.Count,
+                            output.Length / (1024f * 1024f),
+                            sw.Elapsed.TotalSeconds,
+                        }
+                    )
             );
         }
 
@@ -418,7 +503,10 @@ namespace AppWrapper
                             "Archive {0} entry {1} has invalid flags",
                             filename,
                             e.Filename
-                        )
+                        ),
+                        IroArchiveError.InvalidEntryFlags,
+                        filename,
+                        e.Filename
                     );
 #endif
 
@@ -438,6 +526,15 @@ namespace AppWrapper
 
         public void ApplyPatch(IrosArc patch, Action<double, string> onProgress)
         {
+            ApplyPatch(patch, onProgress, null);
+        }
+
+        public void ApplyPatch(
+            IrosArc patch,
+            Action<double, string> onProgress,
+            Func<IroPatchProgress, string, string> formatProgress
+        )
+        {
             int currentDirSize = _entries.Sum(e => e.GetSize());
             byte[] deldata = patch.GetBytes("%IrosPatch:Deleted");
             if (deldata != null)
@@ -452,7 +549,12 @@ namespace AppWrapper
                         e.Filename.Equals(del, StringComparison.InvariantCultureIgnoreCase)
                     );
                 }
-                onProgress(0, "Removed " + delfile.Length + " deleted files");
+                onProgress(
+                    0,
+                    formatProgress != null
+                        ? formatProgress(IroPatchProgress.RemovedFiles, delfile.Length.ToString())
+                        : "Removed " + delfile.Length + " deleted files"
+                );
             }
             int count = 0;
             var files = patch.AllFileNames().Where(s => !s.StartsWith("%")).ToArray();
@@ -498,7 +600,12 @@ namespace AppWrapper
                 }
 
                 count++;
-                onProgress(1.0 * count / files.Length, "Processed " + file);
+                onProgress(
+                    1.0 * count / files.Length,
+                    formatProgress != null
+                        ? formatProgress(IroPatchProgress.ProcessedFile, file)
+                        : "Processed " + file
+                );
             }
             int newDirSize = _entries.Sum(e => e.GetSize());
             if (newDirSize <= currentDirSize)
@@ -528,7 +635,12 @@ namespace AppWrapper
             _header.Version = MAX_VERSION;
             _data.Position = 0;
             _header.Save(_data);
-            onProgress(1.0, "Wrote directory");
+            onProgress(
+                1.0,
+                formatProgress != null
+                    ? formatProgress(IroPatchProgress.WroteDirectory, null)
+                    : "Wrote directory"
+            );
         } //TODO: track blank spaces in file and reuse where possible...
 
         public IEnumerable<string> AllFileNames()
@@ -651,7 +763,9 @@ namespace AppWrapper
                             break;
                         default:
                             throw new IrosArcException(
-                                "Bad compression flags " + e.Flags.ToString()
+                                "Bad compression flags " + e.Flags.ToString(),
+                                IroArchiveError.InvalidCompressionFlags,
+                                e.Flags
                             );
                     }
                 }
@@ -800,6 +914,18 @@ namespace AppWrapper
             Action<double, string> onProgress
         )
         {
+            Create(original, updated, patchOutput, compress, onProgress, null);
+        }
+
+        public static void Create(
+            IrosArc original,
+            IrosArc updated,
+            System.IO.Stream patchOutput,
+            CompressType compress,
+            Action<double, string> onProgress,
+            Func<IroCreateProgress, object[], string> formatProgress
+        )
+        {
             string[] deleted = original
                 .AllFileNames()
                 .Except(updated.AllFileNames(), StringComparer.InvariantCultureIgnoreCase)
@@ -807,7 +933,15 @@ namespace AppWrapper
             List<IrosArc.ArchiveCreateEntry> pentries = new List<IrosArc.ArchiveCreateEntry>();
             if (deleted.Any())
             {
-                onProgress(0, "Adding deleted entries");
+                onProgress(
+                    0,
+                    formatProgress == null
+                        ? "Adding deleted entries"
+                        : formatProgress(
+                            IroCreateProgress.AddingDeletedEntries,
+                            Array.Empty<object>()
+                        )
+                );
                 byte[] deldata = System.Text.Encoding.Unicode.GetBytes(String.Join("\n", deleted));
                 pentries.Add(
                     new IrosArc.ArchiveCreateEntry()
@@ -823,7 +957,12 @@ namespace AppWrapper
                     .Except(original.AllFileNames(), StringComparer.InvariantCultureIgnoreCase)
             )
             {
-                onProgress(0, "Adding new entries");
+                onProgress(
+                    0,
+                    formatProgress == null
+                        ? "Adding new entries"
+                        : formatProgress(IroCreateProgress.AddingNewEntries, Array.Empty<object>())
+                );
                 string fn = newFile;
                 pentries.Add(
                     new IrosArc.ArchiveCreateEntry()
@@ -835,7 +974,12 @@ namespace AppWrapper
             }
             foreach (string check in original.AllFileNames().Intersect(updated.AllFileNames()))
             {
-                onProgress(0, "Checking " + check);
+                onProgress(
+                    0,
+                    formatProgress == null
+                        ? "Checking " + check
+                        : formatProgress(IroCreateProgress.CheckingFile, new object[] { check })
+                );
                 if (!Same(original.GetBytes(check), updated.GetBytes(check)))
                 {
                     string fn = check;
@@ -848,7 +992,14 @@ namespace AppWrapper
                     );
                 }
             }
-            IrosArc.Create(patchOutput, pentries, ArchiveFlags.Patch, compress, onProgress);
+            IrosArc.Create(
+                patchOutput,
+                pentries,
+                ArchiveFlags.Patch,
+                compress,
+                onProgress,
+                formatProgress
+            );
         }
     }
 }

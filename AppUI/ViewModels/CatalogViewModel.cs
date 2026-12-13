@@ -1359,7 +1359,7 @@ namespace AppUI.ViewModels
             catch (Exception e)
             {
                 string msg =
-                    $"{ResourceHelper.Get(StringKey.Error)} {downloadInfo.ItemName} - {e.Message}";
+                    $"{ResourceHelper.Get(StringKey.Error)} {downloadInfo.ItemName} - {ResourceHelper.ExceptionMessage(e)}";
                 Sys.Message(new WMessage(msg, WMessageLogLevel.Error, e));
                 downloadInfo.OnError?.Invoke();
             }
@@ -1400,13 +1400,7 @@ namespace AppUI.ViewModels
             int downloadCount = 0;
 
             // translate item name if needed
-            if (newDownload.ItemNameTranslationKey.HasValue)
-            {
-                newDownload.ItemName = newDownload.ItemName.Replace(
-                    $"[{newDownload.ItemNameTranslationKey}]",
-                    ResourceHelper.Get(newDownload.ItemNameTranslationKey.Value)
-                );
-            }
+            newDownload.ItemName = ResourceHelper.DownloadItemName(newDownload);
 
             // ensure you can cancel downloads that are pending download in queue
             if (newDownload.PerformCancel == null)
@@ -1470,7 +1464,7 @@ namespace AppUI.ViewModels
             else if (e.Error != null)
             {
                 string msg =
-                    $"{ResourceHelper.Get(StringKey.Error)} {item.ItemName} - {e.Error.GetBaseException().Message}";
+                    $"{ResourceHelper.Get(StringKey.Error)} {item.ItemName} - {ResourceHelper.ExceptionMessage(e.Error is DownloadFailedException ? e.Error : e.Error.GetBaseException())}";
                 Sys.Message(new WMessage(msg, WMessageLogLevel.Error, e.Error.GetBaseException()));
                 item.OnError?.Invoke();
             }
@@ -1705,7 +1699,7 @@ namespace AppUI.ViewModels
                     ResourceHelper.Get(StringKey.Downloading),
                     ResourceHelper.Get(StringKey.Installing)
                 );
-                itemViewModel.DownloadSpeed = "N/A";
+                itemViewModel.DownloadSpeed = ResourceHelper.Get(StringKey.DownloadSpeedNotApplicable);
                 itemViewModel.RemainingTime = ResourceHelper.Get(StringKey.Unknown);
             }
 
@@ -1775,16 +1769,25 @@ namespace AppUI.ViewModels
                     if ((estimatedSecondsLeft / 60) > 60)
                     {
                         // show in hours
-                        viewModel.RemainingTime = $"{(estimatedSecondsLeft / 60) / 60: 0.0} hours";
+                        viewModel.RemainingTime = string.Format(
+                            ResourceHelper.Get(StringKey.DownloadTimeHours),
+                            estimatedSecondsLeft / 3600
+                        );
                     }
                     else if (estimatedSecondsLeft > 60)
                     {
                         // show in minutes
-                        viewModel.RemainingTime = $"{estimatedSecondsLeft / 60: 0.0} min";
+                        viewModel.RemainingTime = string.Format(
+                            ResourceHelper.Get(StringKey.DownloadTimeMinutes),
+                            estimatedSecondsLeft / 60
+                        );
                     }
                     else
                     {
-                        viewModel.RemainingTime = $"{estimatedSecondsLeft: 0.0} sec";
+                        viewModel.RemainingTime = string.Format(
+                            ResourceHelper.Get(StringKey.DownloadTimeSeconds),
+                            estimatedSecondsLeft
+                        );
                     }
 
                     item.LastBytes = bytesReceived;

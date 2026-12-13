@@ -8,6 +8,93 @@ namespace AppUI.Classes
 {
     public static class ResourceHelper
     {
+        public static string ModDescription(Iros.Workshop.Mod mod, bool includeLegacyDefault = false)
+        {
+            return mod.IsDefaultDescription
+                || (
+                    includeLegacyDefault
+                    && string.Equals(mod.Description, ModImporter.DefaultDescription, StringComparison.Ordinal)
+                )
+                ? Get(StringKey.ImportedModDescription)
+                : mod.Description;
+        }
+
+        public static string DownloadItemName(DownloadItem item)
+        {
+            if (!item.ItemNameTranslationKey.HasValue)
+                return item.ItemName;
+
+            if (item.ItemNameTranslationArguments != null)
+                return string.Format(
+                    Get(item.ItemNameTranslationKey.Value),
+                    item.ItemNameTranslationArguments
+                        .Select(argument =>
+                            argument is StringKey key ? Get(key) : argument
+                        )
+                        .ToArray()
+                );
+
+            return item.ItemName.Replace(
+                $"[{item.ItemNameTranslationKey}]",
+                Get(item.ItemNameTranslationKey.Value)
+            );
+        }
+
+        public static string ExceptionMessage(Exception exception)
+        {
+            if (exception is ModNotInstalledException missingMod)
+                return string.Format(Get(StringKey.PatchModNotInstalled), missingMod.ModName);
+
+            if (exception is DownloadFailedException download)
+            {
+                string details = download.InnerException is AggregateException aggregate
+                    ? string.Join("; ", aggregate.InnerExceptions.Select(ExceptionMessage))
+                    : ExceptionMessage(download.InnerException);
+                return string.Format(
+                    Get(
+                        download.ReportToDiscord
+                            ? StringKey.DownloadFailedReportWithDetails
+                            : StringKey.DownloadFailedWithDetails
+                    ),
+                    details
+                );
+            }
+
+            if (exception is not AppWrapper.IrosArcException archive || !archive.Error.HasValue)
+                return exception.Message;
+
+            StringKey key = archive.Error.Value switch
+            {
+                AppWrapper.IroArchiveError.SignatureMismatch => StringKey.IroErrorSignature,
+                AppWrapper.IroArchiveError.InvalidHeaderVersion => StringKey.IroErrorVersion,
+                AppWrapper.IroArchiveError.EmptyArchive => StringKey.IroErrorEmpty,
+                AppWrapper.IroArchiveError.InvalidEntryFlags => StringKey.IroErrorEntryFlags,
+                AppWrapper.IroArchiveError.InvalidCompressionFlags =>
+                    StringKey.IroErrorCompressionFlags,
+                _ => throw new ArgumentOutOfRangeException(nameof(exception), archive.Error, null),
+            };
+            return string.Format(Get(key), archive.Arguments);
+        }
+
+        public static string FormatIroCreateProgress(
+            AppWrapper.IroCreateProgress progress,
+            object[] arguments
+        )
+        {
+            StringKey key = progress switch
+            {
+                AppWrapper.IroCreateProgress.WroteHeader => StringKey.IroCreateWroteHeader,
+                AppWrapper.IroCreateProgress.WrittenFile => StringKey.IroCreateWrittenFile,
+                AppWrapper.IroCreateProgress.Complete => StringKey.IroCreateComplete,
+                AppWrapper.IroCreateProgress.AddingDeletedEntries =>
+                    StringKey.IroCreateAddingDeleted,
+                AppWrapper.IroCreateProgress.AddingNewEntries => StringKey.IroCreateAddingNew,
+                AppWrapper.IroCreateProgress.CheckingFile => StringKey.IroCreateCheckingFile,
+                _ => throw new ArgumentOutOfRangeException(nameof(progress), progress, null),
+            };
+            return string.Format(Get(key), arguments);
+        }
+
         public static string Get(StringKey key)
         {
             try

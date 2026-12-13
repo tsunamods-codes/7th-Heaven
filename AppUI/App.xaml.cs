@@ -229,7 +229,7 @@ namespace AppUI
                         irofilenoext = Path.GetFileNameWithoutExtension(irofile);
                         Logger.Info("Importing IRO from Windows " + irofile);
 
-                        ModImporter.ImportMod(
+                        new ModImporter(ResourceHelper.Get).Import(
                             irofile,
                             ModImporter.ParseNameFromFileOrFolder(irofilenoext),
                             true,
@@ -240,7 +240,7 @@ namespace AppUI
                     {
                         Sys.Message(
                             new WMessage(
-                                $"{ResourceHelper.Get(StringKey.FailedToImportMod)} {irofilenoext}: {ex.Message}",
+                                $"{ResourceHelper.Get(StringKey.FailedToImportMod)} {irofilenoext}: {ResourceHelper.ExceptionMessage(ex)}",
                                 true
                             )
                             {
@@ -260,7 +260,7 @@ namespace AppUI
                 else if (parm.StartsWith("/OPENIROP:", StringComparison.InvariantCultureIgnoreCase))
                 {
                     string iropFile = null;
-                    var importer = new ModImporter();
+                    var importer = new ModImporter(ResourceHelper.Get);
 
                     try
                     {
@@ -310,7 +310,7 @@ namespace AppUI
                                 string.Format(
                                     ResourceHelper.Get(StringKey.PatchFailedWithError),
                                     iropFile,
-                                    ex.Message
+                                    ResourceHelper.ExceptionMessage(ex)
                                 ),
                                 true
                             )

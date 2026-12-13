@@ -30,9 +30,19 @@ namespace Iros.Workshop
 
         public IEnumerable<string> GetDetails()
         {
+            return GetDetails(null);
+        }
+
+        public IEnumerable<string> GetDetails(Func<StringKey, string> getString)
+        {
             List<string> profileDetails = new List<string>();
 
-            profileDetails.Add($"App Version: {Sys.AppVersion}\n");
+            profileDetails.Add(
+                getString == null
+                    ? $"App Version: {Sys.AppVersion}\n"
+                    : string.Format(getString(StringKey.ProfileDetailsAppVersion), Sys.AppVersion)
+                        + "\n"
+            );
 
             foreach (ProfileItem item in Items)
             {
@@ -48,7 +58,9 @@ namespace Iros.Workshop
                         profileDetails.Add(String.Format("\tID: {0}", details.ID));
                         profileDetails.Add(
                             String.Format(
-                                "\tVersion: {0}",
+                                getString == null
+                                    ? "\tVersion: {0}"
+                                    : "\t" + getString(StringKey.ProfileDetailsVersion),
                                 mod.LatestInstalled.VersionDetails.Version
                             )
                         );
@@ -58,7 +70,15 @@ namespace Iros.Workshop
                         profileDetails.Add(String.Format("\tModID {0}", mod.ModID));
                     }
 
-                    profileDetails.Add(String.Format("\tIs Active: {0}", item.IsModActive));
+                    profileDetails.Add(
+                        getString == null
+                            ? String.Format("\tIs Active: {0}", item.IsModActive)
+                            : "\t"
+                                + string.Format(
+                                    getString(StringKey.ProfileDetailsActive),
+                                    getString(item.IsModActive ? StringKey.Yes : StringKey.No)
+                                )
+                    );
 
                     ModInfo info = mod.GetModInfo();
                     string detailFormat = "";
@@ -87,7 +107,12 @@ namespace Iros.Workshop
 
                             if (configOption.Type == OptionType.Bool)
                             {
-                                optionValue = (config.Value == 1).ToString();
+                                optionValue =
+                                    getString == null
+                                        ? (config.Value == 1).ToString()
+                                        : getString(
+                                            config.Value == 1 ? StringKey.Yes : StringKey.No
+                                        );
                             }
                             else
                             {
