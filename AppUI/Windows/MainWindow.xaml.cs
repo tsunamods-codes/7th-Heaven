@@ -187,23 +187,7 @@ namespace AppUI
             }
         }
 
-        private void btnHelp_Click(object sender, RoutedEventArgs e)
-        {
-            if (!menuHelp.IsOpen)
-            {
-                menuHelp.PlacementTarget = btnHelp;
-                menuHelp.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
-                menuHelp.IsOpen = true;
-                btnTools.IsEnabled = false;
-            }
-        }
-
         private void menuTools_Closed(object sender, RoutedEventArgs e)
-        {
-            btnTools.IsEnabled = true;
-        }
-
-        private void menuHelp_Closed(object sender, RoutedEventArgs e)
         {
             btnTools.IsEnabled = true;
         }

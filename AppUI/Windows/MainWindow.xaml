@@ -320,25 +320,14 @@
         </cls:ButtonWithImage>
 
         <cls:ButtonWithImage
-          x:Name="btnHelp"
+          x:Name="btnAbout"
           Margin="0,0,0,0"
           ContextMenuService.Placement="Bottom"
-          Content="{DynamicResource Help}"
-          Style="{StaticResource ButtonWithImageAndDownArrow}"
+          Content="{DynamicResource HelpOpenAbout}"
           TemplateSource="{StaticResource iconHelp}"
           VerticalAlignment="Center"
-          Click="btnHelp_Click"
-        >
-          <cls:ButtonWithImage.ContextMenu>
-            <ContextMenu x:Name="menuHelp" Closed="menuHelp_Closed">
-              <MenuItem
-                x:Name="menuItemAbout"
-                Header="{DynamicResource HelpOpenAbout}"
-                Click="menuItemAbout_Click"
-              />
-            </ContextMenu>
-          </cls:ButtonWithImage.ContextMenu>
-        </cls:ButtonWithImage>
+          Click="menuItemAbout_Click"
+        />
 
         <cls:ButtonWithImage
           x:Name="btnExit"
