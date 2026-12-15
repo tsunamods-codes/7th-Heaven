@@ -19,6 +19,17 @@ ExampleMod/
 
 For an `.iro`, the same paths must exist inside the archive, including `mod.xml` at the archive root. Paths in the manifest are relative to that root. Keep the mod's ID stable when publishing updates, and increase its version for each update. See [HEXT Executable Patches](#hext-executable-patches) for files placed in `hext/`.
 
+## Creating an Update Patch
+
+An `.irop` updates an existing `.iro` mod; it is different from a HEXT executable patch. To create one:
+
+1. Keep the original release's `.iro`. Update the mod files and the root `mod.xml`: retain the same `<ID>` and increase `<Version>`, for example from `1.00` to `1.10`.
+2. In 7th Heaven, open **Tools > IRO Tools**, then use **Pack IRO** to pack the updated mod folder into a new `.iro`.
+3. Open **Patch IRO**, select the old archive as **Original IRO** and the updated archive as **New IRO**. Choose a **Save as IROP** path and compression option, then click **Go**.
+4. Test the patch against a copy of the original release: import the original `.iro`, then import the `.irop` through the **From IRO File** tab. Verify the updated version and files, including deleted files. The patch's `mod.xml` must contain the matching ID and a higher version than the installed mod.
+
+The tool compares the two archives and includes added and changed files and a list of deleted files. Keep the full updated `.iro` for new installations and fallback updates. To distribute the patch through a catalog, see [Publishing an Update Patch](CATALOG.md#publishing-an-update-patch).
+
 ## HEXT Executable Patches
 
 7th Heaven loads text patch files from a mod's `hext/` directory when the mod is active, including when packaged in an `.iro`. The file extension is conventionally `.hext`. Patches are applied to the running game's memory during startup; no `mod.xml` entry is needed. The parser ignores the first line, so use it as a patch title. Subsequent lines can be `#` comments or instructions.

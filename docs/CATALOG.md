@@ -75,6 +75,28 @@ The file is deserialized by 7th Heaven's catalog model. XML element names and ne
 
 `LatestVersion` also accepts `<ExtractInto>`, `<ExtractSubFolder>`, and repeated `<ApplyPatch>` elements for advanced packaging and update behavior.
 
+## Publishing an Update Patch
+
+First [create and test an `.irop` patch](MODS.md#creating-an-update-patch) from the original and updated `.iro` files. Upload both the full updated `.iro` and the `.irop` to direct download URLs.
+
+For example, to update version `1.00` to `1.10`, update the existing catalog `<Mod>` entry:
+
+```xml
+<LatestVersion>
+  <DownloadSize>1048576</DownloadSize>
+  <Link>iros://Url/https$example.com/downloads/example-mod-1.10.iro</Link>
+  <Version>1.10</Version>
+  <ReleaseDate>2026-10-03T00:00:00</ReleaseDate>
+  <CompatibleGameVersions>All</CompatibleGameVersions>
+  <ReleaseNotes>Updated release.</ReleaseNotes>
+</LatestVersion>
+<Patch VerFrom="1.00" VerTo="1.10" DownloadSize="65536">iros://Url/https$example.com/downloads/example-mod-1.00-to-1.10.irop</Patch>
+```
+
+`<Patch>` belongs directly inside `<Mod>`, alongside `<LatestVersion>`. Replace the URLs and sizes with your files' details. Keep the mod ID unchanged, and make `VerTo` match both `LatestVersion/Version` and the updated `mod.xml` version.
+
+An installed `1.00` mod uses the matching patch; if no patch matches, 7th Heaven downloads the full `.iro`. For a new installation, 7th Heaven downloads the full `.iro` and then applies the listed patches, so test that path too. The single patch created from these two archives can safely be applied to the full updated archive. Do not list different patches with the same `VerTo` as independent steps: 7th Heaven treats them as alternative links. Test any multi-patch setup carefully before publishing.
+
 ## Game Language
 
 Add one or more `<GameLanguage>` elements directly inside the catalog `<Mod>` entry, alongside `<Name>` and `<LatestVersion>`. Separate multiple codes in one element with commas; repeated elements are also supported. Codes are case-insensitive and are normalized to `EN`, `FR`, `DE`, `ES`, `JA`, and `ANY`.
