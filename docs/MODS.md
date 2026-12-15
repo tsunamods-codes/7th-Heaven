@@ -92,6 +92,15 @@ This example defines a mod with a Boolean setting, a list setting, and an option
 
 With this example, files under `HighRes/` are included in the mod's runtime file overrides when `HighResAssets` is set to `1`. A missing `GameLanguage` node defaults the mod to English only.
 
+## Generating a Mod ID
+
+Generate a new GUID (also called a UUID) for each new mod, using either method:
+
+- **Offline:** Open Windows PowerShell and run `[guid]::NewGuid().ToString()`.
+- **Online:** Visit [UUID Generator](https://www.uuidgenerator.net/), then copy the generated Version 4 UUID.
+
+Put the result in the root `<ID>` element of `mod.xml` and use the same ID in the catalog entry. Keep it unchanged for updates and patches; do not generate a new ID for an existing mod. Configuration option IDs are separate and do not need to be GUIDs.
+
 ## Root Entries
 
 The root element must be `<ModInfo>`. The entries below are read directly from that element; repeatable entries may appear more than once.

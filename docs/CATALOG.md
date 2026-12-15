@@ -38,6 +38,15 @@ A 7th Heaven catalog is an XML file that lists mods and their download metadata.
 
 The `ID` must be the same GUID used by the mod's `mod.xml` and should remain stable across catalog updates. Update `LatestVersion/Version` when publishing a new mod release. Increase `MetaVersion` when changing catalog metadata without changing the downloadable mod version.
 
+## Generating a Mod ID
+
+For a new mod, generate a GUID (also called a UUID) using either method:
+
+- **Offline:** Open Windows PowerShell and run `[guid]::NewGuid().ToString()`.
+- **Online:** Visit [UUID Generator](https://www.uuidgenerator.net/), then copy the generated Version 4 UUID.
+
+Use the same generated ID in the catalog's `<Mod><ID>` and the root `<ID>` of the mod's `mod.xml`. Generate a different ID for each new mod, but reuse the existing ID for updates and patches.
+
 ## Catalog XML Reference
 
 The file is deserialized by 7th Heaven's catalog model. XML element names and nesting matter.
