@@ -213,7 +213,7 @@ namespace AppUI.ViewModels
 
             Name = InstallInfo.CachedDetails.Name;
             Author = InstallInfo.CachedDetails.Author;
-            Version = InstallInfo.CachedDetails.LatestVersion.Version.ToString();
+            Version = InstallInfo.CachedDetails.LatestVersion.Version;
             ReleaseDate = InstallInfo.CachedDetails.LatestVersion.ReleaseDate.ToString(
                 Sys.Settings.DateTimeStringFormat
             );

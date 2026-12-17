@@ -1013,7 +1013,7 @@ namespace AppWrapper
         public string Description { get; set; }
 
         [XmlIgnore]
-        public List<decimal> Versions { get; set; }
+        public List<string> Versions { get; set; }
 
         [XmlAttribute(AttributeName = "Versions")]
         public string VersionsAttribute
@@ -1049,12 +1049,12 @@ namespace AppWrapper
         /// An entry with no version rules applies to every version. For a Require this means the
         /// version is accepted; for a Forbid it means the version conflicts.
         /// </summary>
-        public bool AppliesTo(decimal version)
+        public bool AppliesTo(string version)
         {
             if (!HasVersionRules)
                 return true;
 
-            if (Versions != null && Versions.Contains(version))
+            if (Versions != null && Versions.Any(v => ModVersionComparer.Compare(v, version) == 0))
                 return true;
 
             return HasVersionRange && ModVersionComparer.IsWithin(version, MinVersion, MaxVersion);
@@ -1069,19 +1069,10 @@ namespace AppWrapper
             if (n.Attributes["Versions"] != null)
                 Versions = n.Attributes["Versions"]
                     .Value.Split(',')
-                    .Select(s =>
-                    {
-                        decimal.TryParse(
-                            s,
-                            NumberStyles.AllowDecimalPoint,
-                            new CultureInfo(""),
-                            out decimal parsedVer
-                        );
-                        return parsedVer;
-                    })
+                    .Select(ModVersionComparer.Normalize)
                     .ToList();
             else
-                Versions = new List<decimal>();
+                Versions = new List<string>();
         }
 
         private static string ReadVersionAttribute(XmlNode n, string name)
@@ -1188,20 +1179,9 @@ namespace AppWrapper
             Name = doc.SelectSingleNode("/ModInfo/Name").NodeText();
             Author = doc.SelectSingleNode("/ModInfo/Author").NodeText();
 
-            string versionText = doc.SelectSingleNode("/ModInfo/Version")
-                .NodeText("0.00")
-                .Replace(',', '.'); // in-case Xml has "1,7" format then replace with "1.70"
-            if (
-                decimal.TryParse(
-                    versionText,
-                    NumberStyles.AllowDecimalPoint,
-                    new CultureInfo(""),
-                    out decimal parsedVersion
-                )
-            )
-            {
-                Version = parsedVersion;
-            }
+            Version = ModVersionComparer.Normalize(
+                doc.SelectSingleNode("/ModInfo/Version").NodeText("0.00")
+            );
 
             ReleaseNotes = doc.SelectSingleNode("/ModInfo/ReleaseNotes").NodeText();
             Description = doc.SelectSingleNode("/ModInfo/Description").NodeText();
@@ -1325,7 +1305,7 @@ namespace AppWrapper
             LoadPlugins = new List<string>();
             LoadPrograms = new List<ProgramInfo>();
             PreviewFile = Author = Description = Link = String.Empty;
-            Version = 0.00m;
+            Version = "0.00";
             OrderAfter = new List<Guid>();
             OrderBefore = new List<Guid>();
             Compatibility = null;
@@ -1339,7 +1319,7 @@ namespace AppWrapper
         public string Category { get; set; }
 
         public string Author { get; set; }
-        public decimal Version { get; set; }
+        public string Version { get; set; }
         public string Description { get; set; }
         public string ReleaseNotes { get; set; }
         public DateTime ReleaseDate { get; set; }

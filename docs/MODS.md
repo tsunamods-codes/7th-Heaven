@@ -121,7 +121,7 @@ The root element must be `<ModInfo>`. The entries below are read directly from t
 | `ID` | Stable GUID identifying the mod. Use the same ID for updates and patches. |
 | `Name` | Display name. |
 | `Author` | Author or team name. |
-| `Version` | Decimal version such as `1.0` or `1.25`. A patch must contain a valid ID and version; increase the version for a normal update. |
+| `Version` | Numbers separated by dots, such as `1.0`, `1.10` or `1.9.1`. A patch must contain a valid ID and version; increase the version for a normal update. See [Version Numbers](#version-numbers). |
 | `Description` | Short mod description. |
 | `ReleaseNotes` | Release notes displayed with mod information. |
 | `ReleaseDate` | Release date. ISO format (`YYYY-MM-DD`) is recommended. |
@@ -141,6 +141,12 @@ The root element must be `<ModInfo>`. The entries below are read directly from t
 | `Variable` | Advanced runtime variable declaration. Names must not collide with another active mod's declared variable. |
 
 Unknown or missing optional root entries are generally ignored. `ID`, `Name`, and `Version` should always be supplied; a missing or invalid ID may be generated during import, but that is not suitable for stable catalog updates.
+
+### Version Numbers
+
+A version is one or more whole numbers separated by dots. Versions are compared part by part: `1.10` comes after `1.9`, and `1.9.1` comes between `1.9` and `1.10`. Missing parts count as zero, so `1`, `1.0` and `1.00` are the same version. `1.25` is read as minor version 25, which comes after `1.3`. A version that contains anything else, such as `1.3b`, is read as `0`.
+
+7th Heaven 4.6.1 and older read versions as decimal numbers: `1.10` is older than `1.9` there, and a catalog with a version such as `1.9.1` does not load.
 
 ## Game Language
 
@@ -302,7 +308,7 @@ Exact versions break each time the other mod is updated. To name a range instead
 </Compatibility>
 ```
 
-Range versions are compared part by part, as numbers separated by dots: `1.10` comes after `1.9`, and `1`, `1.0` and `1.00` are the same version. Write versions the same way the other mod writes its own `<Version>` (`1.25` is read as minor version 25, which comes after `1.3`). A bound that is not a number, such as `1.3b`, is ignored.
+Versions are compared as described in [Version Numbers](#version-numbers). A bound that is not a version, such as `1.3b`, is ignored.
 
 `Versions` can be combined with a range; the rule then applies to the listed versions and to every version in the range. A `Require` is met when the installed version of the other mod is in the list or in the range. A `Forbid` blocks only the versions in the list or in the range. When a rule is not met, 7th Heaven names the versions it needs, for example "Companion mod (1.3 or later)".
 

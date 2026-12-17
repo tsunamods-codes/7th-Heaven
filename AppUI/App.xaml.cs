@@ -115,7 +115,7 @@ namespace AppUI
                                     {
                                         parm.Replace("iros://mod/", "iros://"),
                                     },
-                                    Version = 1,
+                                    Version = "1",
                                 },
                             };
 

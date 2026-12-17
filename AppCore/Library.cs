@@ -238,7 +238,15 @@ namespace Iros.Workshop
         public List<InstalledVersion> Versions { get; set; }
         public InstalledVersion LatestInstalled
         {
-            get { return Versions.OrderBy(v => v.VersionDetails.Version).Last(); }
+            get
+            {
+                return Versions
+                    .OrderBy(
+                        v => v.VersionDetails.Version,
+                        Comparer<string>.Create(ModVersionComparer.Compare)
+                    )
+                    .Last();
+            }
         }
 
         [System.Xml.Serialization.XmlIgnore]
@@ -264,12 +272,15 @@ namespace Iros.Workshop
             {
                 Mod cat = Sys.GetModFromCatalog(this.ModID);
 
-                if (cat == null)
+                if (cat?.LatestVersion == null || Versions == null)
                 {
                     return false;
                 }
 
-                return cat.LatestVersion?.Version > Versions?.Max(v => v.VersionDetails.Version);
+                return ModVersionComparer.Compare(
+                        cat.LatestVersion.Version,
+                        LatestInstalled.VersionDetails.Version
+                    ) > 0;
             }
         }
 

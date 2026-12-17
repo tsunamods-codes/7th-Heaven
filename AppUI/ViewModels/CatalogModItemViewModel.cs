@@ -153,7 +153,7 @@ namespace AppUI.ViewModels
             Name = Mod.Name;
             Author = Mod.Author;
             Category = Mod.Category;
-            Version = Mod.LatestVersion.Version.ToString();
+            Version = Mod.LatestVersion.Version;
             DownloadSizeInBytes = Mod.LatestVersion.DownloadSize;
             DownloadSize = GetDLSize(DownloadSizeInBytes);
             ReleaseDate = Mod.LatestVersion.ReleaseDate.ToString(Sys.Settings.DateTimeStringFormat);
@@ -196,7 +196,7 @@ namespace AppUI.ViewModels
             Name = Mod.Name;
             Author = Mod.Author;
             Category = Mod.Category;
-            Version = Mod.LatestVersion.Version.ToString();
+            Version = Mod.LatestVersion.Version;
             DownloadSize = GetDLSize(Mod.LatestVersion.DownloadSize);
             ReleaseDate = Mod.LatestVersion.ReleaseDate.ToString(Sys.Settings.DateTimeStringFormat);
 

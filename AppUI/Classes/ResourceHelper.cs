@@ -116,7 +116,7 @@ namespace AppUI.Classes
         {
             var parts = new List<string>();
             if (entry.Versions != null)
-                parts.AddRange(entry.Versions.Select(AppWrapper.ModVersionComparer.ToText));
+                parts.AddRange(entry.Versions);
 
             bool hasMin = AppWrapper.ModVersionComparer.TryParse(entry.MinVersion, out _);
             bool hasMax = AppWrapper.ModVersionComparer.TryParse(entry.MaxVersion, out _);
