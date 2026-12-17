@@ -37,10 +37,21 @@ namespace AppWrapper
             return true;
         }
 
-        /// <summary>Text of a version as written in mod.xml, keeping trailing zeros (1.10).</summary>
-        public static string ToText(decimal version)
+        /// <summary>
+        /// Text of a version as written in mod.xml, keeping trailing zeros (1.10).
+        /// "0" when it is missing or not a version.
+        /// </summary>
+        public static string Normalize(string version)
         {
-            return version.ToString(CultureInfo.InvariantCulture);
+            return TryParse(version, out _) ? version.Trim().Replace(',', '.') : "0";
+        }
+
+        /// <summary>Compares two versions; one that is missing or unreadable counts as 0.</summary>
+        public static int Compare(string a, string b)
+        {
+            TryParse(a, out int[] x);
+            TryParse(b, out int[] y);
+            return Compare(x ?? Array.Empty<int>(), y ?? Array.Empty<int>());
         }
 
         public static int Compare(int[] a, int[] b)
@@ -71,11 +82,6 @@ namespace AppWrapper
                 return false;
 
             return (!hasMin || Compare(v, min) >= 0) && (!hasMax || Compare(v, max) <= 0);
-        }
-
-        public static bool IsWithin(decimal version, string minVersion, string maxVersion)
-        {
-            return IsWithin(ToText(version), minVersion, maxVersion);
         }
     }
 }

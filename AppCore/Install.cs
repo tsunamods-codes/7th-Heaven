@@ -150,9 +150,7 @@ namespace Iros.Workshop
 
                 int pCount = 0;
                 foreach (
-                    IGrouping<decimal, ModPatch> linksPerVersion in m.Patches.GroupBy(mp =>
-                        mp.VerTo
-                    )
+                    IGrouping<string, ModPatch> linksPerVersion in m.Patches.GroupBy(mp => mp.VerTo)
                 )
                 {
                     string pfile = String.Format(

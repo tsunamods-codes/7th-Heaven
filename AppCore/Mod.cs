@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AppCore;
+using AppWrapper;
 
 namespace Iros.Workshop
 {
@@ -26,7 +27,7 @@ namespace Iros.Workshop
                 PreviewImage = string.Empty,
                 ReleaseDate = DateTime.Now,
                 ReleaseNotes = string.Empty,
-                Version = 1.00m,
+                Version = "1.00",
             };
         }
 
@@ -91,7 +92,7 @@ namespace Iros.Workshop
         /// </summary>
         /// <param name="from"></param>
         /// <param name="to"></param>
-        public List<ModPatch> GetPatchesFromTo(decimal from, decimal to)
+        public List<ModPatch> GetPatchesFromTo(string from, string to)
         {
             List<ModPatch> patchesForVersion = new List<ModPatch>();
 
@@ -104,24 +105,8 @@ namespace Iros.Workshop
                     continue;
 
                 if (
-                    patch.VerTo == to
-                    && patch
-                        .VerFrom.Split(',')
-                        .Select(s =>
-                        {
-                            if (
-                                decimal.TryParse(
-                                    s,
-                                    System.Globalization.NumberStyles.AllowDecimalPoint,
-                                    new System.Globalization.CultureInfo(""),
-                                    out decimal parsedVer
-                                )
-                            )
-                                return parsedVer;
-                            else
-                                return 0;
-                        })
-                        .Contains(from)
+                    ModVersionComparer.Compare(patch.VerTo, to) == 0
+                    && patch.VerFrom.Split(',').Any(s => ModVersionComparer.Compare(s, from) == 0)
                 )
                 {
                     patchesForVersion.Add(patch);

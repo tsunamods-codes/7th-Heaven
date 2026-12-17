@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using AppWrapper;
 
 namespace Iros.Workshop
 {
@@ -48,7 +49,10 @@ namespace Iros.Workshop
                 if (mods.TryGetValue(mod.ID, out m))
                 {
                     if (
-                        mod.LatestVersion.Version > m.LatestVersion.Version
+                        ModVersionComparer.Compare(
+                            mod.LatestVersion.Version,
+                            m.LatestVersion.Version
+                        ) > 0
                         || mod.MetaVersion > m.MetaVersion
                     )
                     {
@@ -78,7 +82,7 @@ namespace Iros.Workshop
         public string VerFrom { get; set; }
 
         [System.Xml.Serialization.XmlAttribute("VerTo")]
-        public decimal VerTo { get; set; }
+        public string VerTo { get; set; }
 
         [System.Xml.Serialization.XmlText]
         public string Link { get; set; }

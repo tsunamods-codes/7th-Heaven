@@ -52,19 +52,10 @@ namespace AppCore
 
         private static bool TryParseVersionFromXmlDoc(Mod modRef, XmlDocument doc)
         {
-            string versionText = doc.SelectSingleNode("/ModInfo/Version")
-                .NodeTextS()
-                .Replace(',', '.'); // in-case Xml has "1,7" format then replace with "1.7"
-            if (
-                decimal.TryParse(
-                    versionText,
-                    System.Globalization.NumberStyles.AllowDecimalPoint,
-                    new System.Globalization.CultureInfo(""),
-                    out decimal ver
-                )
-            )
+            string versionText = doc.SelectSingleNode("/ModInfo/Version").NodeTextS();
+            if (ModVersionComparer.TryParse(versionText, out _))
             {
-                modRef.LatestVersion.Version = ver;
+                modRef.LatestVersion.Version = versionText;
                 return true;
             }
 
@@ -156,7 +147,12 @@ namespace AppCore
 
             if (existingItem != null)
             {
-                if (existingItem.LatestInstalled.VersionDetails.Version >= m.LatestVersion.Version)
+                if (
+                    ModVersionComparer.Compare(
+                        existingItem.LatestInstalled.VersionDetails.Version,
+                        m.LatestVersion.Version
+                    ) >= 0
+                )
                 {
                     throw new DuplicateModException(
                         FormatMessage(
@@ -380,8 +376,10 @@ namespace AppCore
 
             // stop patching if patch is older than already installed version
             if (
-                installedMod.LatestInstalled.VersionDetails.Version
-                >= parsedMod.LatestVersion.Version
+                ModVersionComparer.Compare(
+                    installedMod.LatestInstalled.VersionDetails.Version,
+                    parsedMod.LatestVersion.Version
+                ) >= 0
             )
             {
                 throw new DuplicateModException(

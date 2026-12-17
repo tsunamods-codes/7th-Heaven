@@ -5,11 +5,14 @@
 
 using System;
 using System.Collections.Generic;
+using AppWrapper;
 
 namespace Iros.Workshop
 {
     public class ModVersion
     {
+        private string _version = "0";
+
         public ModVersion()
         {
             // ensure lists are not null on creation
@@ -27,7 +30,15 @@ namespace Iros.Workshop
         public string ExtractSubFolder { get; set; }
         public string ExtractInto { get; set; }
 
-        public decimal Version { get; set; }
+        /// <summary>
+        /// Version as written by the mod, such as 1.10 or 1.9.1. "0" when missing or not a version.
+        /// Compare versions with <see cref="ModVersionComparer"/>.
+        /// </summary>
+        public string Version
+        {
+            get { return _version; }
+            set { _version = ModVersionComparer.Normalize(value); }
+        }
         public DateTime ReleaseDate { get; set; }
         public GameVersions CompatibleGameVersions { get; set; }
 
