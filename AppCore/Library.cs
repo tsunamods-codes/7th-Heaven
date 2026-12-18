@@ -230,6 +230,14 @@ namespace Iros.Workshop
         [System.Xml.Serialization.XmlIgnore]
         private bool? _hasReadMe;
 
+        [System.Xml.Serialization.XmlIgnore]
+        private readonly Dictionary<string, string> _readmePaths = new Dictionary<string, string>(
+            StringComparer.OrdinalIgnoreCase
+        );
+
+        [System.Xml.Serialization.XmlIgnore]
+        private InstalledVersion _readmeVersion;
+
         public Guid ModID { get; set; }
         public Mod CachedDetails { get; set; }
         public string CachePreview { get; set; }
@@ -244,17 +252,60 @@ namespace Iros.Workshop
         [System.Xml.Serialization.XmlIgnore]
         public bool HasReadmeFile
         {
-            get
-            {
-                if (_hasReadMe == null && LatestInstalled != null)
-                    _hasReadMe =
-                        LatestInstalled.HasFile("readme.md")
-                        || LatestInstalled.HasFile("readme.html")
-                        || LatestInstalled.HasFile("readme.txt");
-
-                return _hasReadMe.GetValueOrDefault(false);
-            }
+            get { return _hasReadMe ?? GetReadmePath() != null; }
             set { _hasReadMe = value; }
+        }
+
+        public string GetReadmePath()
+        {
+            InstalledVersion version = LatestInstalled;
+            if (version == null)
+                return null;
+            if (_readmeVersion != version)
+            {
+                _readmePaths.Clear();
+                _readmeVersion = version;
+            }
+
+            string declared = GetModInfo()?.Readme?.Trim();
+            string key = declared ?? "";
+            if (_readmePaths.TryGetValue(key, out string cached))
+                return cached;
+
+            string path = null;
+            if (!string.IsNullOrEmpty(declared))
+            {
+                string extension = Path.GetExtension(declared);
+                bool valid =
+                    !Path.IsPathRooted(declared)
+                    && declared.IndexOfAny(Path.GetInvalidPathChars()) < 0
+                    && !declared.Contains(':')
+                    && !declared.Split('\\', '/').Any(part => part == "..")
+                    && (
+                        extension.Equals(".html", StringComparison.OrdinalIgnoreCase)
+                        || extension.Equals(".md", StringComparison.OrdinalIgnoreCase)
+                        || extension.Equals(".txt", StringComparison.OrdinalIgnoreCase)
+                    );
+                string packagePath = declared.Replace('/', '\\');
+                if (valid && version.HasFile(packagePath))
+                    path = packagePath;
+                else
+                    Sys.Message(
+                        new WMessage(
+                            $"Readme path '{declared}' for mod {ModID} is invalid or the file is missing.",
+                            WMessageLogLevel.LogOnly
+                        )
+                    );
+            }
+            else
+            {
+                path = new[] { "readme.html", "readme.md", "readme.txt" }.FirstOrDefault(
+                    version.HasFile
+                );
+            }
+
+            _readmePaths[key] = path;
+            return path;
         }
 
         [System.Xml.Serialization.XmlIgnore]
@@ -319,7 +370,8 @@ namespace Iros.Workshop
                             info = new ModInfo(file, Sys._context);
                         }
                     }
-                    _infoCache.Add(pathToModFileOrFolder, info);
+                    if (info != null)
+                        _infoCache.Add(pathToModFileOrFolder, info);
                 }
             }
             catch (Exception ex)

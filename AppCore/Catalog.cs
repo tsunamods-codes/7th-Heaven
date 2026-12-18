@@ -7,6 +7,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Xml.Serialization;
+using AppWrapper;
 
 namespace Iros.Workshop
 {
@@ -68,7 +70,16 @@ namespace Iros.Workshop
 
     public class ModRequirement
     {
-        public string Description { get; set; }
+        [XmlElement("Description")]
+        public List<LocalizedText> DescriptionTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Description
+        {
+            get => LocalizedText.Resolve(DescriptionTranslations);
+            set => LocalizedText.SetDefault(DescriptionTranslations, value);
+        }
         public Guid ModID { get; set; }
     }
 

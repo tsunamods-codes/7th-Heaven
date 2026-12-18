@@ -1010,7 +1010,17 @@ namespace AppWrapper
     {
         [XmlAttribute]
         public Guid ModID { get; set; }
-        public string Description { get; set; }
+
+        [XmlElement("Description")]
+        public List<LocalizedText> DescriptionTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Description
+        {
+            get => LocalizedText.Resolve(DescriptionTranslations, "");
+            set => LocalizedText.SetDefault(DescriptionTranslations, value);
+        }
 
         [XmlIgnore]
         public List<decimal> Versions { get; set; }
@@ -1064,7 +1074,21 @@ namespace AppWrapper
         {
             MinVersion = ReadVersionAttribute(n, "MinVersion");
             MaxVersion = ReadVersionAttribute(n, "MaxVersion");
-            Description = n.InnerText;
+            DescriptionTranslations = LocalizedText.Read(n, "Description");
+            string defaultDescription =
+                DescriptionTranslations.Count == 0
+                    ? n.InnerText
+                    : string.Concat(
+                            n.ChildNodes.Cast<XmlNode>()
+                                .Where(child =>
+                                    child.NodeType == XmlNodeType.Text
+                                    || child.NodeType == XmlNodeType.CDATA
+                                )
+                                .Select(child => child.Value)
+                        )
+                        .Trim();
+            if (defaultDescription.Length > 0)
+                LocalizedText.SetDefault(DescriptionTranslations, defaultDescription);
             ModID = Guid.Parse(n.Attributes["ModID"].Value);
             if (n.Attributes["Versions"] != null)
                 Versions = n.Attributes["Versions"]
@@ -1185,8 +1209,9 @@ namespace AppWrapper
             Guid.TryParse(doc.SelectSingleNode("/ModInfo/ID").NodeText(), out Guid parsedId);
             ID = parsedId;
 
-            Name = doc.SelectSingleNode("/ModInfo/Name").NodeText();
-            Author = doc.SelectSingleNode("/ModInfo/Author").NodeText();
+            XmlNode root = doc.SelectSingleNode("/ModInfo");
+            NameTranslations = LocalizedText.Read(root, "Name");
+            AuthorTranslations = LocalizedText.Read(root, "Author");
 
             string versionText = doc.SelectSingleNode("/ModInfo/Version")
                 .NodeText("0.00")
@@ -1203,11 +1228,13 @@ namespace AppWrapper
                 Version = parsedVersion;
             }
 
-            ReleaseNotes = doc.SelectSingleNode("/ModInfo/ReleaseNotes").NodeText();
-            Description = doc.SelectSingleNode("/ModInfo/Description").NodeText();
+            ReleaseNotesTranslations = LocalizedText.Read(root, "ReleaseNotes");
+            DescriptionTranslations = LocalizedText.Read(root, "Description");
             Category = doc.SelectSingleNode("/ModInfo/Category").NodeText();
-            Link = doc.SelectSingleNode("/ModInfo/Link").NodeText();
-            PreviewFile = doc.SelectSingleNode("/ModInfo/PreviewFile").NodeText();
+            LinkTranslations = LocalizedText.Read(root, "Link");
+            DonationLinkTranslations = LocalizedText.Read(root, "DonationLink");
+            PreviewFileTranslations = LocalizedText.Read(root, "PreviewFile");
+            ReadmeTranslations = LocalizedText.Read(root, "Readme");
 
             DateTime.TryParse(
                 doc.SelectSingleNode("/ModInfo/ReleaseDate").NodeText(),
@@ -1335,18 +1362,93 @@ namespace AppWrapper
         }
 
         public Guid ID { get; set; }
-        public string Name { get; set; }
+
+        [XmlElement("Name")]
+        public List<LocalizedText> NameTranslations { get; set; } = new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Name
+        {
+            get => LocalizedText.Resolve(NameTranslations, "");
+            set => LocalizedText.SetDefault(NameTranslations, value);
+        }
         public string Category { get; set; }
 
-        public string Author { get; set; }
+        [XmlElement("Author")]
+        public List<LocalizedText> AuthorTranslations { get; set; } = new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Author
+        {
+            get => LocalizedText.Resolve(AuthorTranslations, "");
+            set => LocalizedText.SetDefault(AuthorTranslations, value);
+        }
         public decimal Version { get; set; }
-        public string Description { get; set; }
-        public string ReleaseNotes { get; set; }
+
+        [XmlElement("Description")]
+        public List<LocalizedText> DescriptionTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Description
+        {
+            get => LocalizedText.Resolve(DescriptionTranslations, "");
+            set => LocalizedText.SetDefault(DescriptionTranslations, value);
+        }
+
+        [XmlElement("ReleaseNotes")]
+        public List<LocalizedText> ReleaseNotesTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string ReleaseNotes
+        {
+            get => LocalizedText.Resolve(ReleaseNotesTranslations, "");
+            set => LocalizedText.SetDefault(ReleaseNotesTranslations, value);
+        }
         public DateTime ReleaseDate { get; set; }
 
-        public string Link { get; set; }
-        public string DonationLink { get; set; }
-        public string PreviewFile { get; set; }
+        [XmlElement("Link")]
+        public List<LocalizedText> LinkTranslations { get; set; } = new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Link
+        {
+            get => LocalizedText.Resolve(LinkTranslations, "");
+            set => LocalizedText.SetDefault(LinkTranslations, value);
+        }
+
+        [XmlElement("DonationLink")]
+        public List<LocalizedText> DonationLinkTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string DonationLink
+        {
+            get => LocalizedText.Resolve(DonationLinkTranslations, "");
+            set => LocalizedText.SetDefault(DonationLinkTranslations, value);
+        }
+
+        [XmlElement("PreviewFile")]
+        public List<LocalizedText> PreviewFileTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string PreviewFile
+        {
+            get => LocalizedText.Resolve(PreviewFileTranslations, "");
+            set => LocalizedText.SetDefault(PreviewFileTranslations, value);
+        }
+
+        [XmlElement("Readme")]
+        public List<LocalizedText> ReadmeTranslations { get; set; } = new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Readme
+        {
+            get => LocalizedText.Resolve(ReadmeTranslations);
+            set => LocalizedText.SetDefault(ReadmeTranslations, value);
+        }
 
         [XmlElement(ElementName = "ModFolder")]
         public List<ModFolder> ModFolders { get; private set; }
@@ -1442,23 +1544,64 @@ namespace AppWrapper
         [XmlAttribute]
         public int Value { get; set; }
 
-        [XmlAttribute]
-        public string Name { get; set; }
+        [XmlAttribute("Name")]
+        public string DefaultName { get; set; }
 
-        [XmlAttribute]
-        public string PreviewFile { get; set; }
+        [XmlElement("Name")]
+        public List<LocalizedText> NameTranslations { get; set; } = new List<LocalizedText>();
 
-        [XmlAttribute]
-        public string PreviewAudio { get; set; }
+        [XmlIgnore]
+        public string Name
+        {
+            get => LocalizedText.ResolveWithDefault(NameTranslations, DefaultName);
+            set => DefaultName = value;
+        }
+
+        [XmlAttribute("PreviewFile")]
+        public string DefaultPreviewFile { get; set; }
+
+        [XmlElement("PreviewFile")]
+        public List<LocalizedText> PreviewFileTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string PreviewFile
+        {
+            get =>
+                LocalizedText
+                    .ResolveWithDefault(PreviewFileTranslations, DefaultPreviewFile)
+                    .Replace('/', '\\');
+            set => DefaultPreviewFile = value;
+        }
+
+        [XmlAttribute("PreviewAudio")]
+        public string DefaultPreviewAudio { get; set; }
+
+        [XmlElement("PreviewAudio")]
+        public List<LocalizedText> PreviewAudioTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string PreviewAudio
+        {
+            get =>
+                LocalizedText
+                    .ResolveWithDefault(PreviewAudioTranslations, DefaultPreviewAudio)
+                    .Replace('/', '\\');
+            set => DefaultPreviewAudio = value;
+        }
 
         public OptionValue() { }
 
         public OptionValue(XmlNode source)
         {
             Value = int.Parse(source.Attributes["Value"].NodeText());
-            Name = source.Attributes["Name"].NodeText();
-            PreviewFile = source.Attributes["PreviewFile"].NodeText();
-            PreviewAudio = source.Attributes["PreviewAudio"].NodeText();
+            DefaultName = source.Attributes["Name"]?.Value;
+            NameTranslations = LocalizedText.Read(source, "Name");
+            DefaultPreviewFile = source.Attributes["PreviewFile"]?.Value;
+            PreviewFileTranslations = LocalizedText.Read(source, "PreviewFile");
+            DefaultPreviewAudio = source.Attributes["PreviewAudio"]?.Value;
+            PreviewAudioTranslations = LocalizedText.Read(source, "PreviewAudio");
         }
 
         public override string ToString()
@@ -1474,9 +1617,28 @@ namespace AppWrapper
         [XmlElement(ElementName = "Option")]
         public List<OptionValue> Values { get; set; }
         public int Default { get; set; }
-        public string Name { get; set; }
+
+        [XmlElement("Name")]
+        public List<LocalizedText> NameTranslations { get; set; } = new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Name
+        {
+            get => LocalizedText.Resolve(NameTranslations, "");
+            set => LocalizedText.SetDefault(NameTranslations, value);
+        }
         public string ID { get; set; }
-        public string Description { get; set; }
+
+        [XmlElement("Description")]
+        public List<LocalizedText> DescriptionTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Description
+        {
+            get => LocalizedText.Resolve(DescriptionTranslations, "");
+            set => LocalizedText.SetDefault(DescriptionTranslations, value);
+        }
 
         public ConfigOption() { }
 
@@ -1485,9 +1647,9 @@ namespace AppWrapper
             Type = (OptionType)
                 Enum.Parse(typeof(OptionType), source.SelectSingleNode("Type").NodeText());
             Default = int.Parse(source.SelectSingleNode("Default").NodeText());
-            Name = source.SelectSingleNode("Name").NodeText();
+            NameTranslations = LocalizedText.Read(source, "Name");
             ID = source.SelectSingleNode("ID").NodeText();
-            Description = source.SelectSingleNode("Description").NodeText();
+            DescriptionTranslations = LocalizedText.Read(source, "Description");
             Values = source
                 .SelectNodes("Option")
                 .Cast<XmlNode>()

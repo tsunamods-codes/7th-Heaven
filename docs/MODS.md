@@ -129,6 +129,7 @@ The root element must be `<ModInfo>`. The entries below are read directly from t
 | `Link` | Mod information or project URL. |
 | `DonationLink` | Optional donation URL. |
 | `PreviewFile` | Optional path to an image in the package. The importer uses it as the mod preview. |
+| `Readme` | Optional path to a package readme file. See [Translating Mod Text](#translating-mod-text). |
 | `GameLanguage` | Languages this mod supports. See [Game Language](#game-language). |
 | `ConfigOption` | User-configurable option. See [Configuration Options](#configuration-options). |
 | `ModFolder` | Adds a package subfolder to runtime overrides, optionally gated by a setting. |
@@ -141,6 +142,66 @@ The root element must be `<ModInfo>`. The entries below are read directly from t
 | `Variable` | Advanced runtime variable declaration. Names must not collide with another active mod's declared variable. |
 
 Unknown or missing optional root entries are generally ignored. `ID`, `Name`, and `Version` should always be supplied; a missing or invalid ID may be generated during import, but that is not suitable for stable catalog updates.
+
+## Translating Mod Text
+
+Translations follow the selected **7th Heaven application language**, independently of the game's language. Repeat `Name`, `Author`, `Description`, `ReleaseNotes`, `Link`, `DonationLink`, `PreviewFile`, and `Readme` at the root, and `Name` and `Description` inside each `<ConfigOption>`. Add a `lang` attribute to each translated element. Group text by language within the same parent:
+
+```xml
+<ModInfo>
+  <ID>8db9ba1a-99ec-4d07-9341-8f87e4ab07e7</ID>
+  <Version>1.0</Version>
+  <!-- Default language -->
+  <Name>Example Mod</Name>
+  <Author>Example Team</Author>
+  <Description>An example mod.</Description>
+  <ReleaseNotes>Initial release.</ReleaseNotes>
+  <Link>https://example.com/en/mod</Link>
+  <DonationLink>https://example.com/en/support</DonationLink>
+  <PreviewFile>preview.png</PreviewFile>
+  <Readme>readme.txt</Readme>
+  <!-- Italian -->
+  <Name lang="it">Mod di esempio</Name>
+  <Author lang="it">Gruppo di esempio</Author>
+  <Description lang="it">Un esempio.</Description>
+  <ReleaseNotes lang="it">Prima versione.</ReleaseNotes>
+  <Link lang="it">https://example.com/it/mod</Link>
+  <DonationLink lang="it">https://example.com/it/support</DonationLink>
+  <PreviewFile lang="it">preview-it.png</PreviewFile>
+  <Readme lang="it">docs\readme-it.txt</Readme>
+
+  <ConfigOption>
+    <ID>Quality</ID>
+    <Type>List</Type>
+    <Default>1</Default>
+    <!-- Default language -->
+    <Name>Quality</Name>
+    <Description>Choose quality.</Description>
+    <!-- Italian -->
+    <Name lang="it">Qualita</Name>
+    <Description lang="it">Scegli la qualita.</Description>
+    <Option Value="1" Name="High" PreviewFile="high.png" PreviewAudio="high.ogg">
+      <Name lang="it">Alta</Name>
+      <PreviewFile lang="it">high-it.png</PreviewFile>
+      <PreviewAudio lang="it">high-it.ogg</PreviewAudio>
+    </Option>
+  </ConfigOption>
+</ModInfo>
+```
+
+For list choices, keep the existing `Name`, `PreviewFile`, and `PreviewAudio` attributes as defaults and put translated elements inside the same `<Option>`. Preview and readme paths are relative to the mod root, and the files must be included in the package. Readmes must be `.html`, `.md`, or `.txt`; when no matching or default `<Readme>` is declared, 7th Heaven looks for `readme.html`, `readme.md`, then `readme.txt` at the root. A declared missing or invalid file is reported in the application log.
+
+Compatibility `<Require>` and `<Forbid>` messages can likewise retain their default text and contain translated `<Description lang="...">` children:
+
+```xml
+<Require ModID="11111111-2222-3333-4444-555555555555">Requires another mod.
+  <Description lang="it">Richiede un'altra mod.</Description>
+</Require>
+```
+
+Each field selects the matching language, then the untagged value, then `lang="en"`. Supply an untagged or English fallback. The supported application language codes are `en`, `fr`, `de`, `es`, `gr` (or `el`), `it`, `ja`, `zh`, and `pt-BR` (or `br`); matching is case-insensitive and regional variants such as `it-IT` match their base language. IDs, option values, categories, runtime paths, and `<GameLanguage>` are not translated.
+
+Translate the corresponding catalog metadata separately; see [Translating Display Text](CATALOG.md#translating-display-text). On import, manifest text takes precedence; missing translations can use the catalog's values.
 
 ## Game Language
 

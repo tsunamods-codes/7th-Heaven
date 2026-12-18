@@ -5,6 +5,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Xml.Serialization;
+using AppWrapper;
 
 namespace Iros.Workshop
 {
@@ -31,7 +33,26 @@ namespace Iros.Workshop
         public DateTime ReleaseDate { get; set; }
         public GameVersions CompatibleGameVersions { get; set; }
 
-        public string PreviewImage { get; set; }
-        public string ReleaseNotes { get; set; }
+        [XmlElement("PreviewImage")]
+        public List<LocalizedText> PreviewImageTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string PreviewImage
+        {
+            get => LocalizedText.Resolve(PreviewImageTranslations);
+            set => LocalizedText.SetDefault(PreviewImageTranslations, value);
+        }
+
+        [XmlElement("ReleaseNotes")]
+        public List<LocalizedText> ReleaseNotesTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string ReleaseNotes
+        {
+            get => LocalizedText.Resolve(ReleaseNotesTranslations);
+            set => LocalizedText.SetDefault(ReleaseNotesTranslations, value);
+        }
     }
 }

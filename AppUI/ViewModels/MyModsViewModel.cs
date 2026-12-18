@@ -151,6 +151,79 @@ namespace AppUI.ViewModels
             _previousReloadOptions = new ReloadListOption();
         }
 
+        private readonly HashSet<InstalledItem> _localizedDetailsLoaded =
+            new HashSet<InstalledItem>();
+
+        private void LoadLocalizedDetails(InstalledItem item)
+        {
+            if (_localizedDetailsLoaded.Contains(item))
+                return;
+
+            var info = item.GetModInfo();
+            if (info == null)
+                return;
+            _localizedDetailsLoaded.Add(item);
+
+            var details = item.CachedDetails;
+            if (info.NameTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.NameTranslations = AppWrapper.LocalizedText.Merge(
+                    details.NameTranslations,
+                    info.NameTranslations
+                );
+            if (info.AuthorTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.AuthorTranslations = AppWrapper.LocalizedText.Merge(
+                    details.AuthorTranslations,
+                    info.AuthorTranslations
+                );
+            if (info.LinkTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.LinkTranslations = AppWrapper.LocalizedText.Merge(
+                    details.LinkTranslations,
+                    info.LinkTranslations
+                );
+            if (info.DonationLinkTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.DonationLinkTranslations = AppWrapper.LocalizedText.Merge(
+                    details.DonationLinkTranslations,
+                    info.DonationLinkTranslations
+                );
+            if (info.DescriptionTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+            {
+                details.DescriptionTranslations = AppWrapper.LocalizedText.Merge(
+                    details.DescriptionTranslations,
+                    info.DescriptionTranslations
+                );
+                if (AppWrapper.LocalizedText.HasDefault(info.DescriptionTranslations))
+                    details.IsDefaultDescription = false;
+            }
+            if (info.ReleaseNotesTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+                details.LatestVersion.ReleaseNotesTranslations = AppWrapper.LocalizedText.Merge(
+                    details.LatestVersion.ReleaseNotesTranslations,
+                    info.ReleaseNotesTranslations
+                );
+            if (info.PreviewFileTranslations.Any(t => !string.IsNullOrWhiteSpace(t.Language)))
+            {
+                var previews = ModImporter.CachePreviewFiles(
+                    details.ID,
+                    info.PreviewFileTranslations,
+                    path =>
+                    {
+                        path = path.Replace('/', '\\');
+                        if (!item.LatestInstalled.HasFile(path))
+                            return null;
+                        using (Stream stream = item.LatestInstalled.GetData(path))
+                        using (var buffer = new MemoryStream())
+                        {
+                            stream.CopyTo(buffer);
+                            return buffer.ToArray();
+                        }
+                    }
+                );
+                details.LatestVersion.PreviewImageTranslations = AppWrapper.LocalizedText.Merge(
+                    details.LatestVersion.PreviewImageTranslations,
+                    previews
+                );
+            }
+        }
+
         /// <summary>
         /// Invokes the <see cref="SelectedModChanged"/> Event if not null.
         /// </summary>
@@ -241,6 +314,9 @@ namespace AppUI.ViewModels
                 RaiseSelectedModChanged(this, null); // raise selected change event so mod preview info panel is cleared
                 return;
             }
+
+            foreach (InstalledItem item in Sys.Library.Items)
+                LoadLocalizedDetails(item);
 
             categories = _previousReloadOptions.SetOrGetPreviousCategories(categories);
             searchText = _previousReloadOptions.SetOrGetPreviousSearchText(searchText);

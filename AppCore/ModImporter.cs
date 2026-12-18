@@ -633,36 +633,32 @@ namespace AppCore
                     parsedMod.ID = ParseModGuidFromFileOrFolderName(sourceFileOrFolder);
                 }
 
-                parsedMod.Name = doc.SelectSingleNode("/ModInfo/Name").NodeTextS();
-                if (string.IsNullOrWhiteSpace(parsedMod.Name))
-                {
-                    parsedMod.Name = defaultModIfMissing.Name;
-                }
+                XmlNode modRoot = doc.SelectSingleNode("/ModInfo");
+                parsedMod.NameTranslations = LocalizedText.Merge(
+                    defaultModIfMissing.NameTranslations,
+                    LocalizedText.Read(modRoot, "Name")
+                );
+                parsedMod.AuthorTranslations = LocalizedText.Merge(
+                    defaultModIfMissing.AuthorTranslations,
+                    LocalizedText.Read(modRoot, "Author")
+                );
 
-                parsedMod.Author = doc.SelectSingleNode("/ModInfo/Author").NodeTextS();
-                if (string.IsNullOrWhiteSpace(parsedMod.Author))
-                {
-                    parsedMod.Author = defaultModIfMissing.Author;
-                }
+                parsedMod.LinkTranslations = LocalizedText.Merge(
+                    defaultModIfMissing.LinkTranslations,
+                    LocalizedText.Read(modRoot, "Link")
+                );
+                parsedMod.DonationLinkTranslations = LocalizedText.Merge(
+                    defaultModIfMissing.DonationLinkTranslations,
+                    LocalizedText.Read(modRoot, "DonationLink")
+                );
 
-                parsedMod.Link = doc.SelectSingleNode("/ModInfo/Link").NodeTextS();
-                if (string.IsNullOrWhiteSpace(parsedMod.Link))
-                {
-                    parsedMod.Link = defaultModIfMissing.Link;
-                }
-
-                parsedMod.DonationLink = doc.SelectSingleNode("/ModInfo/DonationLink").NodeTextS();
-                if (string.IsNullOrWhiteSpace(parsedMod.DonationLink))
-                {
-                    parsedMod.DonationLink = defaultModIfMissing.DonationLink;
-                }
-
-                parsedMod.Description = doc.SelectSingleNode("/ModInfo/Description").NodeTextS();
-                if (string.IsNullOrWhiteSpace(parsedMod.Description))
-                {
-                    parsedMod.Description = defaultModIfMissing.Description;
-                    parsedMod.IsDefaultDescription = defaultModIfMissing.IsDefaultDescription;
-                }
+                var descriptions = LocalizedText.Read(modRoot, "Description");
+                parsedMod.DescriptionTranslations = LocalizedText.Merge(
+                    defaultModIfMissing.DescriptionTranslations,
+                    descriptions
+                );
+                if (LocalizedText.HasDefault(descriptions))
+                    parsedMod.IsDefaultDescription = false;
 
                 parsedMod.Category = doc.SelectSingleNode("/ModInfo/Category").NodeTextS();
                 if (string.IsNullOrWhiteSpace(parsedMod.Category))
@@ -670,14 +666,10 @@ namespace AppCore
                     parsedMod.Category = defaultModIfMissing.Category;
                 }
 
-                parsedMod.LatestVersion.ReleaseNotes = doc.SelectSingleNode("/ModInfo/ReleaseNotes")
-                    .NodeTextS();
-                if (string.IsNullOrWhiteSpace(parsedMod.LatestVersion.ReleaseNotes))
-                {
-                    parsedMod.LatestVersion.ReleaseNotes = defaultModIfMissing
-                        .LatestVersion
-                        .ReleaseNotes;
-                }
+                parsedMod.LatestVersion.ReleaseNotesTranslations = LocalizedText.Merge(
+                    defaultModIfMissing.LatestVersion.ReleaseNotesTranslations,
+                    LocalizedText.Read(modRoot, "ReleaseNotes")
+                );
 
                 if (
                     DateTime.TryParse(
@@ -701,30 +693,24 @@ namespace AppCore
                     parsedMod.LatestVersion.Version = defaultModIfMissing.LatestVersion.Version;
                 }
 
-                var pv = doc.SelectSingleNode("/ModInfo/PreviewFile");
-                if (pv != null)
-                {
-                    // add the preview file to image cache and set the url prefixed with iros://Preview/Auto since it came from auto-import
-                    byte[] data = null;
-
-                    if (isIroFile)
+                var previews = CachePreviewFiles(
+                    parsedMod.ID,
+                    LocalizedText.Read(modRoot, "PreviewFile"),
+                    path =>
                     {
-                        data = arc.HasFile(pv.InnerText) ? arc.GetBytes(pv.InnerText) : null;
+                        if (isIroFile)
+                        {
+                            string archivePath = path.Replace('/', '\\');
+                            return arc.HasFile(archivePath) ? arc.GetBytes(archivePath) : null;
+                        }
+                        string file = Path.Combine(sourceFileOrFolder, path);
+                        return File.Exists(file) ? File.ReadAllBytes(file) : null;
                     }
-                    else
-                    {
-                        string file = Path.Combine(sourceFileOrFolder, pv.InnerText);
-                        data = File.Exists(file) ? File.ReadAllBytes(file) : null;
-                    }
-
-                    if (data != null)
-                    {
-                        string url =
-                            $"iros://Preview/Auto/{parsedMod.ID}_{pv.InnerText.Replace('\\', '_')}";
-                        parsedMod.LatestVersion.PreviewImage = url;
-                        Sys.ImageCache.InsertManual(url, data);
-                    }
-                }
+                );
+                parsedMod.LatestVersion.PreviewImageTranslations = LocalizedText.Merge(
+                    defaultModIfMissing.LatestVersion.PreviewImageTranslations,
+                    previews
+                );
             }
 
             if (arc != null)
@@ -733,6 +719,34 @@ namespace AppCore
             }
 
             return parsedMod;
+        }
+
+        public static List<LocalizedText> CachePreviewFiles(
+            Guid modId,
+            IEnumerable<LocalizedText> previews,
+            Func<string, byte[]> readFile
+        )
+        {
+            var result = new List<LocalizedText>();
+            foreach (var preview in previews.Where(p => !string.IsNullOrWhiteSpace(p.Text)))
+            {
+                byte[] data = readFile(preview.Text);
+                if (data == null)
+                {
+                    Sys.Message(
+                        new WMessage(
+                            $"Preview file '{preview.Text}' was not found for mod {modId}.",
+                            WMessageLogLevel.LogOnly
+                        )
+                    );
+                    continue;
+                }
+
+                string url = $"iros://Preview/Auto/{modId}_{Uri.EscapeDataString(preview.Text)}";
+                Sys.ImageCache.InsertManual(url, data);
+                result.Add(new LocalizedText { Language = preview.Language, Text = url });
+            }
+            return result;
         }
 
         private byte[] GetImageDataFromIrosArc(IrosArc arc, string innerText)

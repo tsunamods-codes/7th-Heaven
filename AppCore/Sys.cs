@@ -422,6 +422,7 @@ namespace Iros.Workshop
 
         static Sys()
         {
+            AppWrapper.LocalizedText.LanguageProvider = () => Settings?.AppLanguage;
             _7HExe = System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName;
             _7HFolder = Path.GetDirectoryName(_7HExe);
 

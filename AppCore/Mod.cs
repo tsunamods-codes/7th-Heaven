@@ -6,7 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml.Serialization;
 using AppCore;
+using AppWrapper;
 
 namespace Iros.Workshop
 {
@@ -31,21 +33,61 @@ namespace Iros.Workshop
         }
 
         public Guid ID { get; set; }
-        public string Author { get; set; }
-        public string Link { get; set; }
-        public string DonationLink { get; set; }
+
+        [XmlElement("Author")]
+        public List<LocalizedText> AuthorTranslations { get; set; } = new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Author
+        {
+            get => LocalizedText.Resolve(AuthorTranslations);
+            set => LocalizedText.SetDefault(AuthorTranslations, value);
+        }
+
+        [XmlElement("Link")]
+        public List<LocalizedText> LinkTranslations { get; set; } = new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string Link
+        {
+            get => LocalizedText.Resolve(LinkTranslations);
+            set => LocalizedText.SetDefault(LinkTranslations, value);
+        }
+
+        [XmlElement("DonationLink")]
+        public List<LocalizedText> DonationLinkTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
+        public string DonationLink
+        {
+            get => LocalizedText.Resolve(DonationLinkTranslations);
+            set => LocalizedText.SetDefault(DonationLinkTranslations, value);
+        }
         public ModVersion LatestVersion { get; set; }
         public decimal MetaVersion { get; set; }
 
-        public string Name { get; set; }
+        [XmlElement("Name")]
+        public List<LocalizedText> NameTranslations { get; set; } = new List<LocalizedText>();
 
-        private string _description;
+        [XmlIgnore]
+        public string Name
+        {
+            get => LocalizedText.Resolve(NameTranslations);
+            set => LocalizedText.SetDefault(NameTranslations, value);
+        }
+
+        [XmlElement("Description")]
+        public List<LocalizedText> DescriptionTranslations { get; set; } =
+            new List<LocalizedText>();
+
+        [XmlIgnore]
         public string Description
         {
-            get => _description;
+            get => LocalizedText.Resolve(DescriptionTranslations);
             set
             {
-                _description = value;
+                LocalizedText.SetDefault(DescriptionTranslations, value);
                 IsDefaultDescription = false;
             }
         }
@@ -167,16 +209,16 @@ namespace Iros.Workshop
         {
             return new Mod()
             {
-                Author = modToCopy.Author,
-                Description = modToCopy.Description,
+                AuthorTranslations = LocalizedText.Copy(modToCopy.AuthorTranslations),
+                DescriptionTranslations = LocalizedText.Copy(modToCopy.DescriptionTranslations),
                 IsDefaultDescription = modToCopy.IsDefaultDescription,
                 Category = modToCopy.Category,
                 ID = modToCopy.ID,
-                Link = modToCopy.Link,
-                DonationLink = modToCopy.DonationLink,
+                LinkTranslations = LocalizedText.Copy(modToCopy.LinkTranslations),
+                DonationLinkTranslations = LocalizedText.Copy(modToCopy.DonationLinkTranslations),
                 Tags = modToCopy.Tags?.ToList(),
                 GameLanguageEntries = modToCopy.GameLanguageEntries?.ToList(),
-                Name = modToCopy.Name,
+                NameTranslations = LocalizedText.Copy(modToCopy.NameTranslations),
                 ContainsMovies = modToCopy.ContainsMovies,
                 ContainsMusic = modToCopy.ContainsMusic,
                 MetaVersion = modToCopy.MetaVersion,
@@ -188,9 +230,13 @@ namespace Iros.Workshop
                 {
                     CompatibleGameVersions = modToCopy.LatestVersion.CompatibleGameVersions,
                     Links = modToCopy.LatestVersion.Links?.ToList(),
-                    PreviewImage = modToCopy.LatestVersion.PreviewImage,
+                    PreviewImageTranslations = LocalizedText.Copy(
+                        modToCopy.LatestVersion.PreviewImageTranslations
+                    ),
                     ReleaseDate = modToCopy.LatestVersion.ReleaseDate,
-                    ReleaseNotes = modToCopy.LatestVersion.ReleaseNotes,
+                    ReleaseNotesTranslations = LocalizedText.Copy(
+                        modToCopy.LatestVersion.ReleaseNotesTranslations
+                    ),
                     Version = modToCopy.LatestVersion.Version,
                     DownloadSize = modToCopy.LatestVersion.DownloadSize,
                     ExtractInto = modToCopy.LatestVersion.ExtractInto,

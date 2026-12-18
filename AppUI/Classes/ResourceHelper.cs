@@ -8,13 +8,19 @@ namespace AppUI.Classes
 {
     public static class ResourceHelper
     {
-        public static string ModDescription(Iros.Workshop.Mod mod, bool includeLegacyDefault = false)
+        public static string ModDescription(
+            Iros.Workshop.Mod mod,
+            bool includeLegacyDefault = false
+        )
         {
-            return mod.IsDefaultDescription
-                || (
-                    includeLegacyDefault
-                    && string.Equals(mod.Description, ModImporter.DefaultDescription, StringComparison.Ordinal)
+            return (
+                (mod.IsDefaultDescription || includeLegacyDefault)
+                && string.Equals(
+                    mod.Description,
+                    ModImporter.DefaultDescription,
+                    StringComparison.Ordinal
                 )
+            )
                 ? Get(StringKey.ImportedModDescription)
                 : mod.Description;
         }
