@@ -24,14 +24,7 @@ namespace AppUI.UserControls
         public MyModsViewModel ViewModel { get; set; }
         public bool IsDragging { get; private set; }
 
-        Dictionary<string, double> MinColumnWidths = new Dictionary<string, double>()
-        {
-            { "Name", 100 },
-            { "Author", 60 },
-            { "Category", 140 },
-            { "Active", 80 },
-            { "Miscellaneous", 300 },
-        };
+        private readonly GridViewColumnAutoSizer _columnAutoSizer;
 
         Dictionary<string, string> ColumnTranslations
         {
@@ -51,6 +44,17 @@ namespace AppUI.UserControls
         public MyModsUserControl()
         {
             InitializeComponent();
+            _columnAutoSizer = new GridViewColumnAutoSizer(
+                lstMods,
+                colName,
+                colAuthor,
+                nameof(InstalledModViewModel.Name),
+                nameof(InstalledModViewModel.Author),
+                nameof(InstalledModViewModel.Category),
+                nameof(InstalledModViewModel.CategoryList),
+                nameof(InstalledModViewModel.HasOptions),
+                nameof(InstalledModViewModel.IsUpdateAvailable)
+            );
         }
 
         public void SetDataContext(MyModsViewModel viewModel)
@@ -297,58 +301,9 @@ namespace AppUI.UserControls
             }
         }
 
-        internal void RecalculateColumnWidths(double listWidth)
-        {
-            var currentColumnSettings = GetColumnSettings();
-
-            double staticColumnWidth = currentColumnSettings
-                .Where(c => !c.AutoResize)
-                .Sum(s => s.Width); // sum of columns with static widths
-            double padding = 8;
-
-            if (listWidth == 0)
-            {
-                return; // ActualWidth could be zero if list has not been rendered yet
-            }
-
-            // account for the scroll bar being visible and add extra padding
-            ScrollViewer sv = FindVisualChild<ScrollViewer>(lstMods);
-            Visibility? scrollVis = sv?.ComputedVerticalScrollBarVisibility;
-
-            if (scrollVis.GetValueOrDefault(Visibility.Collapsed) == Visibility.Visible)
-            {
-                padding = 26;
-            }
-
-            double remainingWidth = listWidth - staticColumnWidth - padding;
-
-            double nameWidth = (0.66) * remainingWidth; // Name takes 66% of remaining width
-            double authorWidth = (0.33) * remainingWidth; // Author takes up 33% of remaining width
-
-            double minNameWidth = 100; // don't resize columns less than the minimums
-            double minAuthorWidth = 60;
-
-            try
-            {
-                if (nameWidth < listWidth && nameWidth > minNameWidth)
-                {
-                    colName.Width = nameWidth;
-                }
-
-                if (authorWidth < listWidth && authorWidth > minAuthorWidth)
-                {
-                    colAuthor.Width = authorWidth;
-                }
-            }
-            catch (System.Exception e)
-            {
-                Logger.Warn(e, "failed to resize columns");
-            }
-        }
-
         internal void RecalculateColumnWidths()
         {
-            RecalculateColumnWidths(lstMods.ActualWidth);
+            _columnAutoSizer.RequestResize();
         }
 
         internal List<ColumnInfo> GetColumnSettings()
@@ -374,16 +329,12 @@ namespace AppUI.UserControls
                 return null; // exit out if can not translate columns correctly (happens if not initialized in Visual Tree yet and switch languages)
             }
 
-            List<string> columnsThatAutoResize = new List<string>() { "Name", "Author" };
-
             return columns
                 .Select(c => new ColumnInfo()
                 {
                     Name = ColumnTranslations[(c.Header as GridViewColumnHeader).Content as string],
                     Width = c.ActualWidth,
-                    AutoResize = columnsThatAutoResize.Contains(
-                        ColumnTranslations[((c.Header as GridViewColumnHeader).Content as string)]
-                    ),
+                    AutoResize = true,
                 })
                 .ToList();
         }
@@ -579,41 +530,6 @@ namespace AppUI.UserControls
                 return parent;
 
             return FindVisualParent<T>(parentObject);
-        }
-
-        private childItem FindVisualChild<childItem>(DependencyObject obj)
-            where childItem : DependencyObject
-        {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(obj); i++)
-            {
-                DependencyObject child = VisualTreeHelper.GetChild(obj, i);
-                if (child != null && child is childItem)
-                    return (childItem)child;
-                else
-                {
-                    childItem childOfChild = FindVisualChild<childItem>(child);
-                    if (childOfChild != null)
-                        return childOfChild;
-                }
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// Ensure column is not resized to less than the defined minimum width.
-        /// Sets width to minimum width if less than minimum.
-        /// </summary>
-        private void GridViewColumnHeader_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            string columnName = (e.OriginalSource as GridViewColumnHeader).Content as string;
-
-            if (e.NewSize.Width < MinColumnWidths[ColumnTranslations[columnName]])
-            {
-                e.Handled = true;
-                ((GridViewColumnHeader)sender).Column.Width = MinColumnWidths[
-                    ColumnTranslations[columnName]
-                ];
-            }
         }
 
         private void btnResetColumns_Click(object sender, RoutedEventArgs e)

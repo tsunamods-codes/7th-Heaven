@@ -378,12 +378,12 @@ namespace AppUI
             if (tabCtrlMain.SelectedIndex == 0 && _currentTabIndex != tabSelectedIndex)
             {
                 _currentTabIndex = tabSelectedIndex;
-                ctrlMyMods.RecalculateColumnWidths(ctrlCatalog.lstCatalogMods.ActualWidth);
+                ctrlMyMods.RecalculateColumnWidths();
             }
             else if (_currentTabIndex != tabSelectedIndex)
             {
                 _currentTabIndex = tabSelectedIndex;
-                ctrlCatalog.RecalculateColumnWidths(ctrlMyMods.lstMods.ActualWidth);
+                ctrlCatalog.RecalculateColumnWidths();
                 ctrlCatalog.RecalculateDownloadColumnWidths(ctrlMyMods.lstMods.ActualWidth);
             }
         }

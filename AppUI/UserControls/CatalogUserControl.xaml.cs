@@ -24,15 +24,7 @@ namespace AppUI.UserControls
         GridViewColumnHeader _lastHeaderClicked = null;
         ListSortDirection _lastDirection = ListSortDirection.Ascending;
 
-        Dictionary<string, double> MinColumnWidths = new Dictionary<string, double>()
-        {
-            { "Name", 100 },
-            { "Author", 60 },
-            { "Released", 90 },
-            { "Category", 100 },
-            { "Size", 70 },
-            { "Inst.", 30 },
-        };
+        private readonly GridViewColumnAutoSizer _columnAutoSizer;
 
         Dictionary<string, string> ColumnTranslations
         {
@@ -53,6 +45,17 @@ namespace AppUI.UserControls
         public CatalogUserControl()
         {
             InitializeComponent();
+            _columnAutoSizer = new GridViewColumnAutoSizer(
+                lstCatalogMods,
+                colName,
+                colAuthor,
+                nameof(CatalogModItemViewModel.Name),
+                nameof(CatalogModItemViewModel.Author),
+                nameof(CatalogModItemViewModel.ReleaseDate),
+                nameof(CatalogModItemViewModel.Category),
+                nameof(CatalogModItemViewModel.DownloadSize),
+                nameof(CatalogModItemViewModel.IsInstalled)
+            );
         }
 
         public void SetDataContext(CatalogViewModel viewModel)
@@ -152,63 +155,9 @@ namespace AppUI.UserControls
             }
         }
 
-        internal void RecalculateColumnWidths(double listWidth)
-        {
-            var currentColumnSettings = GetColumnSettings();
-
-            if (currentColumnSettings == null)
-            {
-                return; // can not determine current column widths so return (translation problem?)
-            }
-
-            double staticColumnWidth = currentColumnSettings
-                .Where(c => !c.AutoResize)
-                .Sum(s => s.Width); // sum of columns with static widths
-            double padding = 8;
-
-            if (listWidth == 0)
-            {
-                return; // ActualWidth could be zero if list has not been rendered yet
-            }
-
-            // account for the scroll bar being visible and add extra padding
-            ScrollViewer sv = FindVisualChild<ScrollViewer>(lstCatalogMods);
-            Visibility? scrollVis = sv?.ComputedVerticalScrollBarVisibility;
-
-            if (scrollVis.GetValueOrDefault() == Visibility.Visible)
-            {
-                padding = 26;
-            }
-
-            double remainingWidth = listWidth - staticColumnWidth - padding;
-
-            double nameWidth = (0.66) * remainingWidth; // Name takes 66% of remaining width
-            double authorWidth = (0.33) * remainingWidth; // Author takes up 33% of remaining width
-
-            double minNameWidth = 100; // don't resize columns less than the minimums
-            double minAuthorWidth = 60;
-
-            try
-            {
-                if (nameWidth < listWidth && nameWidth > minNameWidth)
-                {
-                    colName.Width = nameWidth;
-                }
-
-                if (authorWidth < listWidth && authorWidth > minAuthorWidth)
-                {
-                    colAuthor.Width = authorWidth;
-                }
-            }
-            catch (Exception e)
-            {
-                Logger.Warn(e, "failed to resize columns");
-            }
-        }
-
         internal void RecalculateColumnWidths()
         {
-            RecalculateColumnWidths(lstCatalogMods.ActualWidth);
+            _columnAutoSizer.RequestResize();
             RecalculateDownloadColumnWidths(lstCatalogMods.ActualWidth);
         }
 
@@ -337,35 +286,14 @@ namespace AppUI.UserControls
                 return null; // exit out if can not translate columns correctly (happens if not initialized in Visual Tree yet and switch languages)
             }
 
-            List<string> columnsThatAutoResize = new List<string>() { "Name", "Author" };
-
             return columns
                 .Select(c => new ColumnInfo()
                 {
                     Name = ColumnTranslations[(c.Header as GridViewColumnHeader).Content as string],
                     Width = c.ActualWidth,
-                    AutoResize = columnsThatAutoResize.Contains(
-                        ColumnTranslations[((c.Header as GridViewColumnHeader).Content as string)]
-                    ),
+                    AutoResize = true,
                 })
                 .ToList();
-        }
-
-        /// <summary>
-        /// Ensure column is not resized to less than the defined minimum width.
-        /// Sets width to minimum width if less than minimum.
-        /// </summary>
-        private void GridViewColumnHeader_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            string columnName = (e.OriginalSource as GridViewColumnHeader).Content as string;
-
-            if (e.NewSize.Width < MinColumnWidths[ColumnTranslations[columnName]])
-            {
-                e.Handled = true;
-                ((GridViewColumnHeader)sender).Column.Width = MinColumnWidths[
-                    ColumnTranslations[columnName]
-                ];
-            }
         }
 
         internal void SaveUsersColumnSettings()
