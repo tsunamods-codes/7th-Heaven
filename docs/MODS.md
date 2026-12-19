@@ -241,6 +241,8 @@ For `Bool`, use `0` for off and `1` for on. For `List`, `Default` must equal one
 
 A simple option condition uses the setting ID and a numeric comparison. Supported operators are `=`, `!=`, `<`, `>`, `<=`, and `>=`. For example, `BattleColor=1` is true when that setting has value `1`.
 
+To check an FFNx setting, prefix its key with `ffnx_`, for example `ffnx_trace_all=1`. Boolean FFNx settings compare as `1` for true and `0` for false; use numeric values in the condition.
+
 Option names beginning with `===` are treated as visual section headers in the configuration UI; place ordinary options beneath the header.
 
 ## Option-Driven Folders

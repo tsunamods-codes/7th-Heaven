@@ -216,11 +216,16 @@ namespace Iros.Workshop
                 {
                     var key = optionID.Substring(5);
                     if (Sys.FFNxConfig.HasKey(key))
+                    {
+                        string value = Sys.FFNxConfig.Get(key);
                         return new ProfileSetting()
                         {
                             ID = key,
-                            Value = int.Parse(Sys.FFNxConfig.Get(key)),
+                            Value = bool.TryParse(value, out bool booleanValue)
+                                ? (booleanValue ? 1 : 0)
+                                : int.Parse(value),
                         };
+                    }
                     return new ProfileSetting();
                 }
                 return Settings.Find(c =>
