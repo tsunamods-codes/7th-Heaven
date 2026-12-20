@@ -41,18 +41,15 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Ae.Dns.Client" Version="3.1.0" />
-    <PackageReference Include="AngleSharp" Version="1.9.0" />
+    <PackageReference Include="AngleSharp" Version="1.11.2" />
     <PackageReference Include="SharpCompress">
-      <Version>0.50.7</Version>
+      <Version>0.50.12</Version>
     </PackageReference>
     <PackageReference Include="Tomlyn">
-      <Version>2.10.1</Version>
+      <Version>2.11.6</Version>
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <RuntimeHostConfigurationOption
-      Include="System.Net.SocketsHttpHandler.Http3Support"
-      Value="false"
-    />
+    <RuntimeHostConfigurationOption Include="System.Net.SocketsHttpHandler.Http3Support" Value="false" />
   </ItemGroup>
 </Project>
