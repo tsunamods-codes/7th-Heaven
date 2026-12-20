@@ -37,12 +37,12 @@
   <ItemGroup>
     <PackageReference
       Include="runtime.win-x86.Microsoft.NETCore.DotNetAppHost"
-      Version="10.0.15"
+      Version="10.0.16"
       IncludeAssets="none"
     />
     <PackageReference Include="SharpCompress">
       <Version>0.50.7</Version>
     </PackageReference>
-    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="10.0.15" />
+    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="10.0.16" />
   </ItemGroup>
 </Project>
