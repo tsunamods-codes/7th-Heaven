@@ -315,7 +315,7 @@ begin
   RegResult := RegQueryStringValue(HKEY_LOCAL_MACHINE,'SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\' + Dependency_String('X86', 'X64'), 'Version', VcRuntimeVersion);
   if RegResult then
     IsProductInstalled := Dependency_TryPackVersion(VcRuntimeVersion, InstalledVersion) and
-      (ComparePackedVersion(InstalledVersion, PackVersionComponents(14, 51, 36247, 0)) >= 0)
+      (ComparePackedVersion(InstalledVersion, PackVersionComponents(14, 52, 37025, 0)) >= 0)
   else
     IsProductInstalled := False;
 
