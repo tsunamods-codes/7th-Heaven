@@ -39,7 +39,8 @@
           <TextBlock
             Grid.Row="0"
             Grid.ColumnSpan="3"
-            Text="{Binding HelpText}" d:Text="The selected mod file(s) will be copied into the library folder."
+            Text="{Binding HelpText}"
+            d:Text="The selected mod file(s) will be copied into the library folder."
             TextWrapping="Wrap"
             HorizontalAlignment="Right"
             Margin="0,0,-0.333,1.667"
@@ -84,7 +85,8 @@
           <TextBlock
             Grid.Row="0"
             Grid.ColumnSpan="2"
-            Text="{Binding HelpText}" d:Text="The selected mod file(s) will be copied into the library folder."
+            Text="{Binding HelpText}"
+            d:Text="The selected mod file(s) will be copied into the library folder."
             TextWrapping="Wrap"
             Margin="0,0,-0.333,0"
             Height="66"
@@ -130,7 +132,8 @@
           <TextBlock
             Grid.Row="0"
             Grid.ColumnSpan="2"
-            Text="{Binding HelpText}" d:Text="The selected mod file(s) will be copied into the library folder."
+            Text="{Binding HelpText}"
+            d:Text="The selected mod file(s) will be copied into the library folder."
             TextWrapping="Wrap"
             HorizontalAlignment="Right"
             Margin="0,0,-0.333,0"

@@ -392,7 +392,8 @@ namespace AppCore
                             DownloadFileCompleted?.Invoke(
                                 this,
                                 new AsyncCompletedEventArgs(
-                                    result.Exception.InnerException is DownloadFailedException failure
+                                    result.Exception.InnerException
+                                        is DownloadFailedException failure
                                         ? failure
                                         : result.Exception.GetBaseException(),
                                     false,

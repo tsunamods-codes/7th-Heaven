@@ -18,7 +18,8 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.Category}" d:Text="Value Name"
+          Text="{Binding ElementName=gd, Path=DataContext.Category}"
+          d:Text="Value Name"
           Margin="0,0,15,0"
           TextTrimming="CharacterEllipsis"
         />
@@ -137,19 +138,13 @@
       <ListView.View>
         <GridView>
           <GridViewColumn x:Name="colName" Width="Auto" DisplayMemberBinding="{Binding Name}">
-            <GridViewColumnHeader
-              Content="{DynamicResource Name}"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Name}" />
           </GridViewColumn>
           <GridViewColumn x:Name="colAuthor" Width="Auto" DisplayMemberBinding="{Binding Author}">
-            <GridViewColumnHeader
-              Content="{DynamicResource Author}"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Author}" />
           </GridViewColumn>
           <GridViewColumn x:Name="colCategory" Width="140">
-            <GridViewColumnHeader
-              Content="{DynamicResource Category}"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Category}" />
             <GridViewColumn.CellTemplate>
               <DataTemplate>
                 <Grid>
@@ -164,9 +159,7 @@
             </GridViewColumn.CellTemplate>
           </GridViewColumn>
           <GridViewColumn x:Name="colActive" Width="75">
-            <GridViewColumnHeader
-              Content="{DynamicResource Active}"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Active}" />
             <GridViewColumn.CellTemplate>
               <DataTemplate>
                 <CheckBox
@@ -180,9 +173,7 @@
             </GridViewColumn.CellTemplate>
           </GridViewColumn>
           <GridViewColumn x:Name="colMisc" Width="300">
-            <GridViewColumnHeader
-              Content="{DynamicResource Miscellaneous}"
-            />
+            <GridViewColumnHeader Content="{DynamicResource Miscellaneous}" />
             <GridViewColumn.CellTemplate>
               <DataTemplate>
                 <StackPanel Orientation="Horizontal">

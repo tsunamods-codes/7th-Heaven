@@ -7,8 +7,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using Iros;
 using Microsoft.Win32.SafeHandles;
 
@@ -307,17 +310,44 @@ namespace AppWrapper
             public System.Collections.Concurrent.ConcurrentBag<CompressEntry> Input;
             public System.Collections.Concurrent.BlockingCollection<CompressEntry> Compressed;
             public CompressType Compress;
+            public CancellationTokenSource Stop;
+            public Action<CancellationToken> Checkpoint;
+            public ExceptionDispatchInfo Failure;
         }
 
         private static void CompressWorkThread(object param)
         {
             CompressWork cw = (CompressWork)param;
-            CompressEntry ce;
-            while (cw.Input.TryTake(out ce))
+            try
             {
-                ce.DataRec = GetData(ce.ACE.GetData(), ce.ACE.Filename, cw.Compress);
-                cw.Compressed.Add(ce);
+                CompressEntry ce;
+                while (cw.Input.TryTake(out ce))
+                {
+                    ArchiveCheckpoint(cw.Stop.Token, cw.Checkpoint);
+                    ce.DataRec = GetData(ce.ACE.GetData(), ce.ACE.Filename, cw.Compress);
+                    ArchiveCheckpoint(cw.Stop.Token, cw.Checkpoint);
+                    cw.Compressed.Add(ce, cw.Stop.Token);
+                }
             }
+            catch (OperationCanceledException) when (cw.Stop.IsCancellationRequested) { }
+            catch (Exception ex)
+            {
+                Interlocked.CompareExchange(
+                    ref cw.Failure,
+                    ExceptionDispatchInfo.Capture(ex),
+                    null
+                );
+                cw.Stop.Cancel();
+            }
+        }
+
+        private static void ArchiveCheckpoint(
+            CancellationToken cancellationToken,
+            Action<CancellationToken> checkpoint
+        )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            checkpoint?.Invoke(cancellationToken);
         }
 
         public static void Create(
@@ -340,14 +370,44 @@ namespace AppWrapper
             Func<IroCreateProgress, object[], string> formatProgress
         )
         {
-            if (!files.Any())
+            Create(
+                output,
+                files,
+                flags,
+                compress,
+                onProgress,
+                formatProgress,
+                CancellationToken.None,
+                null
+            );
+        }
+
+        public static void Create(
+            System.IO.Stream output,
+            IEnumerable<ArchiveCreateEntry> files,
+            ArchiveFlags flags,
+            CompressType compress,
+            Action<double, string> onProgress,
+            Func<IroCreateProgress, object[], string> formatProgress,
+            CancellationToken cancellationToken,
+            Action<CancellationToken> checkpoint
+        )
+        {
+            ArchiveCheckpoint(cancellationToken, checkpoint);
+            var fileList = new List<ArchiveCreateEntry>();
+            foreach (var file in files)
+            {
+                ArchiveCheckpoint(cancellationToken, checkpoint);
+                fileList.Add(file);
+            }
+            if (fileList.Count == 0)
                 throw new IrosArcException(
                     "Can't create an archive that contains no files",
                     IroArchiveError.EmptyArchive
                 );
             var sw = new System.Diagnostics.Stopwatch();
             sw.Start();
-            double total = files.Count() + 2;
+            double total = fileList.Count + 2;
             int count = 0;
 
             onProgress(count / total, "");
@@ -357,9 +417,12 @@ namespace AppWrapper
                 Version = MAX_VERSION,
                 Directory = 16,
             };
-            List<DirectoryEntry> entries = files
-                .Select(f => new DirectoryEntry() { Filename = f.Filename, Flags = 0 })
-                .ToList();
+            var entries = new List<DirectoryEntry>(fileList.Count);
+            foreach (var file in fileList)
+            {
+                ArchiveCheckpoint(cancellationToken, checkpoint);
+                entries.Add(new DirectoryEntry() { Filename = file.Filename, Flags = 0 });
+            }
             int dsize = entries.Select(e => (int)e.GetSize()).Sum();
             h.Save(output);
             output.WriteInt(entries.Count);
@@ -370,54 +433,83 @@ namespace AppWrapper
                     ? "Wrote header"
                     : formatProgress(IroCreateProgress.WroteHeader, Array.Empty<object>())
             );
-            int index = 0;
-            var combined = entries.Zip(files, (d, e) => new { Dir = d, ACE = e }).ToList();
+            var combined = entries.Zip(fileList, (d, e) => new { Dir = d, ACE = e }).ToList();
 
+            using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            using var compressed =
+                new System.Collections.Concurrent.BlockingCollection<CompressEntry>(8);
             var cw = new CompressWork()
             {
                 Input = new System.Collections.Concurrent.ConcurrentBag<CompressEntry>(),
-                Compressed = new System.Collections.Concurrent.BlockingCollection<CompressEntry>(8),
+                Compressed = compressed,
                 Compress = compress,
+                Stop = stop,
+                Checkpoint = checkpoint,
             };
 
             foreach (var comb in combined)
             {
+                ArchiveCheckpoint(stop.Token, checkpoint);
                 cw.Input.Add(new CompressEntry() { ACE = comb.ACE, Dir = comb.Dir });
             }
-            foreach (int _ in Enumerable.Range(0, 8))
-                System.Threading.ThreadPool.QueueUserWorkItem(CompressWorkThread, cw);
-
-            int filesDone = 0;
-
-            while (filesDone < combined.Count)
+            Task[] workers = Enumerable
+                .Range(0, 8)
+                .Select(_ => Task.Run(() => CompressWorkThread(cw)))
+                .ToArray();
+            ExceptionDispatchInfo interruption = null;
+            try
             {
-                var entry = cw.Compressed.Take();
-                entry.Dir.Offset = position;
-                var data = entry.DataRec.Data;
-                if (entry.DataRec.Compressed)
-                    entry.Dir.Flags |= FileFlags.CompressLZMA;
-                entry.Dir.Length = data.Length;
+                int filesDone = 0;
+                while (filesDone < combined.Count)
+                {
+                    ArchiveCheckpoint(stop.Token, checkpoint);
+                    var entry = cw.Compressed.Take(stop.Token);
+                    ArchiveCheckpoint(stop.Token, checkpoint);
+                    entry.Dir.Offset = position;
+                    var data = entry.DataRec.Data;
+                    if (entry.DataRec.Compressed)
+                        entry.Dir.Flags |= FileFlags.CompressLZMA;
+                    entry.Dir.Length = data.Length;
 
-                output.Position = position;
-                output.Write(data, 0, data.Length);
+                    output.Position = position;
+                    for (int offset = 0; offset < data.Length; )
+                    {
+                        ArchiveCheckpoint(stop.Token, checkpoint);
+                        int length = Math.Min(1024 * 1024, data.Length - offset);
+                        output.Write(data, offset, length);
+                        offset += length;
+                    }
 
-                position += entry.Dir.Length;
-                onProgress(
-                    ++count / total,
-                    formatProgress == null
-                        ? "Written " + entry.ACE.Filename
-                        : formatProgress(
-                            IroCreateProgress.WrittenFile,
-                            new object[] { entry.ACE.Filename }
-                        )
-                );
-                index++;
-                filesDone++;
+                    position += entry.Dir.Length;
+                    onProgress(
+                        ++count / total,
+                        formatProgress == null
+                            ? "Written " + entry.ACE.Filename
+                            : formatProgress(
+                                IroCreateProgress.WrittenFile,
+                                new object[] { entry.ACE.Filename }
+                            )
+                    );
+                    filesDone++;
+                }
+            }
+            catch (OperationCanceledException ex)
+            {
+                interruption = ExceptionDispatchInfo.Capture(ex);
+            }
+            finally
+            {
+                stop.Cancel();
+                Task.WaitAll(workers);
             }
 
+            cw.Failure?.Throw();
+            interruption?.Throw();
+            ArchiveCheckpoint(cancellationToken, checkpoint);
             output.Position = h.Directory + 4;
             foreach (var entry in entries)
             {
+                ArchiveCheckpoint(cancellationToken, checkpoint);
                 entry.Save(output);
             }
             sw.Stop();

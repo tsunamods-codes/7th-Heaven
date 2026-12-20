@@ -6,7 +6,8 @@
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:local="clr-namespace:AppUI.Windows"
   mc:Ignorable="d"
-  Title="{Binding WindowTitle}" d:Title="MessageBox With Checkbox"
+  Title="{Binding WindowTitle}"
+  d:Title="MessageBox With Checkbox"
   Style="{StaticResource MainWindowStyle}"
   WindowStartupLocation="CenterScreen"
   Loaded="Window_Loaded"
@@ -41,7 +42,8 @@
         Foreground="{DynamicResource PrimaryControlForeground}"
         FontSize="14"
         TextWrapping="Wrap"
-        Text="{Binding Message}" d:Text="This is going to run code for a mod that can be dangerous and stuff so hereherehereherehereherehereherehereherehereherehereherehere is some more text to make it wrap and be long"
+        Text="{Binding Message}"
+        d:Text="This is going to run code for a mod that can be dangerous and stuff so hereherehereherehereherehereherehereherehereherehereherehere is some more text to make it wrap and be long"
       />
     </ScrollViewer>
 

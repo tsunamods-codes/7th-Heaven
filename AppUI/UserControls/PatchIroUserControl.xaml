@@ -18,7 +18,8 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedCompressionOptionText}" d:Text="Nothing"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedCompressionOptionText}"
+          d:Text="Nothing"
           Margin="0,0,15,0"
           TextWrapping="Wrap"
         />
@@ -186,7 +187,8 @@
     />
 
     <TextBlock
-      Text="{Binding StatusText}" d:Text="This is a message about packing process"
+      Text="{Binding StatusText}"
+      d:Text="This is a message about packing process"
       Grid.Row="4"
       Grid.Column="1"
       Grid.ColumnSpan="3"

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using AppCore;
@@ -158,7 +159,7 @@ namespace AppUI.ViewModels
             return isValid;
         }
 
-        internal Task PackIro()
+        internal async Task<bool> PackIro(Window owner, IroOperationControl control = null)
         {
             string pathToSource = PathToSourceFolder;
             string outputFile = PathToOutputFile;
@@ -167,45 +168,104 @@ namespace AppUI.ViewModels
 
             IsPacking = true;
 
-            Task packTask = Task.Factory.StartNew(() =>
+            try
             {
-                var files = Directory
-                    .GetFiles(pathToSource, "*", SearchOption.AllDirectories)
-                    .Select(s => s.Substring(pathToSource.Length).Trim('\\', '/'))
-                    .ToList();
-
-                using (var fs = new FileStream(outputFile, FileMode.Create))
-                    AppWrapper.IrosArc.Create(
-                        fs,
-                        files.Select(s =>
-                            AppWrapper.IrosArc.ArchiveCreateEntry.FromDisk(pathToSource, s)
-                        ),
-                        AppWrapper.ArchiveFlags.None,
-                        compressType,
-                        IroProgress,
-                        ResourceHelper.FormatIroCreateProgress
-                    );
-            });
-
-            packTask.ContinueWith(
-                (result) =>
+                bool replaceOutput = File.Exists(outputFile);
+                if (replaceOutput && !IroOverwritePrompt.ConfirmPack(owner, outputFile))
                 {
-                    IsPacking = false;
-                    ProgressValue = 0;
+                    StatusText = ResourceHelper.Get(StringKey.IroCancelled);
+                    return false;
+                }
 
-                    if (result.IsFaulted)
+                bool packed = await Task.Run(() =>
+                {
+                    var files = new List<string>();
+                    foreach (
+                        string file in Directory.EnumerateFiles(
+                            pathToSource,
+                            "*",
+                            SearchOption.AllDirectories
+                        )
+                    )
                     {
-                        Logger.Warn(result.Exception.GetBaseException());
-                        StatusText =
-                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhilePacking)}: {ResourceHelper.ExceptionMessage(result.Exception.GetBaseException())}";
-                        return;
+                        control?.Checkpoint();
+                        files.Add(file.Substring(pathToSource.Length).Trim('\\', '/'));
                     }
 
-                    StatusText = ResourceHelper.Get(StringKey.PackingComplete);
-                }
-            );
+                    string temporaryFile = Path.Combine(
+                        Path.GetDirectoryName(Path.GetFullPath(outputFile)),
+                        $".7h-{Guid.NewGuid():N}.tmp"
+                    );
+                    bool temporaryCreated = false;
+                    try
+                    {
+                        using (var fs = new FileStream(temporaryFile, FileMode.CreateNew))
+                        {
+                            temporaryCreated = true;
+                            AppWrapper.IrosArc.Create(
+                                fs,
+                                files.Select(s =>
+                                    AppWrapper.IrosArc.ArchiveCreateEntry.FromDisk(pathToSource, s)
+                                ),
+                                AppWrapper.ArchiveFlags.None,
+                                compressType,
+                                IroProgress,
+                                ResourceHelper.FormatIroCreateProgress,
+                                control?.Token ?? CancellationToken.None,
+                                control == null ? null : control.Checkpoint
+                            );
+                        }
 
-            return packTask;
+                        control?.Checkpoint();
+                        if (replaceOutput)
+                        {
+                            File.Move(temporaryFile, outputFile, true);
+                        }
+                        else
+                        {
+                            try
+                            {
+                                File.Move(temporaryFile, outputFile);
+                            }
+                            catch (IOException) when (File.Exists(outputFile))
+                            {
+                                control?.Checkpoint();
+                                if (!IroOverwritePrompt.ConfirmPack(owner, outputFile))
+                                    return false;
+                                control?.Checkpoint();
+                                File.Move(temporaryFile, outputFile, true);
+                            }
+                        }
+                        temporaryCreated = false;
+                        return true;
+                    }
+                    finally
+                    {
+                        if (temporaryCreated)
+                            File.Delete(temporaryFile);
+                    }
+                });
+                StatusText = ResourceHelper.Get(
+                    packed ? StringKey.PackingComplete : StringKey.IroCancelled
+                );
+                return packed;
+            }
+            catch (OperationCanceledException) when (control?.IsCancellationRequested == true)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex);
+                StatusText =
+                    $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhilePacking)}: {ResourceHelper.ExceptionMessage(ex)}";
+                return false;
+            }
+            finally
+            {
+                ProgressValue = 0;
+                IsPacking = false;
+            }
         }
 
         private void IroProgress(double d, string s)

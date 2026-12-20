@@ -1,0 +1,77 @@
+<Window
+  x:Class="AppUI.Windows.IroProgressWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Style="{StaticResource MainWindowStyle}"
+  Width="540"
+  Height="230"
+  ResizeMode="NoResize"
+  WindowStartupLocation="CenterScreen"
+  Loaded="Window_Loaded"
+  Closing="Window_Closing"
+>
+  <Grid Margin="18" TextElement.FontSize="13">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <TextBlock x:Name="sourceLabel" Margin="0,0,10,10" />
+    <TextBox x:Name="sourcePath" Grid.Column="1" IsReadOnly="True" Margin="0,0,0,10" />
+    <TextBlock x:Name="outputLabel" Grid.Row="1" Margin="0,0,10,10" />
+    <TextBox x:Name="outputPath" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Margin="0,0,0,10" />
+    <ScrollViewer
+      Grid.Row="2"
+      Grid.ColumnSpan="2"
+      VerticalScrollBarVisibility="Auto"
+      HorizontalScrollBarVisibility="Disabled"
+    >
+      <TextBlock x:Name="statusText" Text="{Binding StatusText}" TextWrapping="Wrap" />
+    </ScrollViewer>
+    <ProgressBar
+      x:Name="progressBar"
+      Grid.Row="3"
+      Grid.ColumnSpan="2"
+      Height="12"
+      Margin="0,10,0,14"
+      Minimum="0"
+      Maximum="100"
+      Value="{Binding ProgressValue}"
+      Style="{StaticResource MainProgressBarStyle}"
+    />
+    <StackPanel
+      Grid.Row="4"
+      Grid.ColumnSpan="2"
+      HorizontalAlignment="Right"
+      Orientation="Horizontal"
+    >
+      <Button
+        x:Name="pauseButton"
+        MinWidth="100"
+        Margin="0,0,8,0"
+        Content="{DynamicResource IroPause}"
+        Click="PauseButton_Click"
+      />
+      <Button
+        x:Name="cancelButton"
+        MinWidth="100"
+        Content="{DynamicResource Cancel}"
+        Click="CancelButton_Click"
+      />
+      <Button
+        x:Name="closeButton"
+        MinWidth="100"
+        Content="{DynamicResource Close}"
+        Visibility="Collapsed"
+        Click="CloseButton_Click"
+      />
+    </StackPanel>
+  </Grid>
+</Window>

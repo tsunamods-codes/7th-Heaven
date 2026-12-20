@@ -162,7 +162,6 @@
   <!--Chunk Tool Window-->
   <system:String x:Key="OutputFolderLabel">输出文件夹:</system:String>
 
-
   <system:String x:Key="Extract">提取</system:String>
 
   <!--Configure Mod Window-->
@@ -220,7 +219,6 @@
 只有在你信任作者并了解风险的情况下，才应启用此模组。运行这些代码的风险由你自行承担。
 
 你仍然要启用此模组吗？</system:String>
-
 
   <system:String x:Key="SubscriptionIsAlreadyAdded">模组 {0} 已经存在。</system:String>
   <system:String x:Key="AddedToSubscriptions">将在线模组 {0} 添加到“我的模组”中。</system:String>
@@ -465,10 +463,7 @@
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >请输入包含 .iro文件、模组文件夹的路径。</system:String>
 
-
-
   <system:String x:Key="Info">信息</system:String>
-
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="LoadProfile">加载预设文件</system:String>
@@ -546,7 +541,6 @@
   <system:String x:Key="UnpackingComplete">解包完成！</system:String>
 
   <system:String x:Key="Add">添加</system:String>
-
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
@@ -882,7 +876,6 @@
   <system:String x:Key="NoDownloadSelected">没有选择要下载的内容。</system:String>
   <system:String x:Key="SelectAModFirst">先选择一个模组。</system:String>
 
-
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >模组未开启。先开启，再自定义配置。</system:String>
 
@@ -916,7 +909,6 @@
   <system:String x:Key="OriginalIro">原本的IRO:</system:String>
   <system:String x:Key="SourceIro">IRO源文件:</system:String>
 
-
   <system:String x:Key="GeneralSettingsTitle">常规设置</system:String>
 
   <system:String x:Key="Greek">希腊语</system:String>
@@ -927,7 +919,6 @@
     >模组 {0}, 设置 {1} - 无法找到兼容选项。以下模组限制了它的配置方式:\n\n{2}</system:String>
   <system:String x:Key="ModChangedSettingTo">模组 {0} - 已将设置 {1} 更改为 {2}</system:String>
 
-
   <system:String x:Key="SaveAsIroTitle">将.iro 另存为</system:String>
   <system:String x:Key="SaveAsIropTitle">将.irop 另存为</system:String>
 
@@ -935,7 +926,6 @@
     >选择一个包含模组文件的文件夹，用于打包成IRO格式。</system:String>
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >选择一个文件夹，用于存放解包后的文件。</system:String>
-
 
   <system:String x:Key="GameLauncherSettings">游戏启动器设置</system:String>
 
@@ -1041,8 +1031,6 @@
 
   <system:String x:Key="ModManagerForFinalFantasy7"
     >最终幻想VII 模组管理器 ( 由 Tsunamods Team 维护 | FF7原作高清计划项目组 汉化)</system:String>
-
-
 
   <system:String x:Key="Miscellaneous">模组设置及更新</system:String>
   <system:String x:Key="Animations">动态资源</system:String>
@@ -1174,9 +1162,11 @@
   <system:String x:Key="UpdateNoUpdateFound">未找到更新</system:String>
   <system:String x:Key="UpdateFound">发现更新！</system:String>
   <system:String x:Key="UpdateVersionCurrent">{0}已是最新版本！</system:String>
-  <system:String x:Key="UpdateDowngradeConfirm">已安装的 {0} 版本比所选频道提供的版本更新。\n\n已安装版本：{1}\n提供的版本：{2}\n\n是否安装较旧版本？</system:String>
+  <system:String x:Key="UpdateDowngradeConfirm"
+    >已安装的 {0} 版本比所选频道提供的版本更新。\n\n已安装版本：{1}\n提供的版本：{2}\n\n是否安装较旧版本？</system:String>
   <system:String x:Key="UpdateCheckFailed">检查 {0} 更新时出错，请稍后重试。</system:String>
-  <system:String x:Key="FFNxUpdateConfirm">发现新版 FFNx 驱动！\n\n已安装版本：{0}\n新版本：{1}\n\n是否更新？</system:String>
+  <system:String x:Key="FFNxUpdateConfirm"
+    >发现新版 FFNx 驱动！\n\n已安装版本：{0}\n新版本：{1}\n\n是否更新？</system:String>
   <system:String x:Key="UpdateSuccess">成功</system:String>
   <system:String x:Key="UpdateDownloadingFrom">正在下载 {0} 更新：{1}...</system:String>
   <system:String x:Key="UpdateDownloadFailed">下载 {0} 更新时出错，请稍后重试。</system:String>
@@ -1184,8 +1174,10 @@
   <system:String x:Key="UpdateInstalled">已将 {0} 更新至版本 {1}。\n\n祝您游戏愉快！</system:String>
   <system:String x:Key="UpdateInstalledStatus">已将 {0} 更新至版本 {1}</system:String>
   <system:String x:Key="UpdateExtractedStatus">已解压 {0} 版本 {1}，可以开始更新。</system:String>
-  <system:String x:Key="AppUpdateDownloaded">已成功下载版本 {0}。\n\n现在将开始更新。更新完成后，7th Heaven 将自动重新启动。\n\n祝您游戏愉快！</system:String>
-  <system:String x:Key="AppUpdateRunFailed">更新 7th Heaven 时出错。详情请查看错误日志。</system:String>
+  <system:String x:Key="AppUpdateDownloaded"
+    >已成功下载版本 {0}。\n\n现在将开始更新。更新完成后，7th Heaven 将自动重新启动。\n\n祝您游戏愉快！</system:String>
+  <system:String x:Key="AppUpdateRunFailed"
+    >更新 7th Heaven 时出错。详情请查看错误日志。</system:String>
   <system:String x:Key="UpdateParseFailedStatus">无法解析 {1} 中的 {0} 发行版 JSON</system:String>
   <system:String x:Key="UpdateFetchFailedStatus">无法从 {1} 获取 {0} 更新信息</system:String>
   <system:String x:Key="UpdateDownloadFailedStatus">无法下载 {0} 更新：{1}</system:String>
@@ -1194,9 +1186,11 @@
   <system:String x:Key="FFNxCheckingChannel">正在通过频道 {0} 检查 FFNx 更新...</system:String>
   <system:String x:Key="ReShadeMoreInformation">有关详情，请访问 {0}。</system:String>
   <system:String x:Key="UnsupportedConvertedSteamTitle">不再支持此安装</system:String>
-  <system:String x:Key="UnsupportedConvertedSteamMessage">您似乎正在使用之前转换为 1998 版的 Steam 游戏。请从 Steam 重新安装游戏并重新启动本应用。本应用现在将关闭。</system:String>
+  <system:String x:Key="UnsupportedConvertedSteamMessage"
+    >您似乎正在使用之前转换为 1998 版的 Steam 游戏。请从 Steam 重新安装游戏并重新启动本应用。本应用现在将关闭。</system:String>
   <system:String x:Key="LibraryLocationChanged">模组库位置已更改</system:String>
-  <system:String x:Key="FFNxDownloadingTo">正在从频道 {0} 下载最新 FFNx 并解压到 {1}...</system:String>
+  <system:String x:Key="FFNxDownloadingTo"
+    >正在从频道 {0} 下载最新 FFNx 并解压到 {1}...</system:String>
   <system:String x:Key="FFNxInstallFailedSeeLog">安装 FFNx 时出错，请查看日志。</system:String>
   <system:String x:Key="SelectFileDialogTitle">选择文件</system:String>
   <system:String x:Key="SaveNewFileDialogTitle">保存新文件</system:String>
@@ -1226,14 +1220,17 @@
   <system:String x:Key="ModBatchImportError">无法导入模组：{0}</system:String>
   <system:String x:Key="PatchApplying">正在应用补丁文件 {0}</system:String>
   <system:String x:Key="PatchApplied">已应用补丁 {0}</system:String>
-  <system:String x:Key="PatchFailedCheckLog">无法应用补丁 {0}。请查看应用程序日志了解详情。</system:String>
+  <system:String x:Key="PatchFailedCheckLog"
+    >无法应用补丁 {0}。请查看应用程序日志了解详情。</system:String>
   <system:String x:Key="PatchFailedWithError">无法应用补丁 {0}：{1}</system:String>
   <system:String x:Key="MegaLoginFailed">登录 MEGA 失败：{0}</system:String>
   <system:String x:Key="MegaNodeNotFound">未找到 {0} 对应的 MEGA 节点</system:String>
   <system:String x:Key="ControllerJoystickSetupFailed">SDL 摇杆配置失败：{0}</system:String>
   <system:String x:Key="ControllerGamepadInitFailed">SDL 游戏手柄初始化失败：{0}</system:String>
-  <system:String x:Key="ControllerGamePathRequired">请先设置 FF7 可执行文件路径，再映射手柄输入。</system:String>
-  <system:String x:Key="ControllerGamePathDirectoryRequired">FF7 可执行文件路径必须包含游戏目录。</system:String>
+  <system:String x:Key="ControllerGamePathRequired"
+    >请先设置 FF7 可执行文件路径，再映射手柄输入。</system:String>
+  <system:String x:Key="ControllerGamePathDirectoryRequired"
+    >FF7 可执行文件路径必须包含游戏目录。</system:String>
   <system:String x:Key="ControllerMappingsLoadFailed">无法加载 SDL 游戏手柄映射：{0}</system:String>
   <system:String x:Key="ControllerEnumerationFailed">枚举 SDL 手柄失败：{0}</system:String>
   <system:String x:Key="ControllerCannotRumble">所选手柄不支持振动。</system:String>
@@ -1241,42 +1238,52 @@
   <system:String x:Key="ControllerRumbleTestFailed">SDL 振动测试失败：{0}</system:String>
   <system:String x:Key="IroPatchFiles">IRO 补丁 (*.irop)</system:String>
   <system:String x:Key="AllFiles">所有文件</system:String>
-  <system:String x:Key="Ff7ExecutableFiles">FF7 可执行文件 (ff7.exe, ff7_en.exe, FFVII.exe)</system:String>
+  <system:String x:Key="Ff7ExecutableFiles"
+    >FF7 可执行文件 (ff7.exe, ff7_en.exe, FFVII.exe)</system:String>
   <system:String x:Key="Automatic">自动</system:String>
   <system:String x:Key="ExplorerPackIro">打包为 IRO</system:String>
-  <system:String x:Key="FailedToUpdateRegistrySettings">无法更新 Windows 注册表设置。</system:String>
+  <system:String x:Key="FailedToUpdateRegistrySettings"
+    >无法更新 Windows 注册表设置。</system:String>
   <system:String x:Key="AboutWindowTitle">关于 {0} v{1}</system:String>
-  <system:String x:Key="AboutWarranty">7th Heaven 按现状提供，不附带任何保证。虽然我们会尽力通过 Discord 提供支持，但请您理解这一点。</system:String>
+  <system:String x:Key="AboutWarranty"
+    >7th Heaven 按现状提供，不附带任何保证。虽然我们会尽力通过 Discord 提供支持，但请您理解这一点。</system:String>
   <system:String x:Key="AboutFfnxAttribution">7th Heaven 的实现离不开：</system:String>
   <system:String x:Key="InstallErrorQueued">安装 {0} 时出错：该模组已加入安装队列。</system:String>
   <system:String x:Key="FfnxConfigParseError">解析“{0}”时出错</system:String>
   <system:String x:Key="DownloadTimeHours">{0:0.0} 小时</system:String>
   <system:String x:Key="DownloadTimeMinutes">{0:0.0} 分钟</system:String>
   <system:String x:Key="DownloadTimeSeconds">{0:0.0} 秒</system:String>
-  <system:String x:Key="ImportDuplicateMod">库中已存在具有相同 ID 的模组（{0} v{1}）。</system:String>
+  <system:String x:Key="ImportDuplicateMod"
+    >库中已存在具有相同 ID 的模组（{0} v{1}）。</system:String>
   <system:String x:Key="ImportCopyingIro">正在将 .iro 文件复制到库中</system:String>
   <system:String x:Key="ImportCopyingFiles">正在复制文件夹中的文件 {0} / {1}</system:String>
   <system:String x:Key="ImportFinalizing">正在完成导入</system:String>
   <system:String x:Key="ImportComplete">导入完成</system:String>
   <system:String x:Key="ImportPatchMissing">补丁文件不存在：{0}</system:String>
   <system:String x:Key="ImportReadingPatch">正在从 .irop 文件获取模组信息</system:String>
-  <system:String x:Key="ImportPatchMissingXml">无法应用补丁：.irop 补丁中缺少 mod.xml 文件</system:String>
+  <system:String x:Key="ImportPatchMissingXml"
+    >无法应用补丁：.irop 补丁中缺少 mod.xml 文件</system:String>
   <system:String x:Key="ImportPatchXmlFailed">无法从补丁加载 mod.xml 文件</system:String>
   <system:String x:Key="ImportPatchMissingId">无法应用补丁：mod.xml 中缺少模组 ID</system:String>
-  <system:String x:Key="ImportPatchMissingVersion">无法应用补丁：mod.xml 中缺少模组版本</system:String>
+  <system:String x:Key="ImportPatchMissingVersion"
+    >无法应用补丁：mod.xml 中缺少模组版本</system:String>
   <system:String x:Key="ImportPatchModNotInstalled">未安装 ID 为 {0} 的模组</system:String>
   <system:String x:Key="ImportApplyingPatch">正在为“{0}”应用补丁</system:String>
   <system:String x:Key="ImportUpdatingDetails">正在更新“{0}”的缓存详情</system:String>
   <system:String x:Key="ImportReadingIroXml">正在从 .iro 获取 mod.xml 数据</system:String>
-  <system:String x:Key="ImportScanningIroFiles">正在扫描 .iro 压缩包中的文件 {0} / {1}</system:String>
-  <system:String x:Key="ImportScanningIroMedia">正在扫描 .iro 压缩包中的视频和音乐文件</system:String>
+  <system:String x:Key="ImportScanningIroFiles"
+    >正在扫描 .iro 压缩包中的文件 {0} / {1}</system:String>
+  <system:String x:Key="ImportScanningIroMedia"
+    >正在扫描 .iro 压缩包中的视频和音乐文件</system:String>
   <system:String x:Key="ImportReadingFolderXml">正在读取 mod.xml 文件数据</system:String>
-  <system:String x:Key="ImportScanningFolderMedia">正在扫描模组文件夹中的视频和音乐文件</system:String>
+  <system:String x:Key="ImportScanningFolderMedia"
+    >正在扫描模组文件夹中的视频和音乐文件</system:String>
   <system:String x:Key="ImportParsingXml">正在解析 mod.xml 中的信息</system:String>
   <system:String x:Key="ImportPatchRemovedFiles">已移除 {0} 个已删除的文件</system:String>
   <system:String x:Key="ImportPatchProcessedFile">已处理：{0}</system:String>
   <system:String x:Key="ImportPatchWroteDirectory">已写入目录</system:String>
-  <system:String x:Key="AutoImportDuplicate">无法导入模组 {0}：库中已存在具有相同 ID 的模组（{1} v{2}）。</system:String>
+  <system:String x:Key="AutoImportDuplicate"
+    >无法导入模组 {0}：库中已存在具有相同 ID 的模组（{1} v{2}）。</system:String>
   <system:String x:Key="IroCreateWroteHeader">已写入文件头</system:String>
   <system:String x:Key="IroCreateWrittenFile">已写入：{0}</system:String>
   <system:String x:Key="IroCreateComplete">完成：{0} 个文件，{1:0.0} MB，耗时 {2} 秒</system:String>
@@ -1300,6 +1307,17 @@
   <system:String x:Key="PatchModNotInstalled">未安装 {0}</system:String>
   <system:String x:Key="DownloadStartingUrl">正在从网址开始下载：{0}</system:String>
   <system:String x:Key="DownloadFailedWithDetails">下载失败：{0}</system:String>
-  <system:String x:Key="DownloadFailedReportWithDetails">下载失败，请在 Tsunamods 的 Discord 中报告此问题：{0}</system:String>
+  <system:String x:Key="DownloadFailedReportWithDetails"
+    >下载失败，请在 Tsunamods 的 Discord 中报告此问题：{0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">不适用</system:String>
+  <system:String x:Key="IroPause">暂停</system:String>
+  <system:String x:Key="IroResume">继续</system:String>
+  <system:String x:Key="IroCancelled">已取消。</system:String>
+  <system:String x:Key="IroCancelConfirmation">取消此操作？</system:String>
+  <system:String x:Key="IroFileExists">此文件已存在：</system:String>
+  <system:String x:Key="IroReplace">替换</system:String>
+  <system:String x:Key="IroReplaceAll">全部替换</system:String>
+  <system:String x:Key="IroSkip">跳过</system:String>
+  <system:String x:Key="IroSkipAll">全部跳过</system:String>
+  <system:String x:Key="IroConfirmPackOverwrite">{0} 已存在。替换它？</system:String>
 </ResourceDictionary>

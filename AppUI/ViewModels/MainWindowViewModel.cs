@@ -1164,8 +1164,7 @@ namespace AppUI.ViewModels
             {
                 receivedMessage = string.Format(
                     ResourceHelper.Get(e.Message.TextTranslationKey.Value),
-                    e.Message.TextTranslationArguments
-                        .Select(argument =>
+                    e.Message.TextTranslationArguments.Select(argument =>
                             argument is Exception exception
                                 ? ResourceHelper.ExceptionMessage(exception)
                                 : argument

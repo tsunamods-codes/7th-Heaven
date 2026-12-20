@@ -1699,7 +1699,9 @@ namespace AppUI.ViewModels
                     ResourceHelper.Get(StringKey.Downloading),
                     ResourceHelper.Get(StringKey.Installing)
                 );
-                itemViewModel.DownloadSpeed = ResourceHelper.Get(StringKey.DownloadSpeedNotApplicable);
+                itemViewModel.DownloadSpeed = ResourceHelper.Get(
+                    StringKey.DownloadSpeedNotApplicable
+                );
                 itemViewModel.RemainingTime = ResourceHelper.Get(StringKey.Unknown);
             }
 

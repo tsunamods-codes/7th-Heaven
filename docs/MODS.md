@@ -19,6 +19,8 @@ ExampleMod/
 
 For an `.iro`, the same paths must exist inside the archive, including `mod.xml` at the archive root. Paths in the manifest are relative to that root. Keep the mod's ID stable when publishing updates, and increase its version for each update. See [HEXT Executable Patches](#hext-executable-patches) for files placed in `hext/`.
 
+Use IRO Tools to pack a folder or unpack an `.iro`, or enable Explorer context-menu integration to do so from the right-click menu. Both show a progress window with the source and destination. Packing asks before replacing an existing archive. When unpacking encounters an existing file, choose whether to replace or skip it; **Replace All** and **Skip All** apply to subsequent existing files. New files are still extracted when skipping existing files. You can pause, resume, or cancel the operation; cancelling unpacking keeps files already extracted, while cancelling packing preserves any existing archive. Pause and cancellation take effect at safe checkpoints, so an ongoing file read, compression, or decompression may need to finish first. The window stays open until you close it after the operation finishes.
+
 ## Creating an Update Patch
 
 An `.irop` updates an existing `.iro` mod; it is different from a HEXT executable patch. To create one:

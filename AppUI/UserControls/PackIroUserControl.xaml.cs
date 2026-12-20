@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using AppCore;
 using AppUI.Classes;
 using AppUI.ViewModels;
+using AppUI.Windows;
 
 namespace AppUI.UserControls
 {
@@ -37,7 +38,11 @@ namespace AppUI.UserControls
         {
             if (ViewModel.Validate())
             {
-                ViewModel.PackIro();
+                new IroProgressWindow(ViewModel)
+                {
+                    Owner = Window.GetWindow(this),
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                }.ShowDialog();
             }
         }
 

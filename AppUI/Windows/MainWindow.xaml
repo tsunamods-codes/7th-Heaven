@@ -9,7 +9,8 @@
   xmlns:cls="clr-namespace:AppUI.Classes"
   xmlns:gif="https://github.com/XamlAnimatedGif/XamlAnimatedGif"
   mc:Ignorable="d"
-  Title="{Binding WindowTitle}" d:Title="7th Heaven (devel) - Mod Manager for Final Fantasy 7 ( Maintained by the Tsunamods Team ) [Current Loaded Profile]"
+  Title="{Binding WindowTitle}"
+  d:Title="7th Heaven (devel) - Mod Manager for Final Fantasy 7 ( Maintained by the Tsunamods Team ) [Current Loaded Profile]"
   Style="{StaticResource MainWindowStyle}"
   WindowStartupLocation="CenterScreen"
   Loaded="Window_Loaded"
@@ -90,7 +91,8 @@
     <DataTemplate x:Key="FilterItemTemplate">
       <Border Background="{DynamicResource PrimaryControlBackground}" Padding="5" Focusable="False">
         <CheckBox
-          Content="{Binding Name}" d:Content="Category Name"
+          Content="{Binding Name}"
+          d:Content="Category Name"
           IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
         />
       </Border>
@@ -375,7 +377,8 @@
                 Style="{StaticResource ModInfoLabelStyle}"
               />
               <TextBlock
-                Text="{Binding PreviewModName}" d:Text="My Cool New Mod"
+                Text="{Binding PreviewModName}"
+                d:Text="My Cool New Mod"
                 Style="{StaticResource ModInfoDetailsStyle}"
               />
             </WrapPanel>
@@ -386,7 +389,8 @@
                 Style="{StaticResource ModInfoLabelStyle}"
               />
               <TextBlock
-                Text="{Binding PreviewModAuthor}" d:Text="FF7ModDude"
+                Text="{Binding PreviewModAuthor}"
+                d:Text="FF7ModDude"
                 Style="{StaticResource ModInfoDetailsStyle}"
               />
             </WrapPanel>
@@ -407,7 +411,8 @@
                 Style="{StaticResource ModInfoLabelStyle}"
               />
               <TextBlock
-                Text="{Binding PreviewModCategory}" d:Text="Animatons"
+                Text="{Binding PreviewModCategory}"
+                d:Text="Animatons"
                 Margin="2,0,0,1"
                 Style="{StaticResource ModInfoDetailsStyle}"
               />
@@ -491,7 +496,8 @@
                 VerticalAlignment="Top"
               />
               <TextBlock
-                Text="{Binding PreviewModDescription}" d:Text="This is a short description of my cool new mod and it does these things like a and b and even x and y."
+                Text="{Binding PreviewModDescription}"
+                d:Text="This is a short description of my cool new mod and it does these things like a and b and even x and y."
                 Style="{StaticResource ModInfoDetailsStyle}"
               />
             </WrapPanel>
@@ -558,7 +564,8 @@
                 VerticalAlignment="Top"
               />
               <TextBlock
-                Text="{Binding PreviewModReleaseNotes}" d:Text="Some notes about this mod..."
+                Text="{Binding PreviewModReleaseNotes}"
+                d:Text="Some notes about this mod..."
                 Style="{StaticResource ModInfoDetailsStyle}"
               />
             </WrapPanel>
@@ -791,7 +798,8 @@
 
                       <TextBlock
                         x:Name="txtStatusMessage"
-                        Text="{Binding StatusMessage}" d:Text="Some message to the user ..."
+                        Text="{Binding StatusMessage}"
+                        d:Text="Some message to the user ..."
                         IsHitTestVisible="False"
                         Padding="5,1,0,1"
                         TextTrimming="CharacterEllipsis"

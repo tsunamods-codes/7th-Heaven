@@ -33,8 +33,7 @@ namespace AppUI.Classes
             if (item.ItemNameTranslationArguments != null)
                 return string.Format(
                     Get(item.ItemNameTranslationKey.Value),
-                    item.ItemNameTranslationArguments
-                        .Select(argument =>
+                    item.ItemNameTranslationArguments.Select(argument =>
                             argument is StringKey key ? Get(key) : argument
                         )
                         .ToArray()

@@ -31,7 +31,8 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedDropdownText}" d:Text="Value Name"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedDropdownText}"
+          d:Text="Value Name"
           Margin="0,0,15,0"
           TextWrapping="Wrap"
         />
@@ -229,12 +230,14 @@
           Grid.Column="1"
           Margin="5,10,5,0"
           TextWrapping="Wrap"
-          Text="{Binding Description}" d:Text="This is some text about the option."
+          Text="{Binding Description}"
+          d:Text="This is some text about the option."
         />
 
         <CheckBox
           x:Name="chkOption"
-          Content="{Binding CheckBoxText}" d:Content="My Checked Option"
+          Content="{Binding CheckBoxText}"
+          d:Content="My Checked Option"
           Visibility="{Binding CheckBoxVisibility, FallbackValue='Hidden'}"
           IsEnabled="{Binding CheckBoxIsEnabled}"
           IsChecked="{Binding IsOptionChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -285,7 +288,8 @@
           Margin="5,0,5,5"
           VerticalAlignment="Top"
           TextWrapping="Wrap"
-          Text="{Binding CompatibilityNote}" d:Text="This is some text about compatibility with the mod option.... "
+          Text="{Binding CompatibilityNote}"
+          d:Text="This is some text about compatibility with the mod option.... "
         />
       </Grid>
     </GroupBox>

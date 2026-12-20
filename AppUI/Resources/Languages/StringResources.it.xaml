@@ -171,7 +171,6 @@
   <!--Chunk Tool Window-->
   <system:String x:Key="OutputFolderLabel">Cartella di Output:</system:String>
 
-
   <system:String x:Key="Extract">Estrai</system:String>
 
   <!--Configure Mod Window-->
@@ -228,7 +227,6 @@ Questo codice potrebbe essere dannoso, accedere ai tuoi dati o rubarli, danneggi
 Attiva questa mod solo se ti fidi del suo autore e comprendi i rischi. Esegui questo codice a tuo rischio e pericolo.
 
 Vuoi comunque attivare questa mod?</system:String>
-
 
   <system:String x:Key="SubscriptionIsAlreadyAdded"
     >La sottoscrizione a {0} è già stata aggiunta.</system:String>
@@ -494,10 +492,7 @@ Premi 'Annulla' per interrompere il processo.</system:String>
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >Inserisci il percorso di una cartella contenente file .iro e/o cartelle contenenti i file di una mod.</system:String>
 
-
-
   <system:String x:Key="Info">Info</system:String>
-
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="LoadProfile">Carica Profilo</system:String>
@@ -594,7 +589,6 @@ Premi 'Annulla' per interrompere il processo.</system:String>
 
   <system:String x:Key="Add">Aggiungi</system:String>
 
-
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
     >Impossibile leggere il file xml delle specifiche richiesto per le impostazioni grafiche. La finestra si chiuderà.</system:String>
@@ -626,7 +620,8 @@ Premi 'Annulla' per interrompere il processo.</system:String>
     >Attiva le Mod Appena Installate Automaticamente</system:String>
   <system:String x:Key="ImportModsFromLibraryAutomatically"
     >Importa le Mod dalla Libreria Automaticamente</system:String>
-  <system:String x:Key="AutoSortModsByDefault">Ordina automaticamente le mod per impostazione predefinita</system:String>
+  <system:String x:Key="AutoSortModsByDefault"
+    >Ordina automaticamente le mod per impostazione predefinita</system:String>
   <system:String x:Key="AutoUpdateModsByDefault"
     >Imposta l'Auto-Aggiornamento delle Mod Automaticamente</system:String>
   <system:String x:Key="IgnoreModCompatibilityRestrictions"
@@ -960,7 +955,6 @@ Al termine, chiudi il gioco e il launcher, quindi fai nuovamente clic su Gioca i
   <system:String x:Key="NoDownloadSelected">Nessun download selezionato.</system:String>
   <system:String x:Key="SelectAModFirst">Prima scegli una mod.</system:String>
 
-
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >La mod non è attiva. Solo le mod attive possono essere configurate.</system:String>
 
@@ -992,7 +986,6 @@ Al termine, chiudi il gioco e il launcher, quindi fai nuovamente clic su Gioca i
   <system:String x:Key="OriginalIro">IRO di Partenza:</system:String>
   <system:String x:Key="SourceIro">IRO d'Origine:</system:String>
 
-
   <system:String x:Key="GeneralSettingsTitle">Impostazioni Generali</system:String>
 
   <system:String x:Key="Greek">Greco</system:String>
@@ -1004,7 +997,6 @@ Al termine, chiudi il gioco e il launcher, quindi fai nuovamente clic su Gioca i
   <system:String x:Key="ModChangedSettingTo"
     >Mod {0} - impostazione cambiata da {1} a {2}</system:String>
 
-
   <system:String x:Key="SaveAsIroTitle">Salva Come .iro</system:String>
   <system:String x:Key="SaveAsIropTitle">Salva Come .irop</system:String>
 
@@ -1012,7 +1004,6 @@ Al termine, chiudi il gioco e il launcher, quindi fai nuovamente clic su Gioca i
     >Seleziona la cartella che contiene tutti i file della mod che intendi comprimere in un archivio IRO.</system:String>
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >Seleziona una cartella dove estrarre i file.</system:String>
-
 
   <system:String x:Key="GameLauncherSettings">Impostazioni del Launcher di Gioco</system:String>
 
@@ -1134,8 +1125,6 @@ Al termine, chiudi il gioco e il launcher, quindi fai nuovamente clic su Gioca i
   <system:String x:Key="ModManagerForFinalFantasy7"
     >Gestore di mod per Final Fantasy 7 (mantenuto dal team Tsunamods)</system:String>
 
-
-
   <system:String x:Key="Miscellaneous">Varie</system:String>
   <system:String x:Key="Animations">Animazioni</system:String>
   <system:String x:Key="BattleModels">Modelli Battaglia</system:String>
@@ -1243,7 +1232,8 @@ Al termine, chiudi il gioco e il launcher, quindi fai nuovamente clic su Gioca i
   <system:String x:Key="PleaseUpdateFFNx"
     >Impossibile caricare le impostazioni dal file FFNx.toml. La versione di FFNx potrebbe essere obsoleta. Aggiorna FFNx all'ultima versione disponibile per il canale scelto e riprova.</system:String>
 
-  <system:String x:Key="CheckForSystemDEPStatus">Verifica dello stato DEP del sistema...</system:String>
+  <system:String x:Key="CheckForSystemDEPStatus"
+    >Verifica dello stato DEP del sistema...</system:String>
   <system:String x:Key="DEPDetected">DEP rilevata</system:String>
   <system:String x:Key="DoYouWantToDisableDEP"
     >La DEP è configurata per un ambiente server oppure è disattivata. Vuoi passare alla modalità desktop?</system:String>
@@ -1259,7 +1249,8 @@ Al termine, chiudi il gioco e il launcher, quindi fai nuovamente clic su Gioca i
   <system:String x:Key="App4GBPatchApplied">Patch da 4 GB applicata con successo.</system:String>
 
   <system:String x:Key="OpenSaveGamePath">Apri cartella dei salvataggi...</system:String>
-  <system:String x:Key="AutoSwitchWindowsDefault">Cambio automatico (predefinito di Windows)</system:String>
+  <system:String x:Key="AutoSwitchWindowsDefault"
+    >Cambio automatico (predefinito di Windows)</system:String>
   <system:String x:Key="GeneralMidi">General MIDI</system:String>
   <system:String x:Key="SoundfontMidi">Soundfont MIDI (Creative AWE32/AWE64)</system:String>
   <system:String x:Key="YamahaXgMidi">Yamaha XG MIDI</system:String>
@@ -1270,36 +1261,59 @@ Al termine, chiudi il gioco e il launcher, quindi fai nuovamente clic su Gioca i
   <system:String x:Key="ChannelManagement">Gestione canali</system:String>
   <system:String x:Key="CheckForUpdatesButton">Controlla aggiornamenti</system:String>
   <system:String x:Key="ControlsSaved">Controlli salvati</system:String>
-  <system:String x:Key="ControlsUpdated">I controlli di gioco sono stati aggiornati correttamente</system:String>
+  <system:String x:Key="ControlsUpdated"
+    >I controlli di gioco sono stati aggiornati correttamente</system:String>
   <system:String x:Key="PrimaryDisplay">Schermo principale</system:String>
-  <system:String x:Key="ModUnavailableForGameLanguage">Non disponibile per la lingua di gioco selezionata.</system:String>
+  <system:String x:Key="ModUnavailableForGameLanguage"
+    >Non disponibile per la lingua di gioco selezionata.</system:String>
   <system:String x:Key="UpdateNoUpdateFound">Nessun aggiornamento trovato</system:String>
   <system:String x:Key="UpdateFound">Aggiornamento trovato!</system:String>
   <system:String x:Key="UpdateVersionCurrent">La versione di {0} è aggiornata!</system:String>
-  <system:String x:Key="UpdateDowngradeConfirm">La versione installata di {0} è più recente di quella offerta dal canale selezionato.\n\nVersione installata: {1}\nVersione proposta: {2}\n\nVuoi installare la versione precedente?</system:String>
-  <system:String x:Key="UpdateCheckFailed">Si è verificato un errore durante la ricerca degli aggiornamenti di {0}. Riprova più tardi.</system:String>
-  <system:String x:Key="FFNxUpdateConfirm">È stata trovata una nuova versione del driver FFNx!\n\nVersione installata: {0}\nNuova versione: {1}\n\nVuoi aggiornare?</system:String>
+  <system:String x:Key="UpdateDowngradeConfirm"
+    >La versione installata di {0} è più recente di quella offerta dal canale selezionato.\n\nVersione installata: {1}\nVersione proposta: {2}\n\nVuoi installare la versione precedente?</system:String>
+  <system:String x:Key="UpdateCheckFailed"
+    >Si è verificato un errore durante la ricerca degli aggiornamenti di {0}. Riprova più tardi.</system:String>
+  <system:String x:Key="FFNxUpdateConfirm"
+    >È stata trovata una nuova versione del driver FFNx!\n\nVersione installata: {0}\nNuova versione: {1}\n\nVuoi aggiornare?</system:String>
   <system:String x:Key="UpdateSuccess">Operazione riuscita</system:String>
   <system:String x:Key="UpdateDownloadingFrom">Download aggiornamento di {0}: {1}...</system:String>
-  <system:String x:Key="UpdateDownloadFailed">Si è verificato un errore durante il download dell'aggiornamento di {0}. Riprova più tardi.</system:String>
-  <system:String x:Key="UpdateInstallFailed">Si è verificato un errore durante l'installazione dell'aggiornamento di {0}. Riprova più tardi.</system:String>
-  <system:String x:Key="UpdateInstalled">{0} è stato aggiornato alla versione {1}.\n\nBuon divertimento!</system:String>
-  <system:String x:Key="UpdateInstalledStatus">{0} è stato aggiornato alla versione {1}</system:String>
-  <system:String x:Key="UpdateExtractedStatus">La versione {1} di {0} è stata estratta. L'aggiornamento è pronto per essere avviato.</system:String>
-  <system:String x:Key="AppUpdateDownloaded">La versione {0} è stata scaricata.\n\nL'aggiornamento verrà avviato ora. 7th Heaven si riavvierà automaticamente al termine.\n\nBuon divertimento!</system:String>
-  <system:String x:Key="AppUpdateRunFailed">Si è verificato un errore durante l'aggiornamento di 7th Heaven. Consulta il registro degli errori per maggiori dettagli.</system:String>
-  <system:String x:Key="UpdateParseFailedStatus">Impossibile leggere il JSON della versione di {0} all'indirizzo {1}</system:String>
-  <system:String x:Key="UpdateFetchFailedStatus">Impossibile ottenere gli aggiornamenti di {0} da {1}</system:String>
-  <system:String x:Key="UpdateDownloadFailedStatus">Impossibile scaricare l'aggiornamento di {0}: {1}</system:String>
-  <system:String x:Key="UpdateInstallFailedStatus">Impossibile installare l'aggiornamento di {0}: {1}</system:String>
-  <system:String x:Key="FFNxFetchingLatest">Recupero dell'ultima versione di FFNx dal canale {0}...</system:String>
-  <system:String x:Key="FFNxCheckingChannel">Ricerca degli aggiornamenti di FFNx nel canale {0}...</system:String>
-  <system:String x:Key="ReShadeMoreInformation">Consulta {0} per maggiori informazioni.</system:String>
-  <system:String x:Key="UnsupportedConvertedSteamTitle">Questa installazione non è più supportata</system:String>
-  <system:String x:Key="UnsupportedConvertedSteamMessage">Sembra che tu stia usando una copia Steam precedentemente convertita alla versione del 1998. Installa una nuova copia da Steam e riavvia l'applicazione. L'applicazione verrà ora chiusa.</system:String>
+  <system:String x:Key="UpdateDownloadFailed"
+    >Si è verificato un errore durante il download dell'aggiornamento di {0}. Riprova più tardi.</system:String>
+  <system:String x:Key="UpdateInstallFailed"
+    >Si è verificato un errore durante l'installazione dell'aggiornamento di {0}. Riprova più tardi.</system:String>
+  <system:String x:Key="UpdateInstalled"
+    >{0} è stato aggiornato alla versione {1}.\n\nBuon divertimento!</system:String>
+  <system:String x:Key="UpdateInstalledStatus"
+    >{0} è stato aggiornato alla versione {1}</system:String>
+  <system:String x:Key="UpdateExtractedStatus"
+    >La versione {1} di {0} è stata estratta. L'aggiornamento è pronto per essere avviato.</system:String>
+  <system:String x:Key="AppUpdateDownloaded"
+    >La versione {0} è stata scaricata.\n\nL'aggiornamento verrà avviato ora. 7th Heaven si riavvierà automaticamente al termine.\n\nBuon divertimento!</system:String>
+  <system:String x:Key="AppUpdateRunFailed"
+    >Si è verificato un errore durante l'aggiornamento di 7th Heaven. Consulta il registro degli errori per maggiori dettagli.</system:String>
+  <system:String x:Key="UpdateParseFailedStatus"
+    >Impossibile leggere il JSON della versione di {0} all'indirizzo {1}</system:String>
+  <system:String x:Key="UpdateFetchFailedStatus"
+    >Impossibile ottenere gli aggiornamenti di {0} da {1}</system:String>
+  <system:String x:Key="UpdateDownloadFailedStatus"
+    >Impossibile scaricare l'aggiornamento di {0}: {1}</system:String>
+  <system:String x:Key="UpdateInstallFailedStatus"
+    >Impossibile installare l'aggiornamento di {0}: {1}</system:String>
+  <system:String x:Key="FFNxFetchingLatest"
+    >Recupero dell'ultima versione di FFNx dal canale {0}...</system:String>
+  <system:String x:Key="FFNxCheckingChannel"
+    >Ricerca degli aggiornamenti di FFNx nel canale {0}...</system:String>
+  <system:String x:Key="ReShadeMoreInformation"
+    >Consulta {0} per maggiori informazioni.</system:String>
+  <system:String x:Key="UnsupportedConvertedSteamTitle"
+    >Questa installazione non è più supportata</system:String>
+  <system:String x:Key="UnsupportedConvertedSteamMessage"
+    >Sembra che tu stia usando una copia Steam precedentemente convertita alla versione del 1998. Installa una nuova copia da Steam e riavvia l'applicazione. L'applicazione verrà ora chiusa.</system:String>
   <system:String x:Key="LibraryLocationChanged">Percorso della libreria modificato</system:String>
-  <system:String x:Key="FFNxDownloadingTo">Download ed estrazione dell'ultima versione di FFNx dal canale {0} in {1}...</system:String>
-  <system:String x:Key="FFNxInstallFailedSeeLog">Si è verificato un errore durante l'installazione di FFNx. Consulta i registri.</system:String>
+  <system:String x:Key="FFNxDownloadingTo"
+    >Download ed estrazione dell'ultima versione di FFNx dal canale {0} in {1}...</system:String>
+  <system:String x:Key="FFNxInstallFailedSeeLog"
+    >Si è verificato un errore durante l'installazione di FFNx. Consulta i registri.</system:String>
   <system:String x:Key="SelectFileDialogTitle">Seleziona file</system:String>
   <system:String x:Key="SaveNewFileDialogTitle">Salva nuovo file</system:String>
   <system:String x:Key="DoNotAskAgain">Non chiedere di nuovo</system:String>
@@ -1328,84 +1342,133 @@ Al termine, chiudi il gioco e il launcher, quindi fai nuovamente clic su Gioca i
   <system:String x:Key="ModBatchImportError">Impossibile importare le mod: {0}</system:String>
   <system:String x:Key="PatchApplying">Applicazione del file patch {0}</system:String>
   <system:String x:Key="PatchApplied">Patch {0} applicata</system:String>
-  <system:String x:Key="PatchFailedCheckLog">Impossibile applicare la patch {0}. Consulta il registro dell'applicazione per i dettagli.</system:String>
-  <system:String x:Key="PatchFailedWithError">Impossibile applicare la patch {0}: {1}</system:String>
+  <system:String x:Key="PatchFailedCheckLog"
+    >Impossibile applicare la patch {0}. Consulta il registro dell'applicazione per i dettagli.</system:String>
+  <system:String x:Key="PatchFailedWithError"
+    >Impossibile applicare la patch {0}: {1}</system:String>
   <system:String x:Key="MegaLoginFailed">Accesso a MEGA non riuscito: {0}</system:String>
   <system:String x:Key="MegaNodeNotFound">Impossibile trovare un nodo MEGA per {0}</system:String>
-  <system:String x:Key="ControllerJoystickSetupFailed">Configurazione del joystick SDL non riuscita: {0}</system:String>
-  <system:String x:Key="ControllerGamepadInitFailed">Inizializzazione del controller SDL non riuscita: {0}</system:String>
-  <system:String x:Key="ControllerGamePathRequired">Imposta il percorso dell'eseguibile FF7 prima di assegnare i comandi del controller.</system:String>
-  <system:String x:Key="ControllerGamePathDirectoryRequired">Il percorso dell'eseguibile FF7 deve includere la cartella di gioco.</system:String>
-  <system:String x:Key="ControllerMappingsLoadFailed">Impossibile caricare le assegnazioni del controller SDL: {0}</system:String>
-  <system:String x:Key="ControllerEnumerationFailed">Impossibile elencare i controller SDL: {0}</system:String>
-  <system:String x:Key="ControllerCannotRumble">Il controller selezionato non supporta la vibrazione.</system:String>
-  <system:String x:Key="ControllerHapticTestFailed">Test aptico SDL non riuscito: {0}</system:String>
-  <system:String x:Key="ControllerRumbleTestFailed">Test della vibrazione SDL non riuscito: {0}</system:String>
+  <system:String x:Key="ControllerJoystickSetupFailed"
+    >Configurazione del joystick SDL non riuscita: {0}</system:String>
+  <system:String x:Key="ControllerGamepadInitFailed"
+    >Inizializzazione del controller SDL non riuscita: {0}</system:String>
+  <system:String x:Key="ControllerGamePathRequired"
+    >Imposta il percorso dell'eseguibile FF7 prima di assegnare i comandi del controller.</system:String>
+  <system:String x:Key="ControllerGamePathDirectoryRequired"
+    >Il percorso dell'eseguibile FF7 deve includere la cartella di gioco.</system:String>
+  <system:String x:Key="ControllerMappingsLoadFailed"
+    >Impossibile caricare le assegnazioni del controller SDL: {0}</system:String>
+  <system:String x:Key="ControllerEnumerationFailed"
+    >Impossibile elencare i controller SDL: {0}</system:String>
+  <system:String x:Key="ControllerCannotRumble"
+    >Il controller selezionato non supporta la vibrazione.</system:String>
+  <system:String x:Key="ControllerHapticTestFailed"
+    >Test aptico SDL non riuscito: {0}</system:String>
+  <system:String x:Key="ControllerRumbleTestFailed"
+    >Test della vibrazione SDL non riuscito: {0}</system:String>
   <system:String x:Key="IroPatchFiles">Patch IRO (*.irop)</system:String>
   <system:String x:Key="AllFiles">Tutti i file</system:String>
-  <system:String x:Key="Ff7ExecutableFiles">Eseguibile FF7 (ff7.exe, ff7_en.exe, FFVII.exe)</system:String>
+  <system:String x:Key="Ff7ExecutableFiles"
+    >Eseguibile FF7 (ff7.exe, ff7_en.exe, FFVII.exe)</system:String>
   <system:String x:Key="HelpOpenAbout">Informazioni</system:String>
-  <system:String x:Key="BackgroundHorizontalAlignment">Allineamento orizzontale dello sfondo:</system:String>
-  <system:String x:Key="BackgroundVerticalAlignment">Allineamento verticale dello sfondo:</system:String>
+  <system:String x:Key="BackgroundHorizontalAlignment"
+    >Allineamento orizzontale dello sfondo:</system:String>
+  <system:String x:Key="BackgroundVerticalAlignment"
+    >Allineamento verticale dello sfondo:</system:String>
   <system:String x:Key="BackgroundStretch">Adattamento dello sfondo:</system:String>
   <system:String x:Key="Automatic">Automatico</system:String>
   <system:String x:Key="ExplorerPackIro">Comprimi in IRO</system:String>
-  <system:String x:Key="FailedToUpdateRegistrySettings">Impossibile aggiornare le impostazioni del registro di Windows.</system:String>
+  <system:String x:Key="FailedToUpdateRegistrySettings"
+    >Impossibile aggiornare le impostazioni del registro di Windows.</system:String>
   <system:String x:Key="AboutWindowTitle">Informazioni su {0} v{1}</system:String>
-  <system:String x:Key="AboutWarranty">7th Heaven viene fornito così com'è, senza garanzia. Anche se faremo il possibile per offrirti supporto tramite Discord, ti preghiamo di tenerlo presente.</system:String>
+  <system:String x:Key="AboutWarranty"
+    >7th Heaven viene fornito così com'è, senza garanzia. Anche se faremo il possibile per offrirti supporto tramite Discord, ti preghiamo di tenerlo presente.</system:String>
   <system:String x:Key="AboutFfnxAttribution">7th Heaven è reso possibile da</system:String>
-  <system:String x:Key="InstallErrorQueued">Errore durante l'installazione di {0}: la mod è in coda per l'installazione.</system:String>
-  <system:String x:Key="FfnxConfigParseError">Si è verificato un errore durante l'analisi di "{0}"</system:String>
+  <system:String x:Key="InstallErrorQueued"
+    >Errore durante l'installazione di {0}: la mod è in coda per l'installazione.</system:String>
+  <system:String x:Key="FfnxConfigParseError"
+    >Si è verificato un errore durante l'analisi di "{0}"</system:String>
   <system:String x:Key="DownloadTimeHours">{0:0.0} ore</system:String>
   <system:String x:Key="DownloadTimeMinutes">{0:0.0} min</system:String>
   <system:String x:Key="DownloadTimeSeconds">{0:0.0} sec</system:String>
-  <system:String x:Key="ImportDuplicateMod">Una mod ({0} v{1}) con lo stesso ID è già presente nella libreria.</system:String>
+  <system:String x:Key="ImportDuplicateMod"
+    >Una mod ({0} v{1}) con lo stesso ID è già presente nella libreria.</system:String>
   <system:String x:Key="ImportCopyingIro">Copia del file .iro nella libreria</system:String>
   <system:String x:Key="ImportCopyingFiles">Copia dei file dalla cartella {0} / {1}</system:String>
   <system:String x:Key="ImportFinalizing">Completamento dell'importazione</system:String>
   <system:String x:Key="ImportComplete">Importazione completata</system:String>
   <system:String x:Key="ImportPatchMissing">Il file della patch non esiste in {0}</system:String>
-  <system:String x:Key="ImportReadingPatch">Lettura delle informazioni della mod dal file .irop</system:String>
-  <system:String x:Key="ImportPatchMissingXml">Impossibile applicare la patch: mod.xml non è presente nel file .irop</system:String>
-  <system:String x:Key="ImportPatchXmlFailed">Impossibile caricare mod.xml dalla patch</system:String>
-  <system:String x:Key="ImportPatchMissingId">Impossibile applicare la patch: l'ID della mod manca in mod.xml</system:String>
-  <system:String x:Key="ImportPatchMissingVersion">Impossibile applicare la patch: la versione della mod manca in mod.xml</system:String>
-  <system:String x:Key="ImportPatchModNotInstalled">Nessuna mod con ID {0} è installata</system:String>
+  <system:String x:Key="ImportReadingPatch"
+    >Lettura delle informazioni della mod dal file .irop</system:String>
+  <system:String x:Key="ImportPatchMissingXml"
+    >Impossibile applicare la patch: mod.xml non è presente nel file .irop</system:String>
+  <system:String x:Key="ImportPatchXmlFailed"
+    >Impossibile caricare mod.xml dalla patch</system:String>
+  <system:String x:Key="ImportPatchMissingId"
+    >Impossibile applicare la patch: l'ID della mod manca in mod.xml</system:String>
+  <system:String x:Key="ImportPatchMissingVersion"
+    >Impossibile applicare la patch: la versione della mod manca in mod.xml</system:String>
+  <system:String x:Key="ImportPatchModNotInstalled"
+    >Nessuna mod con ID {0} è installata</system:String>
   <system:String x:Key="ImportApplyingPatch">Applicazione della patch a '{0}'</system:String>
-  <system:String x:Key="ImportUpdatingDetails">Aggiornamento dei dettagli nella cache di '{0}'</system:String>
+  <system:String x:Key="ImportUpdatingDetails"
+    >Aggiornamento dei dettagli nella cache di '{0}'</system:String>
   <system:String x:Key="ImportReadingIroXml">Lettura dei dati mod.xml dal file .iro</system:String>
-  <system:String x:Key="ImportScanningIroFiles">Analisi dei file dell'archivio .iro {0} / {1}</system:String>
-  <system:String x:Key="ImportScanningIroMedia">Ricerca di file video e musicali nell'archivio .iro</system:String>
+  <system:String x:Key="ImportScanningIroFiles"
+    >Analisi dei file dell'archivio .iro {0} / {1}</system:String>
+  <system:String x:Key="ImportScanningIroMedia"
+    >Ricerca di file video e musicali nell'archivio .iro</system:String>
   <system:String x:Key="ImportReadingFolderXml">Lettura dei dati dal file mod.xml</system:String>
-  <system:String x:Key="ImportScanningFolderMedia">Ricerca di file video e musicali nella cartella della mod</system:String>
+  <system:String x:Key="ImportScanningFolderMedia"
+    >Ricerca di file video e musicali nella cartella della mod</system:String>
   <system:String x:Key="ImportParsingXml">Analisi delle informazioni da mod.xml</system:String>
   <system:String x:Key="ImportPatchRemovedFiles">Rimossi {0} file eliminati</system:String>
   <system:String x:Key="ImportPatchProcessedFile">Elaborato: {0}</system:String>
   <system:String x:Key="ImportPatchWroteDirectory">Directory scritta</system:String>
-  <system:String x:Key="AutoImportDuplicate">Impossibile importare la mod {0}: una mod ({1} v{2}) con lo stesso ID è già presente nella libreria.</system:String>
+  <system:String x:Key="AutoImportDuplicate"
+    >Impossibile importare la mod {0}: una mod ({1} v{2}) con lo stesso ID è già presente nella libreria.</system:String>
   <system:String x:Key="IroCreateWroteHeader">Intestazione scritta</system:String>
   <system:String x:Key="IroCreateWrittenFile">Scritto: {0}</system:String>
-  <system:String x:Key="IroCreateComplete">Completato: {0} file, {1:0.0} MB in {2} secondi</system:String>
+  <system:String x:Key="IroCreateComplete"
+    >Completato: {0} file, {1:0.0} MB in {2} secondi</system:String>
   <system:String x:Key="IroCreateAddingDeleted">Aggiunta delle voci eliminate</system:String>
   <system:String x:Key="IroCreateAddingNew">Aggiunta delle nuove voci</system:String>
   <system:String x:Key="IroCreateCheckingFile">Verifica di {0}</system:String>
   <system:String x:Key="IroErrorSignature">La firma dell'archivio non corrisponde.</system:String>
-  <system:String x:Key="IroErrorVersion">Versione dell'intestazione dell'archivio non valida: {0}.</system:String>
-  <system:String x:Key="IroErrorEmpty">Non è possibile creare un archivio senza file.</system:String>
-  <system:String x:Key="IroErrorEntryFlags">La voce {1} dell'archivio {0} ha flag non validi.</system:String>
-  <system:String x:Key="IroErrorCompressionFlags">Flag di compressione non validi: {0}.</system:String>
+  <system:String x:Key="IroErrorVersion"
+    >Versione dell'intestazione dell'archivio non valida: {0}.</system:String>
+  <system:String x:Key="IroErrorEmpty"
+    >Non è possibile creare un archivio senza file.</system:String>
+  <system:String x:Key="IroErrorEntryFlags"
+    >La voce {1} dell'archivio {0} ha flag non validi.</system:String>
+  <system:String x:Key="IroErrorCompressionFlags"
+    >Flag di compressione non validi: {0}.</system:String>
   <system:String x:Key="SettingsFf7ExeMissing">Eseguibile di FF7 non trovato: {0}</system:String>
-  <system:String x:Key="SettingsLaunchProgramMissing">Programma da avviare non trovato: {0}</system:String>
-  <system:String x:Key="SettingsExtraFolderMissing">Cartella aggiuntiva non trovata: {0}</system:String>
+  <system:String x:Key="SettingsLaunchProgramMissing"
+    >Programma da avviare non trovato: {0}</system:String>
+  <system:String x:Key="SettingsExtraFolderMissing"
+    >Cartella aggiuntiva non trovata: {0}</system:String>
   <system:String x:Key="ProfileDetailsAppVersion">Versione applicazione: {0}</system:String>
   <system:String x:Key="ProfileDetailsVersion">Versione: {0}</system:String>
   <system:String x:Key="ProfileDetailsActive">Attivo: {0}</system:String>
   <system:String x:Key="ImportedModDescription">Mod importata</system:String>
   <system:String x:Key="DownloadPatchName">{0} patch di {1} {2}</system:String>
-  <system:String x:Key="InstallErrorWithDetails">Errore durante il download/l'installazione di {0} - {1}</system:String>
+  <system:String x:Key="InstallErrorWithDetails"
+    >Errore durante il download/l'installazione di {0} - {1}</system:String>
   <system:String x:Key="PatchModNotInstalled">{0} non è installata</system:String>
   <system:String x:Key="DownloadStartingUrl">Avvio del download dall'URL: {0}</system:String>
   <system:String x:Key="DownloadFailedWithDetails">Download non riuscito: {0}</system:String>
-  <system:String x:Key="DownloadFailedReportWithDetails">Download non riuscito - Segnala il problema sul Discord di Tsunamods: {0}</system:String>
+  <system:String x:Key="DownloadFailedReportWithDetails"
+    >Download non riuscito - Segnala il problema sul Discord di Tsunamods: {0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">N/D</system:String>
+  <system:String x:Key="IroPause">Pausa</system:String>
+  <system:String x:Key="IroResume">Riprendi</system:String>
+  <system:String x:Key="IroCancelled">Annullato.</system:String>
+  <system:String x:Key="IroCancelConfirmation">Annullare questa operazione?</system:String>
+  <system:String x:Key="IroFileExists">Questo file esiste già:</system:String>
+  <system:String x:Key="IroReplace">Sostituisci</system:String>
+  <system:String x:Key="IroReplaceAll">Sostituisci tutto</system:String>
+  <system:String x:Key="IroSkip">Salta</system:String>
+  <system:String x:Key="IroSkipAll">Salta tutto</system:String>
+  <system:String x:Key="IroConfirmPackOverwrite">{0} esiste già. Sostituirlo?</system:String>
 </ResourceDictionary>

@@ -1,0 +1,65 @@
+<Window
+  x:Class="AppUI.Windows.IroFileConflictWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Style="{StaticResource MainWindowStyle}"
+  Title="{DynamicResource Warning}"
+  Width="620"
+  MinWidth="500"
+  MinHeight="200"
+  SizeToContent="Height"
+  ResizeMode="NoResize"
+  WindowStartupLocation="CenterOwner"
+>
+  <Grid Margin="18" TextElement.FontSize="13">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock Text="{DynamicResource IroFileExists}" TextWrapping="Wrap" />
+    <TextBox
+      x:Name="filePath"
+      Grid.Row="1"
+      IsReadOnly="True"
+      Margin="0,10,0,10"
+      VerticalAlignment="Top"
+    />
+    <WrapPanel Grid.Row="2" HorizontalAlignment="Right">
+      <Button
+        x:Name="replaceButton"
+        MinWidth="100"
+        Margin="0,0,8,0"
+        Content="{DynamicResource IroReplace}"
+        Click="Replace_Click"
+      />
+      <Button
+        x:Name="replaceAllButton"
+        MinWidth="100"
+        Margin="0,0,8,0"
+        Content="{DynamicResource IroReplaceAll}"
+        Click="ReplaceAll_Click"
+      />
+      <Button
+        x:Name="skipButton"
+        MinWidth="100"
+        Margin="0,0,8,0"
+        Content="{DynamicResource IroSkip}"
+        Click="Skip_Click"
+      />
+      <Button
+        x:Name="skipAllButton"
+        MinWidth="100"
+        Margin="0,0,8,0"
+        Content="{DynamicResource IroSkipAll}"
+        Click="SkipAll_Click"
+      />
+      <Button
+        x:Name="cancelConflictButton"
+        MinWidth="100"
+        Content="{DynamicResource Cancel}"
+        IsCancel="True"
+      />
+    </WrapPanel>
+  </Grid>
+</Window>

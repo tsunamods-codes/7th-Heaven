@@ -326,8 +326,11 @@ namespace AppUI.ViewModels
         /// </summary>
         internal static void LoadThemeFromFile()
         {
-            string pathToThemeFile = Path.Combine(Sys.SysFolder, "theme.xml");
+            LoadThemeFromFile(Path.Combine(Sys.SysFolder, "theme.xml"));
+        }
 
+        internal static void LoadThemeFromFile(string pathToThemeFile)
+        {
             // dark theme w/ background will be applied as the default when theme.xml file does not exist
             if (!File.Exists(pathToThemeFile))
             {

@@ -177,14 +177,20 @@ namespace Iros.Workshop
         {
             if (string.IsNullOrWhiteSpace(text))
                 return 0;
-            if (!string.IsNullOrEmpty(Name) &&
-                Name.IndexOf(text, StringComparison.InvariantCultureIgnoreCase) >= 0)
+            if (
+                !string.IsNullOrEmpty(Name)
+                && Name.IndexOf(text, StringComparison.InvariantCultureIgnoreCase) >= 0
+            )
                 return 200;
-            if (!string.IsNullOrEmpty(Description) &&
-                Description.IndexOf(text, StringComparison.InvariantCultureIgnoreCase) >= 0)
+            if (
+                !string.IsNullOrEmpty(Description)
+                && Description.IndexOf(text, StringComparison.InvariantCultureIgnoreCase) >= 0
+            )
                 return 100;
-            if (!string.IsNullOrEmpty(Author) &&
-                Author.IndexOf(text, StringComparison.InvariantCultureIgnoreCase) >= 0)
+            if (
+                !string.IsNullOrEmpty(Author)
+                && Author.IndexOf(text, StringComparison.InvariantCultureIgnoreCase) >= 0
+            )
                 return 50;
             if (Category?.IndexOf(text, StringComparison.InvariantCultureIgnoreCase) >= 0)
                 return 25;

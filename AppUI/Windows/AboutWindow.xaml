@@ -32,7 +32,8 @@
         Margin="0,5,10,5"
         FontSize="14"
         TextWrapping="Wrap"
-        Text="{Binding Message}" d:Text="The following mods are incompatible:"
+        Text="{Binding Message}"
+        d:Text="The following mods are incompatible:"
         Grid.ColumnSpan="2"
       />
 
@@ -48,7 +49,8 @@
         IsReadOnly="True"
         Background="Transparent"
         VerticalAlignment="Stretch"
-        Text="{Binding Details}" d:Text="Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details  about stuff. Here are alot of de tails about stuff. Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details about stuff. "
+        Text="{Binding Details}"
+        d:Text="Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details  about stuff. Here are alot of de tails about stuff. Here are alot of details about stuff. Here are alot of details about stuff. Here are alot of details about stuff. "
         Grid.ColumnSpan="2"
       />
     </Grid>

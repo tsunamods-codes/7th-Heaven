@@ -22,7 +22,8 @@
         Background="Transparent"
       >
         <TextBlock
-          Text="{Binding ElementName=gd, Path=DataContext.SelectedLanguage}" d:Text="Some Language"
+          Text="{Binding ElementName=gd, Path=DataContext.SelectedLanguage}"
+          d:Text="Some Language"
           Margin="0,0,15,0"
           TextWrapping="Wrap"
         />

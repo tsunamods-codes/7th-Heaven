@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
+using System.Xml.Linq;
 using AppCore;
 using AppUI.Classes;
 //using AppUI.Classes.WCF;
@@ -25,7 +26,7 @@ namespace AppUI
     /// </summary>
     public partial class App : Application
     {
-        private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+        private static readonly NLog.Logger Logger;
 
         public const string uniqueAppGuid = "F73958FA-160F-4185-AE8F-CF5B7EA89494";
 
@@ -33,8 +34,74 @@ namespace AppUI
 
         private bool hasShownErrorWindow = false;
 
+        static App()
+        {
+            Logger = CreateLogger();
+        }
+
+        internal static bool IsArchiveCommand(string argument)
+        {
+            return argument.StartsWith("/PACKIRO:", StringComparison.InvariantCultureIgnoreCase)
+                || argument.StartsWith("/UNPACKIRO:", StringComparison.InvariantCultureIgnoreCase);
+        }
+
+        private static NLog.Logger CreateLogger()
+        {
+            NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
+            // Archive processes must not reset the main instance's log.
+            if (
+                Environment.GetCommandLineArgs().Any(IsArchiveCommand)
+                && NLog.LogManager.Configuration?.FindTargetByName<NLog.Targets.FileTarget>(
+                    "logfile"
+                )
+                    is NLog.Targets.FileTarget target
+            )
+            {
+                target.FileName = Path.Combine(
+                    AppContext.BaseDirectory,
+                    "7thWorkshop",
+                    "iro-operations.log"
+                );
+                target.DeleteOldFileOnStartup = false;
+                target.KeepFileOpen = false;
+                NLog.LogManager.ReconfigExistingLoggers();
+            }
+
+            return logger;
+        }
+
         protected override void OnStartup(StartupEventArgs e)
         {
+            string archiveCommand = e.Args.FirstOrDefault(IsArchiveCommand);
+
+            if (archiveCommand != null)
+            {
+                StartupUri = new Uri("Windows\\IroProgressWindow.xaml", UriKind.Relative);
+                // Accessing Sys.Settings would also initialize and clean shared working files.
+                string workshopFolder = Path.Combine(AppContext.BaseDirectory, "7thWorkshop");
+                string settingsFile = Path.Combine(workshopFolder, "settings.xml");
+                string language = null;
+                if (File.Exists(settingsFile))
+                {
+                    try
+                    {
+                        language = XDocument.Load(settingsFile).Root?.Element("AppLanguage")?.Value;
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Warn(ex, "Unable to load the saved application language.");
+                    }
+                }
+                SetLanguageDictionary(
+                    string.IsNullOrWhiteSpace(language) ? GetCultureFromCurrentThread() : language,
+                    updateSettings: false
+                );
+                base.OnStartup(e);
+                SetupExceptionHandling();
+                ThemeSettingsViewModel.LoadThemeFromFile(Path.Combine(workshopFolder, "theme.xml"));
+                return;
+            }
+
             bool isNewInstance;
 
             // Create a named mutex, which allows only one instance of the application.
@@ -87,10 +154,7 @@ namespace AppUI
             }
         }
 
-        internal static void ProcessCommandLineArgs(
-            string[] args,
-            bool closeAfterProcessing = false
-        )
+        internal static void ProcessCommandLineArgs(string[] args)
         {
             bool hasLaunchCommand = args.Any(s =>
                 s.Equals("/LAUNCH", StringComparison.InvariantCultureIgnoreCase)
@@ -325,114 +389,6 @@ namespace AppUI
                         importer.ImportProgressChanged -= ModPatchImportProgressChanged;
                     }
                 }
-                else if (parm.StartsWith("/PACKIRO:", StringComparison.InvariantCultureIgnoreCase))
-                {
-                    string pathToFolder;
-
-                    try
-                    {
-                        pathToFolder = parm.Substring(9);
-                        string folderName = new DirectoryInfo(pathToFolder).Name;
-                        string parentDir = new DirectoryInfo(pathToFolder).Parent.FullName;
-
-                        PackIroViewModel packViewModel = new PackIroViewModel()
-                        {
-                            PathToSourceFolder = pathToFolder,
-                            PathToOutputFile = Path.Combine(parentDir, $"{folderName}.iro"),
-                        };
-
-                        Sys.Message(
-                            new WMessage(
-                                string.Format(
-                                    ResourceHelper.Get(StringKey.PackingIntoIro),
-                                    folderName
-                                ),
-                                true
-                            )
-                        );
-
-                        Task packTask = packViewModel.PackIro();
-                        packTask.ContinueWith(
-                            (result) =>
-                            {
-                                Sys.Message(new WMessage(packViewModel.StatusText, true));
-
-                                if (closeAfterProcessing)
-                                {
-                                    ShutdownApp();
-                                }
-                            }
-                        );
-                    }
-                    catch (Exception e)
-                    {
-                        Sys.Message(
-                            new WMessage(
-                                ResourceHelper.Get(StringKey.FailedToPackIntoIro),
-                                WMessageLogLevel.Error,
-                                e
-                            )
-                            {
-                                IsImportant = true,
-                            }
-                        );
-                    }
-                }
-                else if (
-                    parm.StartsWith("/UNPACKIRO:", StringComparison.InvariantCultureIgnoreCase)
-                )
-                {
-                    string pathToIro;
-
-                    try
-                    {
-                        pathToIro = parm.Substring(11);
-                        string fileName = Path.GetFileNameWithoutExtension(pathToIro);
-                        string pathToDir = Path.GetDirectoryName(pathToIro);
-
-                        UnpackIroViewModel unpackViewModel = new UnpackIroViewModel()
-                        {
-                            PathToIroFile = pathToIro,
-                            PathToOutputFolder = Path.Combine(pathToDir, fileName),
-                        };
-
-                        Sys.Message(
-                            new WMessage(
-                                string.Format(
-                                    ResourceHelper.Get(StringKey.UnpackingIroIntoSubfolder),
-                                    fileName
-                                ),
-                                true
-                            )
-                        );
-
-                        Task unpackTask = unpackViewModel.UnpackIro();
-                        unpackTask.ContinueWith(
-                            (result) =>
-                            {
-                                Sys.Message(new WMessage(unpackViewModel.StatusText, true));
-
-                                if (closeAfterProcessing)
-                                {
-                                    ShutdownApp();
-                                }
-                            }
-                        );
-                    }
-                    catch (Exception e)
-                    {
-                        Sys.Message(
-                            new WMessage(
-                                ResourceHelper.Get(StringKey.FailedToUnpackIro),
-                                WMessageLogLevel.Error,
-                                e
-                            )
-                            {
-                                IsImportant = true,
-                            }
-                        );
-                    }
-                }
             }
         }
 
@@ -528,7 +484,7 @@ namespace AppUI
             return Thread.CurrentThread.CurrentCulture.ToString();
         }
 
-        internal void SetLanguageDictionary(string cultureCode)
+        internal void SetLanguageDictionary(string cultureCode, bool updateSettings = true)
         {
             ResourceDictionary dict = new ResourceDictionary();
 
@@ -590,7 +546,8 @@ namespace AppUI
                     break;
             }
 
-            Sys.Settings.AppLanguage = cultureCode;
+            if (updateSettings)
+                Sys.Settings.AppLanguage = cultureCode;
 
             for (int i = this.Resources.MergedDictionaries.Count - 1; i >= 0; i--)
             {

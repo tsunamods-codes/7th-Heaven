@@ -179,7 +179,6 @@
   <!--Chunk Tool Window-->
   <system:String x:Key="OutputFolderLabel">出力フォルダー：</system:String>
 
-
   <system:String x:Key="Extract">抽出</system:String>
 
   <!--Configure Mod Window-->
@@ -237,7 +236,6 @@
 作者を信頼し、リスクを理解している場合に限り、このMODを有効にしてください。コードの実行は自己責任となります。
 
 それでもこのMODを有効にしますか？</system:String>
-
 
   <system:String x:Key="SubscriptionIsAlreadyAdded"
     >{0}はすでに購読カタログに追加されています</system:String>
@@ -516,10 +514,7 @@
   <system:String x:Key="EnterPathToFolderContainingIroFilesOrModFolders"
     >.iroファイルまたはMODフォルダーを含むフォルダーのパスを入力してください</system:String>
 
-
-
   <system:String x:Key="Info">情報</system:String>
-
 
   <!--OpenProfileWindow Strings-->
   <system:String x:Key="LoadProfile">プロファイルを読み込む</system:String>
@@ -613,7 +608,6 @@
   <system:String x:Key="UnpackingComplete">展開が完了しました！</system:String>
 
   <system:String x:Key="Add">追加</system:String>
-
 
   <!--ConfigureGLWindow.xaml.cs Strings-->
   <system:String x:Key="FailedToReadRequiredSpecXmlFile"
@@ -995,7 +989,6 @@
   <system:String x:Key="NoDownloadSelected">ダウンロードが選択されていません</system:String>
   <system:String x:Key="SelectAModFirst">最初にMODを選択してください</system:String>
 
-
   <system:String x:Key="ModNotActiveOnlyActivatedModsCanBeConfigured"
     >MODが有効になっていません。設定できるのは有効にされたMODのみです</system:String>
 
@@ -1027,7 +1020,6 @@
   <system:String x:Key="OriginalIro">元のIRO：</system:String>
   <system:String x:Key="SourceIro">ソースIRO：</system:String>
 
-
   <system:String x:Key="GeneralSettingsTitle">一般設定</system:String>
 
   <system:String x:Key="Greek">ギリシャ語</system:String>
@@ -1038,7 +1030,6 @@
     >MOD{0}、設定{1}：互換性のあるオプションが見つかりません。以下のMODが設定方法を制限しています：\n\n{2}</system:String>
   <system:String x:Key="ModChangedSettingTo">MOD{0}：設定{1}を{2}に変更しました</system:String>
 
-
   <system:String x:Key="SaveAsIroTitle">.iroとして保存</system:String>
   <system:String x:Key="SaveAsIropTitle">.iropとして保存</system:String>
 
@@ -1046,7 +1037,6 @@
     >.iroアーカイブにパックするすべての MODファイルが含まれているフォルダーを選択してください</system:String>
   <system:String x:Key="SelectFolderToOutputUnpackedFiles"
     >展開したファイルの出力フォルダーを選択してください</system:String>
-
 
   <system:String x:Key="ClickToSelectFf7ExeFile">クリックしてFF7のEXEファイルを選択</system:String>
   <system:String x:Key="ClickToSelectWhereYourMovieFolderIs"
@@ -1160,8 +1150,6 @@
 
   <system:String x:Key="ModManagerForFinalFantasy7"
     >ファイナルファンタジーVII用のMODマネージャー（TSUNAMODSチームによるメンテナンス）</system:String>
-
-
 
   <system:String x:Key="Miscellaneous">その他</system:String>
   <system:String x:Key="Animations">アニメーション</system:String>
@@ -1298,34 +1286,53 @@
   <system:String x:Key="ControlsSaved">コントロール設定を保存しました</system:String>
   <system:String x:Key="ControlsUpdated">ゲーム内のコントロール設定を更新しました</system:String>
   <system:String x:Key="PrimaryDisplay">メインディスプレイ</system:String>
-  <system:String x:Key="ModUnavailableForGameLanguage">選択したゲームの言語では使用できません</system:String>
+  <system:String x:Key="ModUnavailableForGameLanguage"
+    >選択したゲームの言語では使用できません</system:String>
   <system:String x:Key="UpdateNoUpdateFound">更新は見つかりませんでした</system:String>
   <system:String x:Key="UpdateFound">更新が見つかりました！</system:String>
   <system:String x:Key="UpdateVersionCurrent">{0}は最新バージョンです！</system:String>
-  <system:String x:Key="UpdateDowngradeConfirm">{0}の現在のバージョンは、選択したチャンネルに提供されているバージョンより新しいです。\n\n現在インストールされているバージョン：{1}\n提供されているバージョン：{2}\n\nダウングレードしますか？</system:String>
-  <system:String x:Key="UpdateCheckFailed">{0}の更新確認中にエラーが発生しました。しばらくしてからもう一度試してください</system:String>
-  <system:String x:Key="FFNxUpdateConfirm">新しいFFNxドライバーのバージョンが見つかりました！\n\n現在インストールされているバージョン：{0}\n最新バージョン：{1}\n\n更新しますか？</system:String>
+  <system:String x:Key="UpdateDowngradeConfirm"
+    >{0}の現在のバージョンは、選択したチャンネルに提供されているバージョンより新しいです。\n\n現在インストールされているバージョン：{1}\n提供されているバージョン：{2}\n\nダウングレードしますか？</system:String>
+  <system:String x:Key="UpdateCheckFailed"
+    >{0}の更新確認中にエラーが発生しました。しばらくしてからもう一度試してください</system:String>
+  <system:String x:Key="FFNxUpdateConfirm"
+    >新しいFFNxドライバーのバージョンが見つかりました！\n\n現在インストールされているバージョン：{0}\n最新バージョン：{1}\n\n更新しますか？</system:String>
   <system:String x:Key="UpdateSuccess">成功</system:String>
   <system:String x:Key="UpdateDownloadingFrom">{0}の更新{1}をダウンロード中…</system:String>
-  <system:String x:Key="UpdateDownloadFailed">{0}の更新のダウンロード中にエラーが発生しました。しばらくしてからもう一度試してください</system:String>
-  <system:String x:Key="UpdateInstallFailed">{0}の更新のインストール中にエラーが発生しました。しばらくしてからもう一度試してください</system:String>
-  <system:String x:Key="UpdateInstalled">{0}をバージョン{1}に更新しました。\n\nお楽しみください！</system:String>
+  <system:String x:Key="UpdateDownloadFailed"
+    >{0}の更新のダウンロード中にエラーが発生しました。しばらくしてからもう一度試してください</system:String>
+  <system:String x:Key="UpdateInstallFailed"
+    >{0}の更新のインストール中にエラーが発生しました。しばらくしてからもう一度試してください</system:String>
+  <system:String x:Key="UpdateInstalled"
+    >{0}をバージョン{1}に更新しました。\n\nお楽しみください！</system:String>
   <system:String x:Key="UpdateInstalledStatus">{0}をバージョン{1}に更新しました</system:String>
-  <system:String x:Key="UpdateExtractedStatus">{0}のバージョン{1}を展開しました。更新を開始できます</system:String>
-  <system:String x:Key="AppUpdateDownloaded">バージョン{0}を正常にダウンロードしました。\n\nこれから更新を開始します。更新が完了すると、7th Heavenは自動的に再起動します。\n\nお楽しみください！</system:String>
-  <system:String x:Key="AppUpdateRunFailed">7th Heavenの更新中にエラーが発生しました。詳細はログを確認してください</system:String>
-  <system:String x:Key="UpdateParseFailedStatus">{1}にある{0}のリリース情報JSONを解析できませんでした</system:String>
-  <system:String x:Key="UpdateFetchFailedStatus">{1}から{0}の更新を取得できませんでした</system:String>
-  <system:String x:Key="UpdateDownloadFailedStatus">{0}の更新{1}をダウンロードできませんでした</system:String>
-  <system:String x:Key="UpdateInstallFailedStatus">{0}の更新{1}をインストールできませんでした</system:String>
-  <system:String x:Key="FFNxFetchingLatest">チャンネル{0}から最新のFFNxのバージョンを取得中…</system:String>
+  <system:String x:Key="UpdateExtractedStatus"
+    >{0}のバージョン{1}を展開しました。更新を開始できます</system:String>
+  <system:String x:Key="AppUpdateDownloaded"
+    >バージョン{0}を正常にダウンロードしました。\n\nこれから更新を開始します。更新が完了すると、7th Heavenは自動的に再起動します。\n\nお楽しみください！</system:String>
+  <system:String x:Key="AppUpdateRunFailed"
+    >7th Heavenの更新中にエラーが発生しました。詳細はログを確認してください</system:String>
+  <system:String x:Key="UpdateParseFailedStatus"
+    >{1}にある{0}のリリース情報JSONを解析できませんでした</system:String>
+  <system:String x:Key="UpdateFetchFailedStatus"
+    >{1}から{0}の更新を取得できませんでした</system:String>
+  <system:String x:Key="UpdateDownloadFailedStatus"
+    >{0}の更新{1}をダウンロードできませんでした</system:String>
+  <system:String x:Key="UpdateInstallFailedStatus"
+    >{0}の更新{1}をインストールできませんでした</system:String>
+  <system:String x:Key="FFNxFetchingLatest"
+    >チャンネル{0}から最新のFFNxのバージョンを取得中…</system:String>
   <system:String x:Key="FFNxCheckingChannel">チャンネル{0}にFFNxの更新を確認中…</system:String>
   <system:String x:Key="ReShadeMoreInformation">詳細は{0}を参照してください</system:String>
-  <system:String x:Key="UnsupportedConvertedSteamTitle">このインストールはサポート対象外になりました</system:String>
-  <system:String x:Key="UnsupportedConvertedSteamMessage">Steam版から1998年版に変換したゲームを使用しているようです。Steamから新しいゲームをインストールし、7th Heavenを再起動してください。7th Heavenを終了します</system:String>
+  <system:String x:Key="UnsupportedConvertedSteamTitle"
+    >このインストールはサポート対象外になりました</system:String>
+  <system:String x:Key="UnsupportedConvertedSteamMessage"
+    >Steam版から1998年版に変換したゲームを使用しているようです。Steamから新しいゲームをインストールし、7th Heavenを再起動してください。7th Heavenを終了します</system:String>
   <system:String x:Key="LibraryLocationChanged">ライブラリのパスが変更されました</system:String>
-  <system:String x:Key="FFNxDownloadingTo">FFNxの最新バージョン{0}をダウンロードして、{1}に展開中…</system:String>
-  <system:String x:Key="FFNxInstallFailedSeeLog">FFNxのインストール中にエラーが発生しました。ログを確認してください</system:String>
+  <system:String x:Key="FFNxDownloadingTo"
+    >FFNxの最新バージョン{0}をダウンロードして、{1}に展開中…</system:String>
+  <system:String x:Key="FFNxInstallFailedSeeLog"
+    >FFNxのインストール中にエラーが発生しました。ログを確認してください</system:String>
   <system:String x:Key="SelectFileDialogTitle">ファイルを選択</system:String>
   <system:String x:Key="SaveNewFileDialogTitle">新しいファイルを保存</system:String>
   <system:String x:Key="DoNotAskAgain">今後、このメッセージを表示しない</system:String>
@@ -1350,89 +1357,137 @@
   <system:String x:Key="ThemeXmlFiles">テーマのXMLファイル（*.xml）</system:String>
   <system:String x:Key="ModImportSucceeded">{0}を正常にインポートしました！</system:String>
   <system:String x:Key="ModPatchSucceeded">パッチ{0}を正常に適用しました！</system:String>
-  <system:String x:Key="ModBatchImportSucceeded">{0}個のMODを正常にインポートしました！</system:String>
+  <system:String x:Key="ModBatchImportSucceeded"
+    >{0}個のMODを正常にインポートしました！</system:String>
   <system:String x:Key="ModBatchImportError">MODをインポートできませんでした：{0}</system:String>
   <system:String x:Key="PatchApplying">パッチファイル{0}を適用中…</system:String>
   <system:String x:Key="PatchApplied">パッチ{0}を適用しました</system:String>
-  <system:String x:Key="PatchFailedCheckLog">パッチ{0}を適用できませんでした。詳細はログを確認してください</system:String>
+  <system:String x:Key="PatchFailedCheckLog"
+    >パッチ{0}を適用できませんでした。詳細はログを確認してください</system:String>
   <system:String x:Key="PatchFailedWithError">パッチ{0}を適用できませんでした：{1}</system:String>
   <system:String x:Key="MegaLoginFailed">MEGAへのログインに失敗しました：{0}</system:String>
   <system:String x:Key="MegaNodeNotFound">{0}のMEGAノードが見つかりませんでした</system:String>
-  <system:String x:Key="ControllerJoystickSetupFailed">SDLジョイスティックの設定に失敗しました：{0}</system:String>
-  <system:String x:Key="ControllerGamepadInitFailed">SDLゲームパッドの初期化に失敗しました：{0}</system:String>
-  <system:String x:Key="ControllerGamePathRequired">コントローラーの入力を割り当てる前に、FF7のEXEファイルのパスを設定してください</system:String>
-  <system:String x:Key="ControllerGamePathDirectoryRequired">FF7のEXEファイルのパスには、ゲームのフォルダーを指定する必要があります</system:String>
-  <system:String x:Key="ControllerMappingsLoadFailed">SDLゲームパッドの割り当て設定を読み込めませんでした：{0}</system:String>
-  <system:String x:Key="ControllerEnumerationFailed">SDLコントローラーの列挙に失敗しました：{0}</system:String>
-  <system:String x:Key="ControllerCannotRumble">選択したコントローラーは振動機能に対応していません</system:String>
-  <system:String x:Key="ControllerHapticTestFailed">SDLハプティクスのテストに失敗しました：{0}</system:String>
-  <system:String x:Key="ControllerRumbleTestFailed">SDL振動機能のテストに失敗しました：{0}</system:String>
+  <system:String x:Key="ControllerJoystickSetupFailed"
+    >SDLジョイスティックの設定に失敗しました：{0}</system:String>
+  <system:String x:Key="ControllerGamepadInitFailed"
+    >SDLゲームパッドの初期化に失敗しました：{0}</system:String>
+  <system:String x:Key="ControllerGamePathRequired"
+    >コントローラーの入力を割り当てる前に、FF7のEXEファイルのパスを設定してください</system:String>
+  <system:String x:Key="ControllerGamePathDirectoryRequired"
+    >FF7のEXEファイルのパスには、ゲームのフォルダーを指定する必要があります</system:String>
+  <system:String x:Key="ControllerMappingsLoadFailed"
+    >SDLゲームパッドの割り当て設定を読み込めませんでした：{0}</system:String>
+  <system:String x:Key="ControllerEnumerationFailed"
+    >SDLコントローラーの列挙に失敗しました：{0}</system:String>
+  <system:String x:Key="ControllerCannotRumble"
+    >選択したコントローラーは振動機能に対応していません</system:String>
+  <system:String x:Key="ControllerHapticTestFailed"
+    >SDLハプティクスのテストに失敗しました：{0}</system:String>
+  <system:String x:Key="ControllerRumbleTestFailed"
+    >SDL振動機能のテストに失敗しました：{0}</system:String>
   <system:String x:Key="IroPatchFiles">IROパッチ（*.irop）</system:String>
   <system:String x:Key="AllFiles">すべてのファイル</system:String>
-  <system:String x:Key="Ff7ExecutableFiles">FF7の実行ファイル（ff7.exe、ff7_en.exe、FFVII.exe）</system:String>
+  <system:String x:Key="Ff7ExecutableFiles"
+    >FF7の実行ファイル（ff7.exe、ff7_en.exe、FFVII.exe）</system:String>
   <system:String x:Key="ControlsDisabledBackground">無効なコントロールの背景：</system:String>
   <system:String x:Key="ControlsDisabledForeground">無効なコントロールの前景：</system:String>
   <system:String x:Key="GameLauncherSettings">ゲームランチャー設定</system:String>
-  <system:String x:Key="ClickToSelectWhereYourModLibraryIs">クリックしてMODのライブラリのパスを選択</system:String>
+  <system:String x:Key="ClickToSelectWhereYourModLibraryIs"
+    >クリックしてMODのライブラリのパスを選択</system:String>
   <system:String x:Key="Cancelling">キャンセル中…</system:String>
   <system:String x:Key="Automatic">自動</system:String>
   <system:String x:Key="ExplorerPackIro">IROにパック</system:String>
-  <system:String x:Key="FailedToUpdateRegistrySettings">Windowsレジストリの設定を更新できませんでした</system:String>
+  <system:String x:Key="FailedToUpdateRegistrySettings"
+    >Windowsレジストリの設定を更新できませんでした</system:String>
   <system:String x:Key="AboutWindowTitle">{0} v{1}について</system:String>
-  <system:String x:Key="AboutWarranty">7th Heavenは無保証で提供されています。Discordを通じてできる限りサポートを行いますが、この点をご理解ください。</system:String>
-  <system:String x:Key="AboutFfnxAttribution">7th Heavenは、次のプロジェクトのおかげで実現しています：</system:String>
-  <system:String x:Key="InstallErrorQueued">{0}のインストール中にエラーが発生しました。MODはインストール待ちの状態です</system:String>
+  <system:String x:Key="AboutWarranty"
+    >7th Heavenは無保証で提供されています。Discordを通じてできる限りサポートを行いますが、この点をご理解ください。</system:String>
+  <system:String x:Key="AboutFfnxAttribution"
+    >7th Heavenは、次のプロジェクトのおかげで実現しています：</system:String>
+  <system:String x:Key="InstallErrorQueued"
+    >{0}のインストール中にエラーが発生しました。MODはインストール待ちの状態です</system:String>
   <system:String x:Key="FfnxConfigParseError">{0}の解析中にエラーが発生しました</system:String>
   <system:String x:Key="DownloadTimeHours">{0:0.0}時間</system:String>
   <system:String x:Key="DownloadTimeMinutes">{0:0.0}分</system:String>
   <system:String x:Key="DownloadTimeSeconds">{0:0.0}秒</system:String>
-  <system:String x:Key="ImportDuplicateMod">同じIDのMOD（{0} v{1}）がすでにライブラリに存在します</system:String>
+  <system:String x:Key="ImportDuplicateMod"
+    >同じIDのMOD（{0} v{1}）がすでにライブラリに存在します</system:String>
   <system:String x:Key="ImportCopyingIro">.iroファイルをライブラリにコピー中…</system:String>
-  <system:String x:Key="ImportCopyingFiles">フォルダーからファイルをコピー中…（{0}／{1}）</system:String>
+  <system:String x:Key="ImportCopyingFiles"
+    >フォルダーからファイルをコピー中…（{0}／{1}）</system:String>
   <system:String x:Key="ImportFinalizing">インポートを完了中…</system:String>
   <system:String x:Key="ImportComplete">インポートを完了しました</system:String>
-  <system:String x:Key="ImportPatchMissing">パッチファイルが次のパスに見つかりません：{0}</system:String>
+  <system:String x:Key="ImportPatchMissing"
+    >パッチファイルが次のパスに見つかりません：{0}</system:String>
   <system:String x:Key="ImportReadingPatch">.iropファイルからMODの情報を取得中…</system:String>
-  <system:String x:Key="ImportPatchMissingXml">.iropパッチにmod.xmlファイルがないため、パッチを適用できませんでした</system:String>
-  <system:String x:Key="ImportPatchXmlFailed">パッチからmod.xmlファイルを読み込めませんでした</system:String>
-  <system:String x:Key="ImportPatchMissingId">パッチのmod.xmlファイルにMOD IDが指定されていないため、パッチを適用できませんでした</system:String>
-  <system:String x:Key="ImportPatchMissingVersion">パッチのmod.xmlファイルにMODのバージョンが指定されていないため、パッチを適用できませんでした</system:String>
-  <system:String x:Key="ImportPatchModNotInstalled">IDが{0}のMODはインストールされていません</system:String>
+  <system:String x:Key="ImportPatchMissingXml"
+    >.iropパッチにmod.xmlファイルがないため、パッチを適用できませんでした</system:String>
+  <system:String x:Key="ImportPatchXmlFailed"
+    >パッチからmod.xmlファイルを読み込めませんでした</system:String>
+  <system:String x:Key="ImportPatchMissingId"
+    >パッチのmod.xmlファイルにMOD IDが指定されていないため、パッチを適用できませんでした</system:String>
+  <system:String x:Key="ImportPatchMissingVersion"
+    >パッチのmod.xmlファイルにMODのバージョンが指定されていないため、パッチを適用できませんでした</system:String>
+  <system:String x:Key="ImportPatchModNotInstalled"
+    >IDが{0}のMODはインストールされていません</system:String>
   <system:String x:Key="ImportApplyingPatch">{0}にパッチを適用中…</system:String>
   <system:String x:Key="ImportUpdatingDetails">{0}のキャッシュ済み詳細情報を更新中…</system:String>
   <system:String x:Key="ImportReadingIroXml">.iroからmod.xmlのデータを取得中…</system:String>
-  <system:String x:Key="ImportScanningIroFiles">.iroアーカイブのファイルをスキャン中…（{0}／{1}）</system:String>
-  <system:String x:Key="ImportScanningIroMedia">.iroアーカイブの動画・音楽ファイルをスキャン中…</system:String>
+  <system:String x:Key="ImportScanningIroFiles"
+    >.iroアーカイブのファイルをスキャン中…（{0}／{1}）</system:String>
+  <system:String x:Key="ImportScanningIroMedia"
+    >.iroアーカイブの動画・音楽ファイルをスキャン中…</system:String>
   <system:String x:Key="ImportReadingFolderXml">ファイルからmod.xmlのデータを取得中…</system:String>
-  <system:String x:Key="ImportScanningFolderMedia">MODフォルダーの動画・音楽ファイルをスキャン中…</system:String>
+  <system:String x:Key="ImportScanningFolderMedia"
+    >MODフォルダーの動画・音楽ファイルをスキャン中…</system:String>
   <system:String x:Key="ImportParsingXml">mod.xmlから情報を解析中…</system:String>
-  <system:String x:Key="ImportPatchRemovedFiles">{0}個の削除済みファイルを取り除きました</system:String>
+  <system:String x:Key="ImportPatchRemovedFiles"
+    >{0}個の削除済みファイルを取り除きました</system:String>
   <system:String x:Key="ImportPatchProcessedFile">{0}を処理しました</system:String>
   <system:String x:Key="ImportPatchWroteDirectory">フォルダーを書き込みました</system:String>
-  <system:String x:Key="AutoImportDuplicate">MOD{0}をインポートできませんでした。同じIDのMOD（{1} v{2}）がすでにライブラリに存在します</system:String>
+  <system:String x:Key="AutoImportDuplicate"
+    >MOD{0}をインポートできませんでした。同じIDのMOD（{1} v{2}）がすでにライブラリに存在します</system:String>
   <system:String x:Key="IroCreateWroteHeader">ヘッダーを書き込みました</system:String>
   <system:String x:Key="IroCreateWrittenFile">{0}を書き込みました</system:String>
-  <system:String x:Key="IroCreateComplete">完了：{0}個のファイル、合計{1:0.0}MB、所要時間{2}秒</system:String>
+  <system:String x:Key="IroCreateComplete"
+    >完了：{0}個のファイル、合計{1:0.0}MB、所要時間{2}秒</system:String>
   <system:String x:Key="IroCreateAddingDeleted">削除されたエントリを追加中…</system:String>
   <system:String x:Key="IroCreateAddingNew">新しいエントリを追加中…s</system:String>
   <system:String x:Key="IroCreateCheckingFile">{0}を確認中…</system:String>
   <system:String x:Key="IroErrorSignature">アーカイブのシグネチャが一致しません</system:String>
   <system:String x:Key="IroErrorVersion">アーカイブヘッダーのバージョン{0}が無効です</system:String>
-  <system:String x:Key="IroErrorEmpty">ファイルが含まれていないアーカイブは作成できません</system:String>
-  <system:String x:Key="IroErrorEntryFlags">アーカイブ{0}のエントリ{1}に無効なフラグが設定されています</system:String>
+  <system:String x:Key="IroErrorEmpty"
+    >ファイルが含まれていないアーカイブは作成できません</system:String>
+  <system:String x:Key="IroErrorEntryFlags"
+    >アーカイブ{0}のエントリ{1}に無効なフラグが設定されています</system:String>
   <system:String x:Key="IroErrorCompressionFlags">圧縮フラグが無効です：{0}</system:String>
   <system:String x:Key="SettingsFf7ExeMissing">FF7のEXEファイルが見つかりません：{0}</system:String>
-  <system:String x:Key="SettingsLaunchProgramMissing">起動するプログラムが見つかりません：{0}</system:String>
-  <system:String x:Key="SettingsExtraFolderMissing">追加フォルダーが見つかりません：{0}</system:String>
+  <system:String x:Key="SettingsLaunchProgramMissing"
+    >起動するプログラムが見つかりません：{0}</system:String>
+  <system:String x:Key="SettingsExtraFolderMissing"
+    >追加フォルダーが見つかりません：{0}</system:String>
   <system:String x:Key="ProfileDetailsAppVersion">アプリケーションのバージョン：{0}</system:String>
   <system:String x:Key="ProfileDetailsVersion">バージョン：{0}</system:String>
   <system:String x:Key="ProfileDetailsActive">有効：{0}</system:String>
   <system:String x:Key="ImportedModDescription">インポートされたMOD</system:String>
   <system:String x:Key="DownloadPatchName">{0}{1}パッチ{2}</system:String>
-  <system:String x:Key="InstallErrorWithDetails">{0}のダウンロード・インストール中にエラーが発生しました：{1}</system:String>
+  <system:String x:Key="InstallErrorWithDetails"
+    >{0}のダウンロード・インストール中にエラーが発生しました：{1}</system:String>
   <system:String x:Key="PatchModNotInstalled">{0}はインストールされていません</system:String>
-  <system:String x:Key="DownloadStartingUrl">次のリンクからダウンロードを開始します：{0}</system:String>
+  <system:String x:Key="DownloadStartingUrl"
+    >次のリンクからダウンロードを開始します：{0}</system:String>
   <system:String x:Key="DownloadFailedWithDetails">ダウンロードに失敗しました：{0}</system:String>
-  <system:String x:Key="DownloadFailedReportWithDetails">ダウンロードに失敗しました。TsunamodsのDiscordで報告してください：{0}</system:String>
+  <system:String x:Key="DownloadFailedReportWithDetails"
+    >ダウンロードに失敗しました。TsunamodsのDiscordで報告してください：{0}</system:String>
   <system:String x:Key="DownloadSpeedNotApplicable">該当なし</system:String>
+  <system:String x:Key="IroPause">一時停止</system:String>
+  <system:String x:Key="IroResume">再開</system:String>
+  <system:String x:Key="IroCancelled">キャンセルしました。</system:String>
+  <system:String x:Key="IroCancelConfirmation">この操作をキャンセルしますか？</system:String>
+  <system:String x:Key="IroFileExists">このファイルは既に存在します：</system:String>
+  <system:String x:Key="IroReplace">置換</system:String>
+  <system:String x:Key="IroReplaceAll">すべて置換</system:String>
+  <system:String x:Key="IroSkip">スキップ</system:String>
+  <system:String x:Key="IroSkipAll">すべてスキップ</system:String>
+  <system:String x:Key="IroConfirmPackOverwrite">{0}は既に存在します。置換しますか？</system:String>
 </ResourceDictionary>

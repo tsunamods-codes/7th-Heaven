@@ -45,7 +45,7 @@ namespace AppUI
 
             SetWindowSizeAndLocation();
 
-            App.ProcessCommandLineArgs(Environment.GetCommandLineArgs(), true);
+            App.ProcessCommandLineArgs(Environment.GetCommandLineArgs());
 
             InitColumnSettings();
             UpdateSupportBannerPosition();

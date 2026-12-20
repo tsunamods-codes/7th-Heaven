@@ -118,51 +118,167 @@ namespace AppUI.ViewModels
             return isValid;
         }
 
-        internal Task UnpackIro()
+        internal async Task<bool> UnpackIro(Window owner, IroOperationControl control = null)
         {
             string pathToOutput = PathToOutputFolder;
             string pathToIro = PathToIroFile;
 
             IsUnpacking = true;
 
-            Task unpackTask = Task.Factory.StartNew(() =>
+            try
             {
-                using (AppWrapper.IrosArc arc = new AppWrapper.IrosArc(pathToIro))
+                await Task.Run(() =>
                 {
-                    List<string> files = arc.AllFileNames().ToList();
-                    int count = 0;
-                    foreach (string file in files)
+                    using (AppWrapper.IrosArc arc = new AppWrapper.IrosArc(pathToIro))
                     {
-                        string path = Path.Combine(pathToOutput, file);
+                        List<string> files = arc.AllFileNames().ToList();
+                        int count = 0;
+                        IroFileConflictChoice? applyToAll = null;
+                        foreach (string file in files)
+                        {
+                            control?.Checkpoint();
+                            string path = Path.Combine(pathToOutput, file);
 
-                        Directory.CreateDirectory(Path.GetDirectoryName(path));
-                        File.WriteAllBytes(path, arc.GetBytes(file));
+                            IroProgress(1.0 * count / files.Count, file);
+                            ExtractionDecision decision = ResolveConflict(
+                                path,
+                                owner,
+                                control,
+                                ref applyToAll
+                            );
+                            if (decision == ExtractionDecision.Skip)
+                            {
+                                count++;
+                                IroProgress(1.0 * count / files.Count, file);
+                                continue;
+                            }
 
-                        count++;
-                        IroProgress(1.0 * count / files.Count, file);
+                            byte[] data = arc.GetBytes(file);
+                            control?.Checkpoint();
+                            Directory.CreateDirectory(Path.GetDirectoryName(path));
+                            string temporaryFile = Path.Combine(
+                                Path.GetDirectoryName(path),
+                                $".7h-{Guid.NewGuid():N}.tmp"
+                            );
+                            bool temporaryCreated = false;
+                            try
+                            {
+                                using (
+                                    var output = new FileStream(temporaryFile, FileMode.CreateNew)
+                                )
+                                {
+                                    temporaryCreated = true;
+                                    for (int offset = 0; offset < data.Length; )
+                                    {
+                                        control?.Checkpoint();
+                                        int length = Math.Min(1024 * 1024, data.Length - offset);
+                                        output.Write(data, offset, length);
+                                        offset += length;
+                                    }
+                                }
+
+                                while (decision != ExtractionDecision.Skip)
+                                {
+                                    control?.Checkpoint();
+                                    if (decision == ExtractionDecision.Replace)
+                                    {
+                                        File.Move(temporaryFile, path, true);
+                                        temporaryCreated = false;
+                                        break;
+                                    }
+
+                                    try
+                                    {
+                                        File.Move(temporaryFile, path);
+                                        temporaryCreated = false;
+                                        break;
+                                    }
+                                    catch (IOException) when (File.Exists(path))
+                                    {
+                                        decision = ResolveConflict(
+                                            path,
+                                            owner,
+                                            control,
+                                            ref applyToAll
+                                        );
+                                    }
+                                }
+                            }
+                            finally
+                            {
+                                if (temporaryCreated)
+                                    File.Delete(temporaryFile);
+                            }
+
+                            count++;
+                            IroProgress(1.0 * count / files.Count, file);
+                        }
                     }
-                }
-            });
+                });
+                StatusText = ResourceHelper.Get(StringKey.UnpackingComplete);
+                return true;
+            }
+            catch (OperationCanceledException) when (control?.IsCancellationRequested == true)
+            {
+                throw;
+            }
+            catch (OperationCanceledException)
+            {
+                StatusText = ResourceHelper.Get(StringKey.IroCancelled);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex);
+                StatusText =
+                    $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhileUnpacking)}: {ResourceHelper.ExceptionMessage(ex)}";
+                return false;
+            }
+            finally
+            {
+                ProgressValue = 0;
+                IsUnpacking = false;
+            }
+        }
 
-            unpackTask.ContinueWith(
-                (result) =>
-                {
-                    IsUnpacking = false;
-                    ProgressValue = 0;
+        private enum ExtractionDecision
+        {
+            Create,
+            Replace,
+            Skip,
+        }
 
-                    if (result.IsFaulted)
-                    {
-                        Logger.Warn(result.Exception.GetBaseException());
-                        StatusText =
-                            $"{ResourceHelper.Get(StringKey.AnErrorOccuredWhileUnpacking)}: {ResourceHelper.ExceptionMessage(result.Exception.GetBaseException())}";
-                        return;
-                    }
+        private static ExtractionDecision ResolveConflict(
+            string path,
+            Window owner,
+            IroOperationControl control,
+            ref IroFileConflictChoice? applyToAll
+        )
+        {
+            if (!File.Exists(path))
+                return ExtractionDecision.Create;
 
-                    StatusText = ResourceHelper.Get(StringKey.UnpackingComplete);
-                }
-            );
-
-            return unpackTask;
+            IroFileConflictChoice choice = applyToAll
+                ?? IroOverwritePrompt.ConfirmUnpack(owner, path);
+            control?.Checkpoint();
+            switch (choice)
+            {
+                case IroFileConflictChoice.ReplaceAll:
+                    applyToAll = choice;
+                    return ExtractionDecision.Replace;
+                case IroFileConflictChoice.Replace:
+                    return ExtractionDecision.Replace;
+                case IroFileConflictChoice.SkipAll:
+                    applyToAll = choice;
+                    return File.Exists(path) ? ExtractionDecision.Skip : ExtractionDecision.Create;
+                case IroFileConflictChoice.Skip:
+                    return File.Exists(path) ? ExtractionDecision.Skip : ExtractionDecision.Create;
+                case IroFileConflictChoice.Cancel:
+                    control?.Cancel();
+                    throw new OperationCanceledException();
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(choice), choice, null);
+            }
         }
 
         private void IroProgress(double d, string s)
