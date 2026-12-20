@@ -72,6 +72,8 @@ namespace AppUI
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            SharpCompress.Common.DictionarySizeLimits.Lzma2 = 1536L << 20;
+
             string archiveCommand = e.Args.FirstOrDefault(IsArchiveCommand);
 
             if (archiveCommand != null)
