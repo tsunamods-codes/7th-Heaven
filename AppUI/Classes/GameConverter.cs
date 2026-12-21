@@ -286,6 +286,7 @@ namespace AppUI.Classes
                             Convert.FromHexString("4EECAF14F30E8B0CC87B88C943F1119B567452D7"), // 1.00
                             Convert.FromHexString("684A0E87840138B4E02FC8EDB9AE2E2591CE4982"), // 1.02
                             Convert.FromHexString("141822081B3F24EA70BE35D59449E0CA098881E3"), // 1.02 4GB
+                            Convert.FromHexString("248DD6E260D1F90BB3B9F046437B762C1144C21F"), // 1.00 EA Classics Asia-Pacific CD
                         };
                         using (
                             FileStream fs = new FileStream(
