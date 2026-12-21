@@ -549,6 +549,7 @@ namespace AppUI.ViewModels
                         File.Delete(catFile);
                     }
                     ReloadModList();
+                    RefreshListRequested?.Invoke();
                     return;
                 }
 
@@ -588,7 +589,6 @@ namespace AppUI.ViewModels
                         download.IProc = new Install.InstallProcedureCallback(e =>
                         {
                             bool success = (e.Error == null && e.Cancelled == false);
-                            subUpdateCount++;
 
                             if (success)
                             {
@@ -670,6 +670,7 @@ namespace AppUI.ViewModels
 
                             lock (countLock)
                             {
+                                subUpdateCount++;
                                 isDoneDownloading = (subUpdateCount == subTotalCount);
                             }
 

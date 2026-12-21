@@ -178,3 +178,5 @@ The catalog only describes the mod and where to download it; it does not host th
 4. 7th Heaven downloads the catalog to resolve its display name. Save the General Settings changes, then open **Browse Catalog** and refresh if the catalog does not appear immediately.
 
 The subscription URL must begin with `iros://`. A normal `https://...` URL pasted directly into the subscription field is not accepted. The catalog XML must be downloadable without an interactive sign-in page.
+
+After a catalog refresh finishes, **My Mods** automatically checks for mod updates using each mod's update settings. A separate refresh in **My Mods** is not needed.
