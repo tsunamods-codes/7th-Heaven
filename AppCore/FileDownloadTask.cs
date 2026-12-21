@@ -4,6 +4,7 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Threading;
 using System.Threading.Tasks;
 using Ae.Dns.Client;
 using Ae.Dns.Protocol;
@@ -44,6 +45,8 @@ namespace AppCore
         private Uri _responseUri;
         private int _lastProgressPercent = -1;
         private DateTime _lastProgressNotification = DateTime.MinValue;
+        private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        private bool _cancellationCompleted;
 
         private object _userState;
         private object _lock = new object();
@@ -207,6 +210,16 @@ namespace AppCore
                     );
                 }
             }
+            catch (Exception)
+            {
+                if (IsCanceled)
+                {
+                    CompleteCancellation();
+                    return;
+                }
+
+                throw;
+            }
 
             if (
                 AllowedToRun
@@ -221,17 +234,7 @@ namespace AppCore
             }
             else if (IsCanceled)
             {
-                DownloadFileCompleted?.Invoke(
-                    this,
-                    new AsyncCompletedEventArgs(null, cancelled: true, _userState)
-                );
-
-                DownloadProgressChanged?.Invoke(
-                    this,
-                    new ProgressChangedEventArgs((int)(0), _userState)
-                );
-                File.Delete(_destination); // delete temp file just downloaded
-                BytesWritten = 0;
+                CompleteCancellation();
             }
             else if (AllowedToRun && !IsCanceled)
             {
@@ -325,7 +328,8 @@ namespace AppCore
 
                 HttpResponseMessage response = await client.SendAsync(
                     request,
-                    HttpCompletionOption.ResponseHeadersRead
+                    HttpCompletionOption.ResponseHeadersRead,
+                    _cancellationTokenSource.Token
                 );
                 response.EnsureSuccessStatusCode();
 
@@ -336,7 +340,7 @@ namespace AppCore
                     _responseUri = response.RequestMessage.RequestUri;
                 }
 
-                Stream responseStream = response.Content.ReadAsStream();
+                using Stream responseStream = response.Content.ReadAsStream();
 
                 FileMode fileMode = FileMode.Append;
 
@@ -345,7 +349,7 @@ namespace AppCore
                     fileMode = FileMode.Create;
                 }
 
-                FileStream fs = new FileStream(
+                using FileStream fs = new FileStream(
                     _destination,
                     fileMode,
                     FileAccess.Write,
@@ -357,7 +361,7 @@ namespace AppCore
                     _isStarted = true;
                     byte[] buffer = new byte[_chunkSize];
                     int bytesRead = await responseStream
-                        .ReadAsync(buffer, 0, buffer.Length)
+                        .ReadAsync(buffer, 0, buffer.Length, _cancellationTokenSource.Token)
                         .ConfigureAwait(false);
 
                     if (bytesRead == 0)
@@ -373,8 +377,6 @@ namespace AppCore
                 }
 
                 await fs.FlushAsync();
-                fs.Close();
-                responseStream.Close();
 
                 if (
                     AllowedToRun
@@ -462,17 +464,55 @@ namespace AppCore
 
         public void CancelAsync()
         {
-            if (IsPaused)
-            {
-                // if the download is paused when cancelling download then invoke the event here since async Start() task is not running to invoke the event
-                DownloadFileCompleted?.Invoke(
-                    this,
-                    new AsyncCompletedEventArgs(null, cancelled: true, _userState)
-                );
-            }
-
             IsCanceled = true;
             AllowedToRun = false;
+            _cancellationTokenSource.Cancel();
+
+            if (IsPaused)
+            {
+                CompleteCancellation();
+            }
+        }
+
+        private void CompleteCancellation()
+        {
+            lock (_lock)
+            {
+                if (_cancellationCompleted)
+                    return;
+
+                _cancellationCompleted = true;
+            }
+
+            DownloadFileCompleted?.Invoke(
+                this,
+                new AsyncCompletedEventArgs(null, cancelled: true, _userState)
+            );
+
+            DownloadProgressChanged?.Invoke(
+                this,
+                new ProgressChangedEventArgs(0, _userState)
+            );
+
+            if (File.Exists(_destination))
+            {
+                try
+                {
+                    File.Delete(_destination);
+                }
+                catch (Exception ex)
+                {
+                    Sys.Message(
+                        new WMessage(
+                            $"Could not delete cancelled download file {_destination}: {ex.Message}",
+                            WMessageLogLevel.LogOnly,
+                            ex
+                        )
+                    );
+                }
+            }
+
+            BytesWritten = 0;
         }
 
         private async Task EnsureGDriveFile(string file, string contentType)
@@ -525,7 +565,8 @@ namespace AppCore
                         {
                             response = await client.SendAsync(
                                 new HttpRequestMessage { RequestUri = new Uri(url) },
-                                HttpCompletionOption.ResponseHeadersRead
+                                HttpCompletionOption.ResponseHeadersRead,
+                                _cancellationTokenSource.Token
                             );
                         }
                         catch (Exception primaryEx) when (!IsCanceled)
@@ -557,14 +598,15 @@ namespace AppCore
                             client.DefaultRequestHeaders.Add("Referer", _sourceUrl);
                             response = await client.SendAsync(
                                 new HttpRequestMessage { RequestUri = new Uri(url) },
-                                HttpCompletionOption.ResponseHeadersRead
+                                HttpCompletionOption.ResponseHeadersRead,
+                                _cancellationTokenSource.Token
                             );
                         }
 
                         response.EnsureSuccessStatusCode();
                         _contentLength = response.Content.Headers.ContentLength;
 
-                        Stream responseStream = response.Content.ReadAsStream();
+                        using Stream responseStream = response.Content.ReadAsStream();
 
                         FileMode fileMode = FileMode.Append;
 
@@ -573,7 +615,7 @@ namespace AppCore
                             fileMode = FileMode.Create;
                         }
 
-                        FileStream fs = new FileStream(
+                        using FileStream fs = new FileStream(
                             _destination,
                             fileMode,
                             FileAccess.Write,
@@ -585,7 +627,7 @@ namespace AppCore
                             _isStarted = true;
                             byte[] buffer = new byte[_chunkSize];
                             int bytesRead = await responseStream
-                                .ReadAsync(buffer, 0, buffer.Length)
+                                .ReadAsync(buffer, 0, buffer.Length, _cancellationTokenSource.Token)
                                 .ConfigureAwait(false);
 
                             if (bytesRead == 0)
@@ -601,8 +643,6 @@ namespace AppCore
                         }
 
                         await fs.FlushAsync();
-                        fs.Close();
-                        responseStream.Close();
                         client.Dispose();
 
                         if (
@@ -618,10 +658,7 @@ namespace AppCore
                         }
                         else if (IsCanceled)
                         {
-                            DownloadFileCompleted?.Invoke(
-                                this,
-                                new AsyncCompletedEventArgs(null, cancelled: true, _userState)
-                            );
+                            CompleteCancellation();
                         }
                         else if (AllowedToRun && !IsCanceled)
                         {
@@ -632,6 +669,12 @@ namespace AppCore
                     }
                     catch (Exception ex)
                     {
+                        if (IsCanceled)
+                        {
+                            CompleteCancellation();
+                            return;
+                        }
+
                         DownloadProgressChanged?.Invoke(
                             this,
                             new ProgressChangedEventArgs((int)(0), _userState)
