@@ -65,6 +65,8 @@ namespace AppCore
         public double PercentComplete { get; set; }
         public string DownloadSpeed { get; set; }
         public string RemainingTime { get; set; }
+        public string CurrentFileName { get; set; }
+        public bool IsProgressIndeterminate { get; set; }
         public List<string> Links { get; set; }
         public bool HasStarted { get; set; }
 
@@ -101,6 +103,8 @@ namespace AppCore
             HasStarted = false;
             RemainingTime = "Unknown";
             DownloadSpeed = "Pending...";
+            CurrentFileName = null;
+            IsProgressIndeterminate = false;
             ExternalUrlDownloadMessage = "";
             ItemNameTranslationKey = null;
         }

@@ -42,6 +42,8 @@ namespace AppCore
         private bool _checkedContentRange;
         private FileDownloadTaskMode _fdtMode;
         private Uri _responseUri;
+        private int _lastProgressPercent = -1;
+        private DateTime _lastProgressNotification = DateTime.MinValue;
 
         private object _userState;
         private object _lock = new object();
@@ -173,12 +175,11 @@ namespace AppCore
             catch (Exception primaryEx) when (!IsCanceled)
             {
                 Sys.Message(
-                    new WMessage()
-                    {
-                        Text =
-                            $"Primary download failed for {_sourceUrl}, retrying with DoH fallback (Cloudflare + Google): {primaryEx.Message}",
-                        LogLevel = WMessageLogLevel.LogOnly,
-                    }
+                    new WMessage(
+                        StringKey.SwitchingToBackupUrl,
+                        WMessageLogLevel.Info,
+                        primaryEx
+                    )
                 );
 
                 try
@@ -208,9 +209,10 @@ namespace AppCore
             }
 
             if (
-                AllowedToRun && !IsCanceled && (BytesWritten == ContentLength)
-                || (ContentLength == -1)
-            ) // -1 is returned when response doesnt have the content-length
+                AllowedToRun
+                && !IsCanceled
+                && (ContentLength == -1 || BytesWritten == ContentLength)
+            )
             {
                 DownloadFileCompleted?.Invoke(
                     this,
@@ -231,6 +233,35 @@ namespace AppCore
                 File.Delete(_destination); // delete temp file just downloaded
                 BytesWritten = 0;
             }
+            else if (AllowedToRun && !IsCanceled)
+            {
+                throw new EndOfStreamException(
+                    $"Download ended after {BytesWritten} bytes; expected {ContentLength} bytes."
+                );
+            }
+        }
+
+        private void RaiseDownloadProgressChanged()
+        {
+            int percent = ContentLength > 0
+                ? (int)Math.Clamp(Math.Floor(BytesWritten * 100.0 / ContentLength), 0, 100)
+                : 0;
+            DateTime now = DateTime.UtcNow;
+
+            if (
+                percent == _lastProgressPercent
+                && now - _lastProgressNotification < TimeSpan.FromSeconds(1)
+            )
+            {
+                return;
+            }
+
+            _lastProgressPercent = percent;
+            _lastProgressNotification = now;
+            DownloadProgressChanged?.Invoke(
+                this,
+                new ProgressChangedEventArgs(percent, _userState)
+            );
         }
 
         private HttpClient CreateHttpClient()
@@ -296,6 +327,7 @@ namespace AppCore
                     request,
                     HttpCompletionOption.ResponseHeadersRead
                 );
+                response.EnsureSuccessStatusCode();
 
                 if (ContentLength == -1 && !_checkedContentRange)
                 {
@@ -334,11 +366,7 @@ namespace AppCore
                     await fs.WriteAsync(buffer, 0, bytesRead);
                     BytesWritten += bytesRead;
 
-                    float prog = (float)BytesWritten / (float)ContentLength;
-                    DownloadProgressChanged?.Invoke(
-                        this,
-                        new ProgressChangedEventArgs((int)(prog * 100), _userState)
-                    );
+                    RaiseDownloadProgressChanged();
 
                     if (IsCanceled)
                         break;
@@ -348,13 +376,28 @@ namespace AppCore
                 fs.Close();
                 responseStream.Close();
 
+                if (
+                    AllowedToRun
+                    && !IsCanceled
+                    && ContentLength > 0
+                    && BytesWritten != ContentLength
+                )
+                {
+                    throw new EndOfStreamException(
+                        $"Download ended after {BytesWritten} bytes; expected {ContentLength} bytes."
+                    );
+                }
+
                 switch (_fdtMode)
                 {
                     case FileDownloadTaskMode.GDRIVE:
-                        await EnsureGDriveFile(
-                            _destination,
-                            response.Content.Headers.ContentType.MediaType
-                        );
+                        if (AllowedToRun && !IsCanceled)
+                        {
+                            await EnsureGDriveFile(
+                                _destination,
+                                response.Content.Headers.ContentType.MediaType
+                            );
+                        }
                         break;
                 }
             }
@@ -518,6 +561,7 @@ namespace AppCore
                             );
                         }
 
+                        response.EnsureSuccessStatusCode();
                         _contentLength = response.Content.Headers.ContentLength;
 
                         Stream responseStream = response.Content.ReadAsStream();
@@ -550,11 +594,7 @@ namespace AppCore
                             await fs.WriteAsync(buffer, 0, bytesRead);
                             BytesWritten += bytesRead;
 
-                            float prog = (float)BytesWritten / (float)ContentLength;
-                            DownloadProgressChanged?.Invoke(
-                                this,
-                                new ProgressChangedEventArgs((int)(prog * 100), _userState)
-                            );
+                            RaiseDownloadProgressChanged();
 
                             if (IsCanceled)
                                 break;
@@ -566,9 +606,10 @@ namespace AppCore
                         client.Dispose();
 
                         if (
-                            AllowedToRun && !IsCanceled && (BytesWritten == ContentLength)
-                            || (ContentLength == -1)
-                        ) // -1 is returned when response doesnt have the content-length
+                            AllowedToRun
+                            && !IsCanceled
+                            && (ContentLength == -1 || BytesWritten == ContentLength)
+                        )
                         {
                             DownloadFileCompleted?.Invoke(
                                 this,
@@ -580,6 +621,12 @@ namespace AppCore
                             DownloadFileCompleted?.Invoke(
                                 this,
                                 new AsyncCompletedEventArgs(null, cancelled: true, _userState)
+                            );
+                        }
+                        else if (AllowedToRun && !IsCanceled)
+                        {
+                            throw new EndOfStreamException(
+                                $"Download ended after {BytesWritten} bytes; expected {ContentLength} bytes."
                             );
                         }
                     }

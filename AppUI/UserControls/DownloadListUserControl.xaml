@@ -1,0 +1,177 @@
+<UserControl
+  x:Class="AppUI.UserControls.DownloadListUserControl"
+  x:Name="ctrlDownloads"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+  <UserControl.Resources>
+    <Style
+      x:Key="DownloadListViewItem"
+      TargetType="{x:Type ListViewItem}"
+      BasedOn="{StaticResource MainListViewItemStyle}"
+    >
+      <Setter Property="Height" Value="42" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter
+        Property="IsSelected"
+        Value="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+      />
+      <Setter Property="Tag" Value="TransparentBg" />
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding IsSelected}" Value="False">
+          <Setter Property="Tag" Value="" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style x:Key="ProgressLabelStyle" TargetType="{x:Type TextBlock}">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="10" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding IsProgressIndeterminate}" Value="True">
+          <Setter Property="Visibility" Value="Collapsed" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+  </UserControl.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+
+    <Rectangle Fill="{DynamicResource SecondaryAppBackground}" Grid.ColumnSpan="2" />
+
+    <ListView
+      x:Name="lstDownloads"
+      Background="Transparent"
+      ItemsSource="{Binding DownloadList, UpdateSourceTrigger=PropertyChanged}"
+      SelectedItem="{Binding SelectedDownload, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+      ItemContainerStyle="{StaticResource DownloadListViewItem}"
+      MinHeight="100"
+      MaxHeight="150"
+      SizeChanged="lstDownloads_SizeChanged"
+    >
+      <ListView.View>
+        <GridView>
+          <GridViewColumn
+            x:Name="colDownloadName"
+            Header="{DynamicResource Item}"
+            Width="Auto"
+          >
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <StackPanel>
+                  <TextBlock
+                    Text="{Binding ItemName}"
+                    TextTrimming="CharacterEllipsis"
+                    AutomationProperties.Name="{Binding ItemName}"
+                  />
+                  <TextBlock
+                    Text="{Binding CurrentFileName}"
+                    FontSize="10"
+                    Foreground="{DynamicResource PrimaryControlSecondary}"
+                    TextTrimming="CharacterEllipsis"
+                    AutomationProperties.HelpText="{Binding CurrentFileName}"
+                  >
+                    <TextBlock.Style>
+                      <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding CurrentFileName}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                          </DataTrigger>
+                          <DataTrigger Binding="{Binding CurrentFileName}" Value="">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </StackPanel>
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn x:Name="colProgress" Header="{DynamicResource Progress}" Width="Auto">
+            <GridViewColumn.CellTemplate>
+              <DataTemplate>
+                <Grid Width="{Binding ElementName=colProgress, Path=ActualWidth}">
+                  <ProgressBar
+                    Value="{Binding PercentComplete}"
+                    IsIndeterminate="{Binding IsProgressIndeterminate}"
+                    Height="12"
+                    AutomationProperties.Name="{Binding ItemName}"
+                    AutomationProperties.HelpText="{Binding CurrentFileName}"
+                  />
+                  <TextBlock
+                    Text="{Binding PercentComplete, StringFormat={}{0:0}%}"
+                    Style="{StaticResource ProgressLabelStyle}"
+                  />
+                </Grid>
+              </DataTemplate>
+            </GridViewColumn.CellTemplate>
+          </GridViewColumn>
+          <GridViewColumn
+            Header="{DynamicResource Speed}"
+            Width="90"
+            DisplayMemberBinding="{Binding DownloadSpeed}"
+          />
+          <GridViewColumn
+            Header="{DynamicResource TimeLeft}"
+            Width="90"
+            DisplayMemberBinding="{Binding RemainingTime}"
+          />
+        </GridView>
+      </ListView.View>
+    </ListView>
+
+    <StackPanel Grid.Column="1" Margin="0,0,0,0">
+      <Button
+        TabIndex="13"
+        ToolTipService.ShowOnDisabled="True"
+        IsEnabled="{Binding PauseDownloadIsEnabled}"
+        ToolTip="{Binding PauseDownloadToolTip, FallbackValue={StaticResource PauseResumeSelectedDownload}}"
+        Click="btnPause_Click"
+      >
+        <Button.Style>
+          <Style TargetType="Button" BasedOn="{StaticResource ImageButton}">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Width" Value="44" />
+            <Setter Property="Content" Value="{StaticResource iconCloudPlay}" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding IsSelectedDownloadPaused}" Value="False">
+                <Setter Property="Content" Value="{StaticResource iconCloudPause}" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Button.Style>
+      </Button>
+
+      <Button
+        TabIndex="14"
+        ToolTipService.ShowOnDisabled="True"
+        ToolTip="{DynamicResource CancelDownloadTooltip}"
+        Style="{StaticResource ImageButton}"
+        Content="{StaticResource iconCloudStop}"
+        Height="40"
+        Width="44"
+        Click="btnCancel_Click"
+      />
+
+      <Button
+        TabIndex="15"
+        ToolTipService.ShowOnDisabled="True"
+        IsEnabled="{Binding RetryInstallIsEnabled}"
+        ToolTip="{DynamicResource RetryInstallTooltip}"
+        Style="{StaticResource ImageButton}"
+        Content="{StaticResource iconReset}"
+        Height="40"
+        Width="44"
+        Click="btnRetryInstall_Click"
+      />
+    </StackPanel>
+  </Grid>
+</UserControl>

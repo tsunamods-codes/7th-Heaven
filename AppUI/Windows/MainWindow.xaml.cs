@@ -35,6 +35,7 @@ namespace AppUI
 
             ctrlMyMods.SetDataContext(ViewModel.MyMods);
             ctrlCatalog.SetDataContext(ViewModel.CatalogMods);
+            ctrlDownloads.SetDataContext(ViewModel.CatalogMods);
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -307,6 +308,7 @@ namespace AppUI
         {
             ctrlMyMods.RecalculateColumnWidths();
             ctrlCatalog.RecalculateColumnWidths();
+            ctrlDownloads.RecalculateColumnWidths();
             UpdateSupportBannerPosition();
         }
 
@@ -384,7 +386,6 @@ namespace AppUI
             {
                 _currentTabIndex = tabSelectedIndex;
                 ctrlCatalog.RecalculateColumnWidths();
-                ctrlCatalog.RecalculateDownloadColumnWidths(ctrlMyMods.lstMods.ActualWidth);
             }
         }
 

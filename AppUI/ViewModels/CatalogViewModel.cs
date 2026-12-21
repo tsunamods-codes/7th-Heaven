@@ -1694,24 +1694,44 @@ namespace AppUI.ViewModels
                 return; // don't process download and finish install if download item is marked as cancelling or doesn't exist in list anymore
             }
 
-            if (item.IsModOrPatchDownload && itemViewModel != null)
-            {
-                itemViewModel.ItemName = item.ItemName.Replace(
-                    ResourceHelper.Get(StringKey.Downloading),
-                    ResourceHelper.Get(StringKey.Installing)
-                );
-                itemViewModel.DownloadSpeed = ResourceHelper.Get(
-                    StringKey.DownloadSpeedNotApplicable
-                );
-                itemViewModel.RemainingTime = ResourceHelper.Get(StringKey.Unknown);
-            }
-
             if (itemViewModel != null)
             {
-                itemViewModel.PercentComplete = 0;
-                item.IProc.SetPercentComplete = i =>
+                App.Current.Dispatcher.BeginInvoke(
+                    new Action(() =>
+                    {
+                        if (item.IsModOrPatchDownload)
+                        {
+                            itemViewModel.ItemName = item.ItemName.Replace(
+                                ResourceHelper.Get(StringKey.Downloading),
+                                ResourceHelper.Get(StringKey.Installing)
+                            );
+                            itemViewModel.DownloadSpeed = ResourceHelper.Get(
+                                StringKey.DownloadSpeedNotApplicable
+                            );
+                            itemViewModel.RemainingTime = ResourceHelper.Get(StringKey.Unknown);
+                        }
+
+                        itemViewModel.PercentComplete = 0;
+                        itemViewModel.CurrentFileName = null;
+                        itemViewModel.IsProgressIndeterminate = false;
+                    })
+                );
+
+                item.IProc.SetProgress = (percent, currentFile, isIndeterminate) =>
                 {
-                    itemViewModel.PercentComplete = i;
+                    App.Current.Dispatcher.BeginInvoke(
+                        new Action(() =>
+                        {
+                            if (itemViewModel.IsCancelling)
+                            {
+                                return;
+                            }
+
+                            itemViewModel.PercentComplete = percent;
+                            itemViewModel.CurrentFileName = currentFile;
+                            itemViewModel.IsProgressIndeterminate = isIndeterminate;
+                        })
+                    );
                 };
             }
 
@@ -1725,6 +1745,16 @@ namespace AppUI.ViewModels
             long totalBytes
         )
         {
+            if (!App.Current.Dispatcher.CheckAccess())
+            {
+                App.Current.Dispatcher.BeginInvoke(
+                    new Action(() =>
+                        UpdateDownloadProgress(item, percentDone, bytesReceived, totalBytes)
+                    )
+                );
+                return;
+            }
+
             DownloadItemViewModel viewModel = null;
 
             lock (_downloadLock)
@@ -1742,7 +1772,9 @@ namespace AppUI.ViewModels
                 return; // download is paused so don't update the below information since it will overwrite the 'Paused...' text
             }
 
-            viewModel.PercentComplete = percentDone;
+            viewModel.PercentComplete = totalBytes > 0 ? percentDone : 0;
+            viewModel.IsProgressIndeterminate = totalBytes <= 0;
+            viewModel.CurrentFileName = null;
 
             TimeSpan interval = DateTime.Now - item.LastCalc;
 

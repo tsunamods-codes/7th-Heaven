@@ -68,26 +68,6 @@ namespace AppUI.Classes
             return String.Empty;
         }
 
-        private void SwitchToDownloadPanel()
-        {
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                MainWindow window = App.Current.MainWindow as MainWindow;
-
-                window.tabCtrlMain.SelectedIndex = 1;
-            });
-        }
-
-        private void SwitchToModPanel()
-        {
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                MainWindow window = App.Current.MainWindow as MainWindow;
-
-                window.tabCtrlMain.SelectedIndex = 0;
-            });
-        }
-
         public void CheckForUpdates(AppUpdateChannelOptions channel, bool manualCheck = false)
         {
             DownloadItem download = new DownloadItem()
@@ -236,8 +216,6 @@ namespace AppUI.Classes
         {
             if (url != String.Empty)
             {
-                SwitchToDownloadPanel();
-
                 DownloadItem download = new DownloadItem()
                 {
                     Links = new List<string>() { LocationUtil.FormatHttpUrl(url) },
@@ -259,8 +237,6 @@ namespace AppUI.Classes
 
                     if (success)
                     {
-                        SwitchToModPanel();
-
                         MessageDialogWindow.Show(
                             string.Format(
                                 ResourceHelper.Get(StringKey.AppUpdateDownloaded),

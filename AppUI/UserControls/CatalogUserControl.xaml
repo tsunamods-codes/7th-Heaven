@@ -47,20 +47,6 @@
     </Style>
 
     <Style
-      x:Key="DownloadListViewItem"
-      TargetType="{x:Type ListViewItem}"
-      BasedOn="{StaticResource ControlListViewItemStyle}"
-    >
-      <Setter Property="Tag" Value="TransparentBg" />
-
-      <Style.Triggers>
-        <DataTrigger Binding="{Binding IsSelected}" Value="False">
-          <Setter Property="Tag" Value="" />
-        </DataTrigger>
-      </Style.Triggers>
-    </Style>
-
-    <Style
       x:Key="SmallImageButton"
       TargetType="{x:Type Button}"
       BasedOn="{StaticResource ImageButton}"
@@ -70,10 +56,6 @@
     </Style>
   </UserControl.Resources>
   <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="*" />
-      <RowDefinition Height="auto" />
-    </Grid.RowDefinitions>
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="*" />
       <ColumnDefinition Width="auto" />
@@ -179,98 +161,5 @@
       />
     </StackPanel>
 
-    <ListView
-      x:Name="lstDownloads"
-      Grid.Row="1"
-      Margin="0,5,0,0"
-      ItemsSource="{Binding DownloadList, UpdateSourceTrigger=PropertyChanged}"
-      SelectedItem="{Binding SelectedDownload, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-      ItemContainerStyle="{StaticResource DownloadListViewItem}"
-      MinHeight="100"
-      MaxHeight="150"
-    >
-      <ListView.View>
-        <GridView>
-          <GridViewColumn
-            x:Name="colDownloadName"
-            Header="{DynamicResource Item}"
-            Width="Auto"
-            DisplayMemberBinding="{Binding ItemName}"
-          />
-          <GridViewColumn x:Name="colProgress" Header="{DynamicResource Progress}" Width="Auto">
-            <GridViewColumn.CellTemplate>
-              <DataTemplate>
-                <ProgressBar
-                  Value="{Binding PercentComplete, FallbackValue='50'}"
-                  Width="{Binding ElementName=colProgress, Path=ActualWidth}"
-                  Height="10"
-                  Opacity="1"
-                />
-              </DataTemplate>
-            </GridViewColumn.CellTemplate>
-          </GridViewColumn>
-          <GridViewColumn
-            Header="{DynamicResource Speed}"
-            Width="90"
-            DisplayMemberBinding="{Binding DownloadSpeed}"
-          />
-          <GridViewColumn
-            Header="{DynamicResource TimeLeft}"
-            Width="90"
-            DisplayMemberBinding="{Binding RemainingTime}"
-          />
-        </GridView>
-      </ListView.View>
-    </ListView>
-
-    <StackPanel
-      Grid.Row="1"
-      Grid.Column="1"
-      Margin="0,5,0,0"
-      VerticalAlignment="Top"
-      HorizontalAlignment="Right"
-    >
-      <Button
-        x:Name="btnPause"
-        TabIndex="13"
-        ToolTipService.ShowOnDisabled="True"
-        IsEnabled="{Binding PauseDownloadIsEnabled}"
-        ToolTip="{Binding PauseDownloadToolTip, FallbackValue={StaticResource PauseResumeSelectedDownload}}"
-        Click="btnPause_Click"
-        Margin="0,0,0,0"
-      >
-        <Button.Style>
-          <Style TargetType="Button" BasedOn="{StaticResource SmallImageButton}">
-            <Setter Property="Content" Value="{StaticResource iconCloudPlay}" />
-            <Style.Triggers>
-              <DataTrigger Binding="{Binding IsSelectedDownloadPaused}" Value="False">
-                <Setter Property="Content" Value="{StaticResource iconCloudPause}" />
-              </DataTrigger>
-            </Style.Triggers>
-          </Style>
-        </Button.Style>
-      </Button>
-
-      <Button
-        x:Name="btnCancel"
-        TabIndex="14"
-        ToolTipService.ShowOnDisabled="True"
-        ToolTip="{DynamicResource CancelDownloadTooltip}"
-        Style="{StaticResource SmallImageButton}"
-        Content="{StaticResource iconCloudStop}"
-        Click="btnCancel_Click"
-      />
-
-      <Button
-        x:Name="btnRetryInstall"
-        TabIndex="15"
-        ToolTipService.ShowOnDisabled="True"
-        IsEnabled="{Binding RetryInstallIsEnabled}"
-        ToolTip="{DynamicResource RetryInstallTooltip}"
-        Style="{StaticResource SmallImageButton}"
-        Content="{StaticResource iconReset}"
-        Click="btnRetryInstall_Click"
-      />
-    </StackPanel>
   </Grid>
 </UserControl>

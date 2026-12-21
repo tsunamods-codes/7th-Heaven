@@ -5,7 +5,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Media;
 using AppCore;
 using AppUI.Classes;
 using AppUI.ViewModels;
@@ -18,8 +17,6 @@ namespace AppUI.UserControls
     /// </summary>
     public partial class CatalogUserControl : UserControl
     {
-        private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
-
         CatalogViewModel ViewModel { get; set; }
         GridViewColumnHeader _lastHeaderClicked = null;
         ListSortDirection _lastDirection = ListSortDirection.Ascending;
@@ -102,81 +99,9 @@ namespace AppUI.UserControls
             }
         }
 
-        internal void RecalculateDownloadColumnWidths(double listWidth)
-        {
-            double staticColumnWidth = 90 + 90; // sum of columns with static widths
-            double padding = 8;
-
-            if (listWidth == 0)
-            {
-                return; // ActualWidth could be zero if list has not been rendered yet
-            }
-
-            // account for the scroll bar being visible and add extra padding
-            ScrollViewer sv = FindVisualChild<ScrollViewer>(lstDownloads);
-            Visibility? scrollVis = sv?.ComputedVerticalScrollBarVisibility;
-
-            if (scrollVis.GetValueOrDefault() == Visibility.Visible)
-            {
-                padding = 26;
-            }
-
-            double remainingWidth = listWidth - staticColumnWidth - padding;
-
-            double nameWidth = (0.66) * remainingWidth; // Download Name takes 66% of remaining width
-            double progressWidth = (0.33) * remainingWidth; // Progress takes up 33% of remaining width
-
-            double minNameWidth = 100; // don't resize columns less than the minimums
-            double minProgressWidth = 60;
-
-            try
-            {
-                if (nameWidth < listWidth && nameWidth > minNameWidth)
-                {
-                    colDownloadName.Width = nameWidth;
-                }
-                else if (nameWidth <= minNameWidth)
-                {
-                    colDownloadName.Width = minNameWidth;
-                }
-
-                if (progressWidth < listWidth && progressWidth > minProgressWidth)
-                {
-                    colProgress.Width = progressWidth;
-                }
-                else if (nameWidth <= minProgressWidth)
-                {
-                    colProgress.Width = minProgressWidth;
-                }
-            }
-            catch (Exception e)
-            {
-                Logger.Warn(e, "failed to resize download list columns");
-            }
-        }
-
         internal void RecalculateColumnWidths()
         {
             _columnAutoSizer.RequestResize();
-            RecalculateDownloadColumnWidths(lstCatalogMods.ActualWidth);
-        }
-
-        private childItem FindVisualChild<childItem>(DependencyObject obj)
-            where childItem : DependencyObject
-        {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(obj); i++)
-            {
-                DependencyObject child = VisualTreeHelper.GetChild(obj, i);
-                if (child != null && child is childItem)
-                    return (childItem)child;
-                else
-                {
-                    childItem childOfChild = FindVisualChild<childItem>(child);
-                    if (childOfChild != null)
-                        return childOfChild;
-                }
-            }
-            return null;
         }
 
         private void GridViewColumnHeaderClickedHandler(object sender, RoutedEventArgs e)
@@ -330,36 +255,9 @@ namespace AppUI.UserControls
             RecalculateColumnWidths(); // call this to have auto resize columns recalculate
         }
 
-        private void btnPause_Click(object sender, RoutedEventArgs e)
-        {
-            if (lstDownloads.SelectedItem == null)
-            {
-                Sys.Message(new WMessage(ResourceHelper.Get(StringKey.NoDownloadSelected), true));
-                return;
-            }
-
-            ViewModel.PauseOrResumeDownload((lstDownloads.SelectedItem as DownloadItemViewModel));
-        }
-
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
-        {
-            if (lstDownloads.SelectedItem == null)
-            {
-                Sys.Message(new WMessage(ResourceHelper.Get(StringKey.NoDownloadSelected), true));
-                return;
-            }
-
-            ViewModel.CancelDownload((lstDownloads.SelectedItem as DownloadItemViewModel));
-        }
-
         private void lstCatalogMods_GotFocus(object sender, RoutedEventArgs e)
         {
             ViewModel.SelectedDownload = null;
-        }
-
-        private void btnRetryInstall_Click(object sender, RoutedEventArgs e)
-        {
-            Sys.Library.AttemptInstalls();
         }
     }
 }

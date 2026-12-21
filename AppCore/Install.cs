@@ -250,11 +250,50 @@ namespace Iros.Workshop
 
         public abstract class InstallProcedure
         {
-            public Action<int> SetPercentComplete;
+            public Action<int, string, bool> SetProgress;
 
             public Action Complete;
 
             public Action<Exception> Error;
+
+            private int _lastReportedPercent = -1;
+            private string _lastReportedFile;
+            private bool _lastReportedIndeterminate;
+
+            protected void ReportProgress(
+                int percent,
+                string currentFile = null,
+                bool indeterminate = false
+            )
+            {
+                percent = Math.Clamp(percent, 0, 100);
+                if (
+                    percent == _lastReportedPercent
+                    && currentFile == _lastReportedFile
+                    && indeterminate == _lastReportedIndeterminate
+                )
+                {
+                    return;
+                }
+
+                _lastReportedPercent = percent;
+                _lastReportedFile = currentFile;
+                _lastReportedIndeterminate = indeterminate;
+                SetProgress?.Invoke(percent, currentFile, indeterminate);
+            }
+
+            protected void ReportProgress(
+                long processedBytes,
+                long totalBytes,
+                string currentFile
+            )
+            {
+                bool indeterminate = totalBytes <= 0;
+                int percent = indeterminate
+                    ? 0
+                    : (int)Math.Clamp(Math.Floor(processedBytes * 100.0 / totalBytes), 0, 100);
+                ReportProgress(percent, currentFile, indeterminate);
+            }
 
             /// <summary>
             /// Called after Complete() has run and should tidy everything up, notify user, etc.
@@ -288,7 +327,7 @@ namespace Iros.Workshop
 
             public override void Schedule()
             {
-                SetPercentComplete(100);
+                ReportProgress(100);
                 Complete();
             }
 
@@ -332,7 +371,7 @@ namespace Iros.Workshop
                             iro.ApplyPatch(patch, (d, msg) =>
                             {
                                 Sys.Message(new WMessage(msg, WMessageLogLevel.LogOnly));
-                                SetPercentComplete((int)(100 * d));
+                                ReportProgress((int)(100 * d), msg);
                             });
                         }
                     }
@@ -345,7 +384,7 @@ namespace Iros.Workshop
                     return;
                 }
 
-                SetPercentComplete(100);
+                ReportProgress(100);
                 Complete();
             }
 
@@ -406,12 +445,57 @@ namespace Iros.Workshop
             private string _dest;
             private bool HasProcessed { get; set; } = false;
 
+            private long CopyStreamToFile(
+                Stream source,
+                string destination,
+                long processedBytes,
+                long totalBytes,
+                string currentFile
+            )
+            {
+                using (var output = new FileStream(destination, FileMode.Create, FileAccess.Write))
+                {
+                    byte[] buffer = new byte[81920];
+                    int bytesRead;
+                    while ((bytesRead = source.Read(buffer, 0, buffer.Length)) > 0)
+                    {
+                        output.Write(buffer, 0, bytesRead);
+                        processedBytes += bytesRead;
+                        ReportProgress(processedBytes, totalBytes, currentFile);
+                    }
+                }
+
+                return processedBytes;
+            }
+
+            private static string GetSafeExtractionPath(string extractionRoot, string entryPath)
+            {
+                string root = Path.GetFullPath(extractionRoot);
+                string fullPath = Path.GetFullPath(Path.Combine(root, entryPath));
+                string rootPrefix = root.TrimEnd(
+                    Path.DirectorySeparatorChar,
+                    Path.AltDirectorySeparatorChar
+                ) + Path.DirectorySeparatorChar;
+
+                if (
+                    !fullPath.Equals(root, StringComparison.OrdinalIgnoreCase)
+                    && !fullPath.StartsWith(rootPrefix, StringComparison.OrdinalIgnoreCase)
+                )
+                {
+                    throw new InvalidDataException(
+                        $"Archive entry '{entryPath}' resolves outside the extraction directory."
+                    );
+                }
+
+                return fullPath;
+            }
+
             private void ProcessDownload(object state)
             {
                 // check if already finished processing download and call Complete()
                 if (HasProcessed)
                 {
-                    SetPercentComplete?.Invoke(100);
+                    ReportProgress(100);
                     Complete();
                     return;
                 }
@@ -439,9 +523,18 @@ namespace Iros.Workshop
                                     "IRO archive appears to be invalid: corrupted download?"
                                 );
 
-                        SetPercentComplete?.Invoke(50);
-
-                        File.Copy(source, _dest, overwrite: true);
+                        long totalBytes = new FileInfo(source).Length;
+                        ReportProgress(0, null, totalBytes <= 0);
+                        using (var input = new FileStream(source, FileMode.Open, FileAccess.Read))
+                        {
+                            CopyStreamToFile(
+                                input,
+                                _dest,
+                                0,
+                                totalBytes,
+                                Path.GetFileName(_dest)
+                            );
+                        }
                         File.Delete(source);
                     }
                     else
@@ -455,8 +548,18 @@ namespace Iros.Workshop
                             );
                             if (iroEnt != null)
                             {
-                                SetPercentComplete?.Invoke(50);
-                                iroEnt.WriteToFile(_dest);
+                                long totalBytes = Math.Max(0, iroEnt.Size);
+                                ReportProgress(0, null, totalBytes <= 0);
+                                using (var input = iroEnt.OpenEntryStream())
+                                {
+                                    CopyStreamToFile(
+                                        input,
+                                        _dest,
+                                        0,
+                                        totalBytes,
+                                        iroEnt.Key
+                                    );
+                                }
                             }
                             else
                             {
@@ -473,27 +576,40 @@ namespace Iros.Workshop
                                     extractTo = Path.Combine(extractTo, ExtractInto);
                                 Directory.CreateDirectory(extractTo);
 
+                                var entries = archive.Entries.ToArray();
+                                var fileEntries = entries
+                                    .Where(entry => !entry.IsDirectory)
+                                    .ToArray();
+                                long totalBytes = fileEntries.Any(entry => entry.Size < 0)
+                                    ? 0
+                                    : fileEntries.Sum(entry => entry.Size);
+                                long processedBytes = 0;
+                                ReportProgress(0, null, totalBytes <= 0);
+
                                 using (var reader = archive.ExtractAllEntries())
                                 {
-                                    var entries = archive.Entries.ToArray();
-                                    int count = 0;
                                     while (reader.MoveToNextEntry())
                                     {
-                                        if (!reader.Entry.IsDirectory)
+                                        var entry = reader.Entry;
+                                        string entryPath = GetSafeExtractionPath(extractTo, entry.Key);
+
+                                        if (entry.IsDirectory)
                                         {
-                                            reader.WriteEntryToDirectory(
-                                                extractTo,
-                                                new ExtractionOptions()
-                                                {
-                                                    ExtractFullPath = true,
-                                                    Overwrite = true,
-                                                }
-                                            );
+                                            Directory.CreateDirectory(entryPath);
+                                            continue;
                                         }
 
-                                        count++;
-                                        float prog = (float)count / (float)entries.Length;
-                                        SetPercentComplete?.Invoke((int)(50 * prog) + 50); // start at 50% go up to 100%
+                                        Directory.CreateDirectory(Path.GetDirectoryName(entryPath));
+                                        using (var input = reader.OpenEntryStream())
+                                        {
+                                            processedBytes = CopyStreamToFile(
+                                                input,
+                                                entryPath,
+                                                processedBytes,
+                                                totalBytes,
+                                                entry.Key
+                                            );
+                                        }
                                     }
                                 }
                             }
@@ -510,7 +626,7 @@ namespace Iros.Workshop
                 }
 
                 HasProcessed = true; // if reached this point then successfully processed the download with no error
-                SetPercentComplete?.Invoke(100);
+                ReportProgress(100);
                 Complete();
             }
 

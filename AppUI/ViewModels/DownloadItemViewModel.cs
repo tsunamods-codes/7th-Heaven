@@ -1,4 +1,5 @@
-﻿using AppCore;
+﻿using System;
+using AppCore;
 using AppUI.Classes;
 using Iros.Workshop;
 
@@ -29,9 +30,36 @@ namespace AppUI.ViewModels
             get { return Download.PercentComplete; }
             set
             {
-                if (value != Download.PercentComplete)
+                double boundedValue = Math.Clamp(value, 0, 100);
+                if (boundedValue != Download.PercentComplete)
                 {
-                    Download.PercentComplete = value;
+                    Download.PercentComplete = boundedValue;
+                    NotifyPropertyChanged();
+                }
+            }
+        }
+
+        public string CurrentFileName
+        {
+            get { return Download.CurrentFileName; }
+            set
+            {
+                if (value != Download.CurrentFileName)
+                {
+                    Download.CurrentFileName = value;
+                    NotifyPropertyChanged();
+                }
+            }
+        }
+
+        public bool IsProgressIndeterminate
+        {
+            get { return Download.IsProgressIndeterminate; }
+            set
+            {
+                if (value != Download.IsProgressIndeterminate)
+                {
+                    Download.IsProgressIndeterminate = value;
                     NotifyPropertyChanged();
                 }
             }

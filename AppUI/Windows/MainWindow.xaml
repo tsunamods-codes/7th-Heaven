@@ -627,51 +627,76 @@
       </Grid>
     </GroupBox>
 
-    <TabControl
-      x:Name="tabCtrlMain"
+    <Grid
       Grid.Row="0"
       Grid.RowSpan="2"
       Grid.Column="2"
-      SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-      SelectionChanged="tabCtrlMain_SelectionChanged"
       Margin="0,5,5,-2"
     >
-      <TabItem
-        x:Name="tabMyMods"
-        Padding="10,0,10,0"
-        Height="45"
-        SizeChanged="TabHeader_SizeChanged"
-        ToolTip="{DynamicResource MyModsTooltip}"
-        MouseRightButtonUp="MyModsTabItem_MouseRightButtonUp"
-      >
-        <TabItem.Header>
-          <TextBlock
-            Text="{DynamicResource MyMods}"
-            PreviewMouseRightButtonUp="MyModsTabItem_MouseRightButtonUp"
-            Padding="0"
-          />
-        </TabItem.Header>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
 
-        <ctrl:MyModsUserControl x:Name="ctrlMyMods" />
-      </TabItem>
-      <TabItem
-        x:Name="tabBrowseCatalog"
-        Height="45"
-        SizeChanged="TabHeader_SizeChanged"
-        MouseRightButtonUp="BrowseCatalogTabItem_MouseRightButtonUp"
-        ToolTip="{DynamicResource BrowseCatalogTooltip}"
+      <TabControl
+        x:Name="tabCtrlMain"
+        SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+        SelectionChanged="tabCtrlMain_SelectionChanged"
       >
-        <TabItem.Header>
-          <TextBlock
-            Text="{DynamicResource BrowseCatalog}"
-            PreviewMouseRightButtonUp="BrowseCatalogTabItem_MouseRightButtonUp"
-            Padding="0"
-          />
-        </TabItem.Header>
+        <TabItem
+          x:Name="tabMyMods"
+          Padding="10,0,10,0"
+          Height="45"
+          SizeChanged="TabHeader_SizeChanged"
+          ToolTip="{DynamicResource MyModsTooltip}"
+          MouseRightButtonUp="MyModsTabItem_MouseRightButtonUp"
+        >
+          <TabItem.Header>
+            <TextBlock
+              Text="{DynamicResource MyMods}"
+              PreviewMouseRightButtonUp="MyModsTabItem_MouseRightButtonUp"
+              Padding="0"
+            />
+          </TabItem.Header>
 
-        <ctrl:CatalogUserControl x:Name="ctrlCatalog" />
-      </TabItem>
-    </TabControl>
+          <ctrl:MyModsUserControl x:Name="ctrlMyMods" />
+        </TabItem>
+        <TabItem
+          x:Name="tabBrowseCatalog"
+          Height="45"
+          SizeChanged="TabHeader_SizeChanged"
+          MouseRightButtonUp="BrowseCatalogTabItem_MouseRightButtonUp"
+          ToolTip="{DynamicResource BrowseCatalogTooltip}"
+        >
+          <TabItem.Header>
+            <TextBlock
+              Text="{DynamicResource BrowseCatalog}"
+              PreviewMouseRightButtonUp="BrowseCatalogTabItem_MouseRightButtonUp"
+              Padding="0"
+            />
+          </TabItem.Header>
+
+          <ctrl:CatalogUserControl x:Name="ctrlCatalog" />
+        </TabItem>
+      </TabControl>
+
+      <ctrl:DownloadListUserControl
+        x:Name="ctrlDownloads"
+        Grid.Row="1"
+        Margin="0,5,0,0"
+      >
+        <ctrl:DownloadListUserControl.Style>
+          <Style TargetType="{x:Type ctrl:DownloadListUserControl}">
+            <Setter Property="Visibility" Value="Visible" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding DownloadList.Count}" Value="0">
+                <Setter Property="Visibility" Value="Collapsed" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </ctrl:DownloadListUserControl.Style>
+      </ctrl:DownloadListUserControl>
+    </Grid>
 
     <Grid
       Grid.Column="2"

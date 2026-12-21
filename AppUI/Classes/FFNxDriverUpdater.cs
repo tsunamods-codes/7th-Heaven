@@ -85,26 +85,6 @@ namespace AppUI.Classes
             return String.Empty;
         }
 
-        private void SwitchToDownloadPanel()
-        {
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                MainWindow window = App.Current.MainWindow as MainWindow;
-
-                window.tabCtrlMain.SelectedIndex = 1;
-            });
-        }
-
-        private void SwitchToModPanel()
-        {
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                MainWindow window = App.Current.MainWindow as MainWindow;
-
-                window.tabCtrlMain.SelectedIndex = 0;
-            });
-        }
-
         public void CheckForUpdates(FFNxUpdateChannelOptions channel, bool manualCheck = false)
         {
             string gameExe = Sys.Settings.FF7Exe;
@@ -274,8 +254,6 @@ namespace AppUI.Classes
 
         public void DownloadAndExtractLatestVersion(FFNxUpdateChannelOptions channel)
         {
-            SwitchToDownloadPanel();
-
             DownloadItem download = new DownloadItem()
             {
                 Links = new List<string>()
@@ -359,8 +337,6 @@ namespace AppUI.Classes
         {
             if (url != String.Empty)
             {
-                SwitchToDownloadPanel();
-
                 DownloadItem download = new DownloadItem()
                 {
                     Links = new List<string>() { LocationUtil.FormatHttpUrl(url) },
@@ -444,8 +420,6 @@ namespace AppUI.Classes
                             );
                             return;
                         }
-
-                        SwitchToModPanel();
 
                         MessageDialogWindow.Show(
                             string.Format(

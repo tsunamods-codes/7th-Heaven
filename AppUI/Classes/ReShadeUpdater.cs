@@ -59,26 +59,6 @@ namespace AppUI.Classes
             return $"https://reshade.me/downloads/ReShade_Setup_{version}.exe";
         }
 
-        private void SwitchToDownloadPanel()
-        {
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                MainWindow window = App.Current.MainWindow as MainWindow;
-
-                window.tabCtrlMain.SelectedIndex = 1;
-            });
-        }
-
-        private void SwitchToModPanel()
-        {
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                MainWindow window = App.Current.MainWindow as MainWindow;
-
-                window.tabCtrlMain.SelectedIndex = 0;
-            });
-        }
-
         public void CheckForUpdates(bool manualCheck = false)
         {
             DownloadItem download = new DownloadItem()
@@ -227,8 +207,6 @@ namespace AppUI.Classes
         {
             if (url != String.Empty)
             {
-                SwitchToDownloadPanel();
-
                 DownloadItem download = new DownloadItem()
                 {
                     Links = new List<string>() { LocationUtil.FormatHttpUrl(url) },
@@ -280,8 +258,6 @@ namespace AppUI.Classes
                         }
 
                         Console.WriteLine("Extraction complete!");
-
-                        SwitchToModPanel();
 
                         MessageDialogWindow.Show(
                             string.Format(
