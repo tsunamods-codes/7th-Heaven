@@ -23,6 +23,8 @@ namespace AppUI.ViewModels
             @"HKEY_CLASSES_ROOT\Directory\shell\Pack into IRO";
         private const string UnpackContextMenuKey =
             @"HKEY_CLASSES_ROOT\7thHeavenIRO\shell\Unpack IRO";
+        private const string IroProgIdKey = @"HKEY_CLASSES_ROOT\7thHeavenIRO";
+        private const string IropProgIdKey = @"HKEY_CLASSES_ROOT\7thHeavenIROP";
 
         private string _fF7ExePathInput;
         private string _libraryPathInput;
@@ -986,12 +988,17 @@ namespace AppUI.ViewModels
                 //Associate .iro mod files with 7H's Prog_ID- .IRO extension
                 RegistryHelper.SetValueIfChanged("HKEY_CLASSES_ROOT\\.iro", "", $"7thHeavenIRO");
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\.iro\\DefaultIcon",
+                    IroProgIdKey,
+                    "",
+                    "7th Heaven Mod"
+                );
+                RegistryHelper.SetValueIfChanged(
+                    $"{IroProgIdKey}\\DefaultIcon",
                     "",
                     $"\"{Sys._7HExe}\""
                 );
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\.iro\\shell\\open\\command",
+                    $"{IroProgIdKey}\\shell\\open\\command",
                     "",
                     $"\"{Sys._7HExe}\" /OPENIRO:\"%1\""
                 );
@@ -999,12 +1006,17 @@ namespace AppUI.ViewModels
                 // create registry keys to assocaite .irop files
                 RegistryHelper.SetValueIfChanged("HKEY_CLASSES_ROOT\\.irop", "", $"7thHeavenIROP");
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\.irop\\DefaultIcon",
+                    IropProgIdKey,
+                    "",
+                    "7th Heaven Mod Patch"
+                );
+                RegistryHelper.SetValueIfChanged(
+                    $"{IropProgIdKey}\\DefaultIcon",
                     "",
                     $"\"{Sys._7HExe}\""
                 );
                 RegistryHelper.SetValueIfChanged(
-                    "HKEY_CLASSES_ROOT\\.irop\\shell\\open\\command",
+                    $"{IropProgIdKey}\\shell\\open\\command",
                     "",
                     $"\"{Sys._7HExe}\" /OPENIROP:\"%1\""
                 );
@@ -1037,6 +1049,8 @@ namespace AppUI.ViewModels
             {
                 RegistryHelper.DeleteKey("HKEY_CLASSES_ROOT\\.iro");
                 RegistryHelper.DeleteKey("HKEY_CLASSES_ROOT\\.irop");
+                RegistryHelper.DeleteKey(IroProgIdKey);
+                RegistryHelper.DeleteKey(IropProgIdKey);
 
                 //Refresh Shell/Explorer so icon cache updates
                 //do this now because we don't care so much about assoc. URL if it fails
