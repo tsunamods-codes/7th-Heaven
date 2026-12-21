@@ -21,7 +21,8 @@ namespace AppUI.Classes
         private ScrollViewer _scrollViewer;
         private bool _itemsChanged = true;
         private bool _resizePending;
-        private double _viewportWidth;
+        private bool _isResizing;
+        private double _availableWidth = double.NaN;
 
         internal GridViewColumnAutoSizer(
             ListView list,
@@ -44,7 +45,9 @@ namespace AppUI.Classes
 
         internal void RequestResize()
         {
-            if (_resizePending)
+            // Ignore requests raised by our own width changes (e.g. LayoutUpdated fired from
+            // inside Resize()/UpdateLayout()); they would only queue a redundant pass.
+            if (_resizePending || _isResizing)
                 return;
 
             _resizePending = true;
@@ -82,12 +85,31 @@ namespace AppUI.Classes
 
         private void List_LayoutUpdated(object sender, EventArgs e)
         {
-            if (!_list.IsVisible)
+            if (_isResizing || !_list.IsVisible)
                 return;
 
-            ScrollViewer scrollViewer = GetScrollViewer();
-            if (scrollViewer != null && Math.Abs(scrollViewer.ViewportWidth - _viewportWidth) > 0.5)
+            // Compare against a width that does NOT depend on scrollbar visibility.
+            // Using ScrollViewer.ViewportWidth here caused an endless loop: resizing the
+            // columns could toggle the vertical (or horizontal) scrollbar, which changed
+            // ViewportWidth by the scrollbar width, which requested another resize, which
+            // toggled the scrollbar back, and so on (UI thread pinned at 100% CPU).
+            double availableWidth = GetAvailableWidth();
+            if (!double.IsNaN(availableWidth) && Math.Abs(availableWidth - _availableWidth) > 0.5)
                 RequestResize();
+        }
+
+        /// <summary>
+        /// Width available to the columns, always reserving room for the vertical scrollbar,
+        /// so the result is the same whether or not the scrollbar is currently visible.
+        /// </summary>
+        private double GetAvailableWidth()
+        {
+            ScrollViewer scrollViewer = GetScrollViewer();
+            double outerWidth = scrollViewer?.ActualWidth ?? _list.ActualWidth;
+            if (outerWidth <= 0)
+                return double.NaN;
+
+            return Math.Max(0, outerWidth - SystemParameters.VerticalScrollBarWidth);
         }
 
         private void Resize()
@@ -102,27 +124,39 @@ namespace AppUI.Classes
             if (!_list.IsVisible || _list.ActualWidth <= 0)
                 return;
 
-            GridViewColumnCollection columns = ((GridView)_list.View).Columns;
-            foreach (GridViewColumn column in columns)
+            _isResizing = true;
+            try
             {
-                // Reset Auto so WPF can shrink columns as well as grow them.
-                column.Width = column.ActualWidth;
-                column.Width = double.NaN;
+                GridViewColumnCollection columns = ((GridView)_list.View).Columns;
+                foreach (GridViewColumn column in columns)
+                {
+                    // Reset Auto so WPF can shrink columns as well as grow them.
+                    column.Width = column.ActualWidth;
+                    column.Width = double.NaN;
+                }
+
+                _list.UpdateLayout();
+
+                double availableWidth = GetAvailableWidth();
+                if (double.IsNaN(availableWidth))
+                    return;
+
+                _availableWidth = availableWidth;
+                double remaining =
+                    availableWidth
+                    - 8
+                    - columns
+                        .Where(column => column != _nameColumn && column != _authorColumn)
+                        .Sum(column => column.ActualWidth);
+
+                // Long author lists must not push the name or the metadata out of the viewport.
+                _authorColumn.Width = Math.Min(_authorColumn.ActualWidth, Math.Max(60, remaining / 3));
+                _nameColumn.Width = Math.Max(100, remaining - _authorColumn.Width);
             }
-
-            _list.UpdateLayout();
-            ScrollViewer scrollViewer = GetScrollViewer();
-            _viewportWidth = scrollViewer?.ViewportWidth ?? _list.ActualWidth;
-            double remaining =
-                _viewportWidth
-                - 8
-                - columns
-                    .Where(column => column != _nameColumn && column != _authorColumn)
-                    .Sum(column => column.ActualWidth);
-
-            // Long author lists must not push the name or the metadata out of the viewport.
-            _authorColumn.Width = Math.Min(_authorColumn.ActualWidth, Math.Max(60, remaining / 3));
-            _nameColumn.Width = Math.Max(100, remaining - _authorColumn.Width);
+            finally
+            {
+                _isResizing = false;
+            }
         }
 
         private ScrollViewer GetScrollViewer()
