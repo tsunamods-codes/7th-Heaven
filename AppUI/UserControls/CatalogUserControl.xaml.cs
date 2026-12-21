@@ -239,14 +239,8 @@ namespace AppUI.UserControls
 
         private void Sort(string sortBy, ListSortDirection direction)
         {
-            ICollectionView dataView = CollectionViewSource.GetDefaultView(
-                lstCatalogMods.ItemsSource
-            );
-
-            if (dataView == null)
-            {
-                return;
-            }
+            // The ItemCollection retains sorting when ItemsSource is replaced.
+            ICollectionView dataView = lstCatalogMods.Items;
 
             dataView.SortDescriptions.Clear();
 
