@@ -20,8 +20,11 @@ namespace AppUI.Classes
             new HashSet<INotifyPropertyChanged>();
         private ScrollViewer _scrollViewer;
         private bool _itemsChanged = true;
+        private bool _measureColumns = true;
+        private bool _measuringColumns;
         private bool _resizePending;
         private double _viewportWidth;
+        private double _authorDesiredWidth;
 
         internal GridViewColumnAutoSizer(
             ListView list,
@@ -37,12 +40,18 @@ namespace AppUI.Classes
 
             _list.Loaded += (sender, e) => RequestResize();
             _list.IsVisibleChanged += (sender, e) => RequestResize();
-            _list.SizeChanged += (sender, e) => RequestResize();
+            _list.SizeChanged += (sender, e) => QueueResize();
             _list.LayoutUpdated += List_LayoutUpdated;
             ((INotifyCollectionChanged)_list.Items).CollectionChanged += Items_CollectionChanged;
         }
 
         internal void RequestResize()
+        {
+            _measureColumns = true;
+            QueueResize();
+        }
+
+        private void QueueResize()
         {
             if (_resizePending)
                 return;
@@ -82,12 +91,12 @@ namespace AppUI.Classes
 
         private void List_LayoutUpdated(object sender, EventArgs e)
         {
-            if (!_list.IsVisible)
+            if (!_list.IsVisible || _measuringColumns)
                 return;
 
             ScrollViewer scrollViewer = GetScrollViewer();
             if (scrollViewer != null && Math.Abs(scrollViewer.ViewportWidth - _viewportWidth) > 0.5)
-                RequestResize();
+                QueueResize();
         }
 
         private void Resize()
@@ -103,14 +112,28 @@ namespace AppUI.Classes
                 return;
 
             GridViewColumnCollection columns = ((GridView)_list.View).Columns;
-            foreach (GridViewColumn column in columns)
+            if (_measureColumns)
             {
-                // Reset Auto so WPF can shrink columns as well as grow them.
-                column.Width = column.ActualWidth;
-                column.Width = double.NaN;
+                _measureColumns = false;
+                _measuringColumns = true;
+                try
+                {
+                    foreach (GridViewColumn column in columns)
+                    {
+                        // Reset Auto so WPF can shrink columns as well as grow them.
+                        column.Width = column.ActualWidth;
+                        column.Width = double.NaN;
+                    }
+
+                    _list.UpdateLayout();
+                    _authorDesiredWidth = _authorColumn.ActualWidth;
+                }
+                finally
+                {
+                    _measuringColumns = false;
+                }
             }
 
-            _list.UpdateLayout();
             ScrollViewer scrollViewer = GetScrollViewer();
             _viewportWidth = scrollViewer?.ViewportWidth ?? _list.ActualWidth;
             double remaining =
@@ -121,7 +144,7 @@ namespace AppUI.Classes
                     .Sum(column => column.ActualWidth);
 
             // Long author lists must not push the name or the metadata out of the viewport.
-            _authorColumn.Width = Math.Min(_authorColumn.ActualWidth, Math.Max(60, remaining / 3));
+            _authorColumn.Width = Math.Min(_authorDesiredWidth, Math.Max(60, remaining / 3));
             _nameColumn.Width = Math.Max(100, remaining - _authorColumn.Width);
         }
 
