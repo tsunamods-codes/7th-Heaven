@@ -31,6 +31,10 @@ namespace AppCore
     public class FileDownloadTask
     {
         public event ProgressChangedEventHandler DownloadProgressChanged;
+
+        /// <summary>
+        /// Raised after download streams have closed and cancellation cleanup has finished.
+        /// </summary>
         public event AsyncCompletedEventHandler DownloadFileCompleted;
 
         private bool _isCanceled;
@@ -45,8 +49,10 @@ namespace AppCore
         private Uri _responseUri;
         private int _lastProgressPercent = -1;
         private DateTime _lastProgressNotification = DateTime.MinValue;
-        private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+        private readonly CancellationTokenSource _cancellationTokenSource =
+            new CancellationTokenSource();
         private bool _cancellationCompleted;
+        private int _activeDownloads;
 
         private object _userState;
         private object _lock = new object();
@@ -178,11 +184,7 @@ namespace AppCore
             catch (Exception primaryEx) when (!IsCanceled)
             {
                 Sys.Message(
-                    new WMessage(
-                        StringKey.SwitchingToBackupUrl,
-                        WMessageLogLevel.Info,
-                        primaryEx
-                    )
+                    new WMessage(StringKey.SwitchingToBackupUrl, WMessageLogLevel.Info, primaryEx)
                 );
 
                 try
@@ -201,6 +203,10 @@ namespace AppCore
                         await SendAndDownloadAsync(dohClient, range);
                     }
                 }
+                catch (Exception) when (IsCanceled)
+                {
+                    return;
+                }
                 catch (Exception dohEx)
                 {
                     downloadItem.OnCancel?.Invoke();
@@ -214,7 +220,6 @@ namespace AppCore
             {
                 if (IsCanceled)
                 {
-                    CompleteCancellation();
                     return;
                 }
 
@@ -232,10 +237,6 @@ namespace AppCore
                     new AsyncCompletedEventArgs(null, false, _userState)
                 );
             }
-            else if (IsCanceled)
-            {
-                CompleteCancellation();
-            }
             else if (AllowedToRun && !IsCanceled)
             {
                 throw new EndOfStreamException(
@@ -246,9 +247,10 @@ namespace AppCore
 
         private void RaiseDownloadProgressChanged()
         {
-            int percent = ContentLength > 0
-                ? (int)Math.Clamp(Math.Floor(BytesWritten * 100.0 / ContentLength), 0, 100)
-                : 0;
+            int percent =
+                ContentLength > 0
+                    ? (int)Math.Clamp(Math.Floor(BytesWritten * 100.0 / ContentLength), 0, 100)
+                    : 0;
             DateTime now = DateTime.UtcNow;
 
             if (
@@ -326,7 +328,7 @@ namespace AppCore
                     request.Headers.Range = new RangeHeaderValue(0, range);
                 }
 
-                HttpResponseMessage response = await client.SendAsync(
+                using HttpResponseMessage response = await client.SendAsync(
                     request,
                     HttpCompletionOption.ResponseHeadersRead,
                     _cancellationTokenSource.Token
@@ -340,55 +342,7 @@ namespace AppCore
                     _responseUri = response.RequestMessage.RequestUri;
                 }
 
-                using Stream responseStream = response.Content.ReadAsStream();
-
-                FileMode fileMode = FileMode.Append;
-
-                if (!IsStarted)
-                {
-                    fileMode = FileMode.Create;
-                }
-
-                using FileStream fs = new FileStream(
-                    _destination,
-                    fileMode,
-                    FileAccess.Write,
-                    FileShare.ReadWrite
-                );
-
-                while (AllowedToRun && !IsCanceled)
-                {
-                    _isStarted = true;
-                    byte[] buffer = new byte[_chunkSize];
-                    int bytesRead = await responseStream
-                        .ReadAsync(buffer, 0, buffer.Length, _cancellationTokenSource.Token)
-                        .ConfigureAwait(false);
-
-                    if (bytesRead == 0)
-                        break;
-
-                    await fs.WriteAsync(buffer, 0, bytesRead);
-                    BytesWritten += bytesRead;
-
-                    RaiseDownloadProgressChanged();
-
-                    if (IsCanceled)
-                        break;
-                }
-
-                await fs.FlushAsync();
-
-                if (
-                    AllowedToRun
-                    && !IsCanceled
-                    && ContentLength > 0
-                    && BytesWritten != ContentLength
-                )
-                {
-                    throw new EndOfStreamException(
-                        $"Download ended after {BytesWritten} bytes; expected {ContentLength} bytes."
-                    );
-                }
+                await WriteResponseAsync(response);
 
                 switch (_fdtMode)
                 {
@@ -402,6 +356,42 @@ namespace AppCore
                         }
                         break;
                 }
+            }
+        }
+
+        private async Task WriteResponseAsync(HttpResponseMessage response)
+        {
+            using Stream responseStream = response.Content.ReadAsStream();
+            using FileStream fs = new FileStream(
+                _destination,
+                IsStarted ? FileMode.Append : FileMode.Create,
+                FileAccess.Write,
+                FileShare.ReadWrite
+            );
+
+            while (AllowedToRun && !IsCanceled)
+            {
+                _isStarted = true;
+                byte[] buffer = new byte[_chunkSize];
+                int bytesRead = await responseStream
+                    .ReadAsync(buffer, 0, buffer.Length, _cancellationTokenSource.Token)
+                    .ConfigureAwait(false);
+
+                if (bytesRead == 0)
+                    break;
+
+                await fs.WriteAsync(buffer, 0, bytesRead);
+                BytesWritten += bytesRead;
+                RaiseDownloadProgressChanged();
+            }
+
+            await fs.FlushAsync();
+
+            if (AllowedToRun && !IsCanceled && ContentLength > 0 && BytesWritten != ContentLength)
+            {
+                throw new EndOfStreamException(
+                    $"Download ended after {BytesWritten} bytes; expected {ContentLength} bytes."
+                );
             }
         }
 
@@ -426,7 +416,7 @@ namespace AppCore
             AllowedToRun = true;
             try
             {
-                Task downloadTask = Start(BytesWritten);
+                Task downloadTask = RunDownloadAsync();
 
                 // wire up async task to handle exceptions that may occurr does not work because using bloc
                 downloadTask.ContinueWith(
@@ -457,6 +447,33 @@ namespace AppCore
             }
         }
 
+        private async Task RunDownloadAsync()
+        {
+            lock (_lock)
+            {
+                _activeDownloads++;
+            }
+
+            try
+            {
+                await Start(BytesWritten);
+            }
+            finally
+            {
+                bool completeCancellation;
+                lock (_lock)
+                {
+                    _activeDownloads--;
+                    completeCancellation = _isCanceled && _activeDownloads == 0;
+                }
+
+                if (completeCancellation)
+                {
+                    CompleteCancellation();
+                }
+            }
+        }
+
         public void Pause()
         {
             AllowedToRun = false;
@@ -468,7 +485,13 @@ namespace AppCore
             AllowedToRun = false;
             _cancellationTokenSource.Cancel();
 
-            if (IsPaused)
+            bool completeCancellation;
+            lock (_lock)
+            {
+                completeCancellation = _activeDownloads == 0;
+            }
+
+            if (completeCancellation)
             {
                 CompleteCancellation();
             }
@@ -483,16 +506,6 @@ namespace AppCore
 
                 _cancellationCompleted = true;
             }
-
-            DownloadFileCompleted?.Invoke(
-                this,
-                new AsyncCompletedEventArgs(null, cancelled: true, _userState)
-            );
-
-            DownloadProgressChanged?.Invoke(
-                this,
-                new ProgressChangedEventArgs(0, _userState)
-            );
 
             if (File.Exists(_destination))
             {
@@ -513,6 +526,12 @@ namespace AppCore
             }
 
             BytesWritten = 0;
+
+            DownloadProgressChanged?.Invoke(this, new ProgressChangedEventArgs(0, _userState));
+            DownloadFileCompleted?.Invoke(
+                this,
+                new AsyncCompletedEventArgs(null, cancelled: true, _userState)
+            );
         }
 
         private async Task EnsureGDriveFile(string file, string contentType)
@@ -549,129 +568,84 @@ namespace AppCore
                         );
                         File.Delete(_destination); // delete temp html file just downloaded
                         BytesWritten = 0;
+                        _isStarted = false;
 
-                        HttpClient client = CreateHttpClient();
-
-                        if (client.DefaultRequestHeaders.Contains("Referer"))
-                        {
-                            client.DefaultRequestHeaders.Remove("Referer");
-                        }
-
-                        client.DefaultRequestHeaders.Add("Referer", _sourceUrl);
-
-                        HttpResponseMessage response;
+                        using HttpClient primaryClient = CreateHttpClient();
+                        HttpClient client = primaryClient;
 
                         try
                         {
-                            response = await client.SendAsync(
-                                new HttpRequestMessage { RequestUri = new Uri(url) },
-                                HttpCompletionOption.ResponseHeadersRead,
-                                _cancellationTokenSource.Token
-                            );
-                        }
-                        catch (Exception primaryEx) when (!IsCanceled)
-                        {
-                            Sys.Message(
-                                new WMessage()
-                                {
-                                    Text =
-                                        $"Primary GDrive confirmation download failed for {_sourceUrl}, retrying with DoH fallback (Cloudflare + Google): {primaryEx.Message}",
-                                    LogLevel = WMessageLogLevel.LogOnly,
-                                }
-                            );
-
-                            if (File.Exists(_destination))
-                            {
-                                File.Delete(_destination);
-                            }
-
-                            BytesWritten = 0;
-                            _isStarted = false;
-
-                            client = CreateDohFallbackHttpClient();
-
                             if (client.DefaultRequestHeaders.Contains("Referer"))
                             {
                                 client.DefaultRequestHeaders.Remove("Referer");
                             }
 
                             client.DefaultRequestHeaders.Add("Referer", _sourceUrl);
-                            response = await client.SendAsync(
-                                new HttpRequestMessage { RequestUri = new Uri(url) },
-                                HttpCompletionOption.ResponseHeadersRead,
-                                _cancellationTokenSource.Token
-                            );
+
+                            HttpResponseMessage response;
+
+                            try
+                            {
+                                response = await client.SendAsync(
+                                    new HttpRequestMessage { RequestUri = new Uri(url) },
+                                    HttpCompletionOption.ResponseHeadersRead,
+                                    _cancellationTokenSource.Token
+                                );
+                            }
+                            catch (Exception primaryEx) when (!IsCanceled)
+                            {
+                                Sys.Message(
+                                    new WMessage()
+                                    {
+                                        Text =
+                                            $"Primary GDrive confirmation download failed for {_sourceUrl}, retrying with DoH fallback (Cloudflare + Google): {primaryEx.Message}",
+                                        LogLevel = WMessageLogLevel.LogOnly,
+                                    }
+                                );
+
+                                if (File.Exists(_destination))
+                                {
+                                    File.Delete(_destination);
+                                }
+
+                                BytesWritten = 0;
+                                _isStarted = false;
+
+                                client = CreateDohFallbackHttpClient();
+
+                                if (client.DefaultRequestHeaders.Contains("Referer"))
+                                {
+                                    client.DefaultRequestHeaders.Remove("Referer");
+                                }
+
+                                client.DefaultRequestHeaders.Add("Referer", _sourceUrl);
+                                response = await client.SendAsync(
+                                    new HttpRequestMessage { RequestUri = new Uri(url) },
+                                    HttpCompletionOption.ResponseHeadersRead,
+                                    _cancellationTokenSource.Token
+                                );
+                            }
+
+                            using (response)
+                            {
+                                response.EnsureSuccessStatusCode();
+                                _contentLength = response.Content.Headers.ContentLength;
+
+                                await WriteResponseAsync(response);
+                            }
                         }
-
-                        response.EnsureSuccessStatusCode();
-                        _contentLength = response.Content.Headers.ContentLength;
-
-                        using Stream responseStream = response.Content.ReadAsStream();
-
-                        FileMode fileMode = FileMode.Append;
-
-                        if (!IsStarted)
+                        finally
                         {
-                            fileMode = FileMode.Create;
-                        }
-
-                        using FileStream fs = new FileStream(
-                            _destination,
-                            fileMode,
-                            FileAccess.Write,
-                            FileShare.ReadWrite
-                        );
-
-                        while (AllowedToRun && !IsCanceled)
-                        {
-                            _isStarted = true;
-                            byte[] buffer = new byte[_chunkSize];
-                            int bytesRead = await responseStream
-                                .ReadAsync(buffer, 0, buffer.Length, _cancellationTokenSource.Token)
-                                .ConfigureAwait(false);
-
-                            if (bytesRead == 0)
-                                break;
-
-                            await fs.WriteAsync(buffer, 0, bytesRead);
-                            BytesWritten += bytesRead;
-
-                            RaiseDownloadProgressChanged();
-
-                            if (IsCanceled)
-                                break;
-                        }
-
-                        await fs.FlushAsync();
-                        client.Dispose();
-
-                        if (
-                            AllowedToRun
-                            && !IsCanceled
-                            && (ContentLength == -1 || BytesWritten == ContentLength)
-                        )
-                        {
-                            DownloadFileCompleted?.Invoke(
-                                this,
-                                new AsyncCompletedEventArgs(null, false, _userState)
-                            );
-                        }
-                        else if (IsCanceled)
-                        {
-                            CompleteCancellation();
-                        }
-                        else if (AllowedToRun && !IsCanceled)
-                        {
-                            throw new EndOfStreamException(
-                                $"Download ended after {BytesWritten} bytes; expected {ContentLength} bytes."
-                            );
+                            if (client != primaryClient)
+                            {
+                                client.Dispose();
+                            }
                         }
                     }
                     catch (Exception ex)
                     {
                         if (IsCanceled)
                         {
-                            CompleteCancellation();
                             return;
                         }
 
@@ -685,21 +659,6 @@ namespace AppCore
                         throw new DownloadFailedException(ex);
                     }
                 }
-                else
-                {
-                    DownloadFileCompleted?.Invoke(
-                        this,
-                        new AsyncCompletedEventArgs(null, false, _userState)
-                    );
-                }
-            }
-            else
-            {
-                // actual file being downloaded has finished successfully at this point
-                DownloadFileCompleted?.Invoke(
-                    this,
-                    new AsyncCompletedEventArgs(null, false, _userState)
-                );
             }
         }
     }
