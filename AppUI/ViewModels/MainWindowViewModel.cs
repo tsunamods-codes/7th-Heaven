@@ -1686,6 +1686,28 @@ namespace AppUI.ViewModels
             if (LocationUtil.TryParse(irosUrl, out LocationType type, out string httpUrl))
             {
                 if (
+                    type == LocationType.Url
+                    && IsIroUrl(httpUrl)
+                )
+                {
+                    int removedSubscriptions = Sys.Settings.Subscriptions.RemoveAll(
+                        subscription =>
+                            subscription.Url.Equals(
+                                irosUrl,
+                                StringComparison.InvariantCultureIgnoreCase
+                            )
+                    );
+                    if (removedSubscriptions > 0)
+                    {
+                        Sys.SaveSettings();
+                        CatalogMods.ForceCheckCatalogUpdateAsync();
+                    }
+
+                    DownloadIrosModUrl(httpUrl);
+                    return;
+                }
+
+                if (
                     Sys.Settings.Subscriptions.Any(s =>
                         s.Url.Equals(irosUrl, StringComparison.InvariantCultureIgnoreCase)
                     )
@@ -1733,6 +1755,46 @@ namespace AppUI.ViewModels
                     )
                 );
             }
+        }
+
+        internal void DownloadIrosModUrl(string modUrl)
+        {
+            string modName = "Downloaded Mod";
+
+            if (Uri.TryCreate(modUrl, UriKind.Absolute, out Uri uri))
+            {
+                modName =
+                    Path.GetFileNameWithoutExtension(Uri.UnescapeDataString(uri.AbsolutePath));
+            }
+            else
+            {
+                modName = Path.GetFileNameWithoutExtension(modUrl);
+            }
+
+            if (string.IsNullOrWhiteSpace(modName))
+                modName = "Downloaded Mod";
+
+            Mod newMod = new Mod()
+            {
+                Name = modName,
+                ID = Guid.NewGuid(),
+                LatestVersion = new ModVersion()
+                {
+                    Links = new List<string>() { LocationUtil.FormatHttpUrl(modUrl) },
+                    Version = 1,
+                },
+            };
+
+            Install.DownloadAndInstall(newMod);
+            SelectedTabIndex = 1;
+        }
+
+        private static bool IsIroUrl(string url)
+        {
+            if (Uri.TryCreate(url, UriKind.Absolute, out Uri uri))
+                url = uri.AbsolutePath;
+
+            return url.EndsWith(".iro", StringComparison.InvariantCultureIgnoreCase);
         }
 
         private void ChangeUpdateModTypeForSelectedMod()
