@@ -206,6 +206,37 @@ namespace AppUI.ViewModels
             get { return InstallInfo.IsUpdateAvailable; }
         }
 
+        public string UpdateButtonText
+        {
+            get
+            {
+                ModStatus status = Sys.GetStatus(InstallInfo.ModID);
+                return status == ModStatus.Downloading || status == ModStatus.Updating
+                    ? ResourceHelper.Get(StringKey.UpdateDownloading)
+                    : ResourceHelper.Get(StringKey.UpdateAvailable);
+            }
+        }
+
+        public bool IsUpdateButtonEnabled
+        {
+            get
+            {
+                if (!IsUpdateAvailable)
+                {
+                    return false;
+                }
+
+                ModStatus status = Sys.GetStatus(InstallInfo.ModID);
+                return status != ModStatus.Downloading && status != ModStatus.Updating;
+            }
+        }
+
+        internal void RefreshUpdateStatus()
+        {
+            NotifyPropertyChanged(nameof(UpdateButtonText));
+            NotifyPropertyChanged(nameof(IsUpdateButtonEnabled));
+        }
+
         public InstalledModViewModel(InstalledItem installedItem, ProfileItem profileItem)
         {
             InstallInfo = installedItem;

@@ -151,6 +151,23 @@ namespace AppUI.ViewModels
             _previousReloadOptions = new ReloadListOption();
         }
 
+        internal void RefreshModUpdateStatus(Guid modID)
+        {
+            App.Current.Dispatcher.Invoke(() =>
+            {
+                lock (listLock)
+                {
+                    foreach (InstalledModViewModel mod in ModList)
+                    {
+                        if (mod.InstallInfo.ModID == modID)
+                        {
+                            mod.RefreshUpdateStatus();
+                        }
+                    }
+                }
+            });
+        }
+
         private readonly HashSet<InstalledItem> _localizedDetailsLoaded =
             new HashSet<InstalledItem>();
 

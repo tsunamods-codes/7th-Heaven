@@ -402,15 +402,7 @@ namespace AppUI.ViewModels
                 {
                     if (selected.InstallInfo.IsUpdateAvailable)
                     {
-                        ModStatus status = Sys.GetStatus(selected.InstallInfo.ModID);
-                        if (status != ModStatus.Downloading && status != ModStatus.Updating)
-                        {
-                            return ResourceHelper.Get(StringKey.UpdateAvailable);
-                        }
-                        else
-                        {
-                            return ResourceHelper.Get(StringKey.UpdateDownloading);
-                        }
+                        return selected.UpdateButtonText;
                     }
                     else
                     {
@@ -438,13 +430,9 @@ namespace AppUI.ViewModels
             {
                 var selected = MyMods.GetSelectedMod();
 
-                if (selected?.InstallInfo != null && selected.InstallInfo.IsUpdateAvailable)
+                if (selected?.InstallInfo != null)
                 {
-                    ModStatus status = Sys.GetStatus(selected.InstallInfo.ModID);
-                    if (status != ModStatus.Downloading && status != ModStatus.Updating)
-                    {
-                        return true;
-                    }
+                    return selected.IsUpdateButtonEnabled;
                 }
 
                 return false;
@@ -863,6 +851,14 @@ namespace AppUI.ViewModels
 
         private void Sys_StatusChanged(object sender, ModStatusEventArgs e)
         {
+            MyMods.RefreshModUpdateStatus(e.ModID);
+
+            if (MyMods.GetSelectedMod()?.InstallInfo.ModID == e.ModID)
+            {
+                NotifyPropertyChanged(nameof(UpdateModButtonText));
+                NotifyPropertyChanged(nameof(IsUpdateModButtonEnabled));
+            }
+
             if (e.Status == ModStatus.PendingInstall)
             {
                 return;
