@@ -58,15 +58,24 @@ namespace AppUI.Classes
 
         public static List<SupportedResolution> GetSupportedResolutions()
         {
-            DEVMODE vDevMode = new DEVMODE();
-            int i = 0;
-            while (EnumDisplaySettings(null, i, ref vDevMode))
+            SupportedResolution.ClearCache();
+
+            foreach (Screen screen in Screen.AllScreens)
             {
-                SupportedResolution.CreateIfNotExist(
-                    (uint)vDevMode.dmPelsWidth,
-                    (uint)vDevMode.dmPelsHeight
-                );
-                i++;
+                DEVMODE vDevMode = new DEVMODE
+                {
+                    dmSize = (short)Marshal.SizeOf<DEVMODE>(),
+                };
+
+                int i = 0;
+                while (EnumDisplaySettings(screen.DeviceName, i, ref vDevMode))
+                {
+                    SupportedResolution.CreateIfNotExist(
+                        (uint)vDevMode.dmPelsWidth,
+                        (uint)vDevMode.dmPelsHeight
+                    );
+                    i++;
+                }
             }
 
             return SupportedResolution.GetAllCachedResolutions();

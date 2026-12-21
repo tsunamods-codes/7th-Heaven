@@ -34,5 +34,10 @@ namespace AppUI.Classes
         {
             return cache.Values.ToList();
         }
+
+        public static void ClearCache()
+        {
+            cache.Clear();
+        }
     }
 }
