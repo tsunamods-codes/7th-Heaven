@@ -1685,17 +1685,13 @@ namespace AppUI.ViewModels
         {
             if (LocationUtil.TryParse(irosUrl, out LocationType type, out string httpUrl))
             {
-                if (
-                    type == LocationType.Url
-                    && IsIroUrl(httpUrl)
-                )
+                if (type == LocationType.Url && IsIroUrl(httpUrl))
                 {
-                    int removedSubscriptions = Sys.Settings.Subscriptions.RemoveAll(
-                        subscription =>
-                            subscription.Url.Equals(
-                                irosUrl,
-                                StringComparison.InvariantCultureIgnoreCase
-                            )
+                    int removedSubscriptions = Sys.Settings.Subscriptions.RemoveAll(subscription =>
+                        subscription.Url.Equals(
+                            irosUrl,
+                            StringComparison.InvariantCultureIgnoreCase
+                        )
                     );
                     if (removedSubscriptions > 0)
                     {
@@ -1763,8 +1759,9 @@ namespace AppUI.ViewModels
 
             if (Uri.TryCreate(modUrl, UriKind.Absolute, out Uri uri))
             {
-                modName =
-                    Path.GetFileNameWithoutExtension(Uri.UnescapeDataString(uri.AbsolutePath));
+                modName = Path.GetFileNameWithoutExtension(
+                    Uri.UnescapeDataString(uri.AbsolutePath)
+                );
             }
             else
             {

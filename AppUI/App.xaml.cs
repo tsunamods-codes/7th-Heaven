@@ -167,9 +167,7 @@ namespace AppUI
                 if (parm.StartsWith("iros://", StringComparison.InvariantCultureIgnoreCase))
                 {
                     // check if its a catalog url or a mod download url
-                    if (
-                        parm.StartsWith("iros://mod/", StringComparison.InvariantCultureIgnoreCase)
-                    )
+                    if (parm.StartsWith("iros://mod/", StringComparison.InvariantCultureIgnoreCase))
                     {
                         App.Current.Dispatcher.Invoke(() =>
                         {

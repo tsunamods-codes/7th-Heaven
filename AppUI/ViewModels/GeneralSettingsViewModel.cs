@@ -987,11 +987,7 @@ namespace AppUI.ViewModels
             {
                 //Associate .iro mod files with 7H's Prog_ID- .IRO extension
                 RegistryHelper.SetValueIfChanged("HKEY_CLASSES_ROOT\\.iro", "", $"7thHeavenIRO");
-                RegistryHelper.SetValueIfChanged(
-                    IroProgIdKey,
-                    "",
-                    "7th Heaven Mod"
-                );
+                RegistryHelper.SetValueIfChanged(IroProgIdKey, "", "7th Heaven Mod");
                 RegistryHelper.SetValueIfChanged(
                     $"{IroProgIdKey}\\DefaultIcon",
                     "",
@@ -1005,11 +1001,7 @@ namespace AppUI.ViewModels
 
                 // create registry keys to assocaite .irop files
                 RegistryHelper.SetValueIfChanged("HKEY_CLASSES_ROOT\\.irop", "", $"7thHeavenIROP");
-                RegistryHelper.SetValueIfChanged(
-                    IropProgIdKey,
-                    "",
-                    "7th Heaven Mod Patch"
-                );
+                RegistryHelper.SetValueIfChanged(IropProgIdKey, "", "7th Heaven Mod Patch");
                 RegistryHelper.SetValueIfChanged(
                     $"{IropProgIdKey}\\DefaultIcon",
                     "",

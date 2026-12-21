@@ -62,10 +62,7 @@ namespace AppUI.Classes
 
             foreach (Screen screen in Screen.AllScreens)
             {
-                DEVMODE vDevMode = new DEVMODE
-                {
-                    dmSize = (short)Marshal.SizeOf<DEVMODE>(),
-                };
+                DEVMODE vDevMode = new DEVMODE { dmSize = (short)Marshal.SizeOf<DEVMODE>() };
 
                 int i = 0;
                 while (EnumDisplaySettings(screen.DeviceName, i, ref vDevMode))
