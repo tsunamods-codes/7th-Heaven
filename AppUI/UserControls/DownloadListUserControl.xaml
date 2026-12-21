@@ -57,11 +57,7 @@
     >
       <ListView.View>
         <GridView>
-          <GridViewColumn
-            x:Name="colDownloadName"
-            Header="{DynamicResource Item}"
-            Width="Auto"
-          >
+          <GridViewColumn x:Name="colDownloadName" Header="{DynamicResource Item}" Width="Auto">
             <GridViewColumn.CellTemplate>
               <DataTemplate>
                 <StackPanel>

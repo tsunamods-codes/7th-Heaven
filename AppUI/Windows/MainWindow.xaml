@@ -627,12 +627,7 @@
       </Grid>
     </GroupBox>
 
-    <Grid
-      Grid.Row="0"
-      Grid.RowSpan="2"
-      Grid.Column="2"
-      Margin="0,5,5,-2"
-    >
+    <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="2" Margin="0,5,5,-2">
       <Grid.RowDefinitions>
         <RowDefinition Height="*" />
         <RowDefinition Height="Auto" />
@@ -680,11 +675,7 @@
         </TabItem>
       </TabControl>
 
-      <ctrl:DownloadListUserControl
-        x:Name="ctrlDownloads"
-        Grid.Row="1"
-        Margin="0,5,0,0"
-      >
+      <ctrl:DownloadListUserControl x:Name="ctrlDownloads" Grid.Row="1" Margin="0,5,0,0">
         <ctrl:DownloadListUserControl.Style>
           <Style TargetType="{x:Type ctrl:DownloadListUserControl}">
             <Setter Property="Visibility" Value="Visible" />

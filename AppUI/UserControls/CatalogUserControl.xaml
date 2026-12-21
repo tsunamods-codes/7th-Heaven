@@ -160,6 +160,5 @@
         Click="btnResetColumns_Click"
       />
     </StackPanel>
-
   </Grid>
 </UserControl>

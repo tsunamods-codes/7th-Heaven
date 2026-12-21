@@ -282,11 +282,7 @@ namespace Iros.Workshop
                 SetProgress?.Invoke(percent, currentFile, indeterminate);
             }
 
-            protected void ReportProgress(
-                long processedBytes,
-                long totalBytes,
-                string currentFile
-            )
+            protected void ReportProgress(long processedBytes, long totalBytes, string currentFile)
             {
                 bool indeterminate = totalBytes <= 0;
                 int percent = indeterminate
@@ -472,10 +468,9 @@ namespace Iros.Workshop
             {
                 string root = Path.GetFullPath(extractionRoot);
                 string fullPath = Path.GetFullPath(Path.Combine(root, entryPath));
-                string rootPrefix = root.TrimEnd(
-                    Path.DirectorySeparatorChar,
-                    Path.AltDirectorySeparatorChar
-                ) + Path.DirectorySeparatorChar;
+                string rootPrefix =
+                    root.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                    + Path.DirectorySeparatorChar;
 
                 if (
                     !fullPath.Equals(root, StringComparison.OrdinalIgnoreCase)
@@ -527,13 +522,7 @@ namespace Iros.Workshop
                         ReportProgress(0, null, totalBytes <= 0);
                         using (var input = new FileStream(source, FileMode.Open, FileAccess.Read))
                         {
-                            CopyStreamToFile(
-                                input,
-                                _dest,
-                                0,
-                                totalBytes,
-                                Path.GetFileName(_dest)
-                            );
+                            CopyStreamToFile(input, _dest, 0, totalBytes, Path.GetFileName(_dest));
                         }
                         File.Delete(source);
                     }
@@ -552,13 +541,7 @@ namespace Iros.Workshop
                                 ReportProgress(0, null, totalBytes <= 0);
                                 using (var input = iroEnt.OpenEntryStream())
                                 {
-                                    CopyStreamToFile(
-                                        input,
-                                        _dest,
-                                        0,
-                                        totalBytes,
-                                        iroEnt.Key
-                                    );
+                                    CopyStreamToFile(input, _dest, 0, totalBytes, iroEnt.Key);
                                 }
                             }
                             else
@@ -591,7 +574,10 @@ namespace Iros.Workshop
                                     while (reader.MoveToNextEntry())
                                     {
                                         var entry = reader.Entry;
-                                        string entryPath = GetSafeExtractionPath(extractTo, entry.Key);
+                                        string entryPath = GetSafeExtractionPath(
+                                            extractTo,
+                                            entry.Key
+                                        );
 
                                         if (entry.IsDirectory)
                                         {
