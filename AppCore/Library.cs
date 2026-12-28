@@ -86,6 +86,31 @@ namespace Iros.Workshop
             return ii;
         }
 
+        /// <summary>
+        /// Updates the installed version of the mods in folder format from their mod.xml: their files can change
+        /// without a new import, and the compatibility and update checks compare the installed version.
+        /// </summary>
+        public void UpdateFolderVersions()
+        {
+            foreach (InstalledItem item in Items)
+            {
+                InstalledVersion installed = item.LatestInstalled;
+                string path = Path.Combine(
+                    Sys.Settings.LibraryLocation,
+                    installed.InstalledLocation
+                );
+
+                if (
+                    Directory.Exists(path)
+                    && ModImporter.TryReadFolderVersion(path, out decimal version)
+                )
+                {
+                    installed.VersionDetails.Version = version;
+                    item.CachedDetails.LatestVersion.Version = version;
+                }
+            }
+        }
+
         public void AddInstall(InstalledItem ii)
         {
             var exist = GetItem(ii.ModID); //forces lookup creation
