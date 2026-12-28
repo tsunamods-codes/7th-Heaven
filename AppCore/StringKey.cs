@@ -521,7 +521,7 @@
         DPadLeft,
         DPadRight,
         Italian,
-        AllMovieFilesAlreadyImported = 539, // Preserve values after removing an obsolete key.
+        AllMovieFilesAlreadyImported = 542, // Preserve values after removing an obsolete key.
         LoadingDevices,
         Button11,
         Button12,
