@@ -632,6 +632,8 @@ namespace AppUI.ViewModels
                 }
             }
 
+            Sys.Library.UpdateFolderVersions();
+
             InitActiveProfile();
 
             // check if the settings window should be showed (on first start or if errors in settings)

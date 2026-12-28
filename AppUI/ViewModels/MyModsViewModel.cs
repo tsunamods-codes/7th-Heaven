@@ -271,6 +271,7 @@ namespace AppUI.ViewModels
             Sys.TryAutoImportMods();
 
             UpdateModCachedDetails();
+            Sys.Library.UpdateFolderVersions();
             ScanForModUpdates();
 
             ClearRememberedSearchTextAndCategories();
@@ -708,7 +709,7 @@ namespace AppUI.ViewModels
                             var inst = Sys.Library.GetItem(req.ModID);
                             if (inst == null)
                                 missing.Add(req.Description);
-                            else if (!req.AppliesTo(inst.Versions.Last().VersionDetails.Version))
+                            else if (!req.AppliesTo(inst.LatestInstalled.VersionDetails.Version))
                                 badVersion.Add(
                                     ResourceHelper.NameWithVersionRules(
                                         inst.CachedDetails.Name,

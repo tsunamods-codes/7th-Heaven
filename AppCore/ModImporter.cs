@@ -50,6 +50,45 @@ namespace AppCore
             return false;
         }
 
+        /// <summary>
+        /// Reads the version written in the mod.xml of a mod installed as a folder
+        /// </summary>
+        /// <returns> false if there is no mod.xml, or if it has no readable version </returns>
+        public static bool TryReadFolderVersion(string folder, out decimal version)
+        {
+            version = 0;
+            string pathToModXml = Path.Combine(folder, "mod.xml");
+            if (!File.Exists(pathToModXml))
+            {
+                return false;
+            }
+
+            try
+            {
+                XmlDocument doc = new XmlDocument();
+                doc.Load(pathToModXml);
+                Mod mod = new Mod();
+                if (!TryParseVersionFromXmlDoc(mod, doc))
+                {
+                    return false;
+                }
+
+                version = mod.LatestVersion.Version;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Sys.Message(
+                    new WMessage(
+                        $"Could not read the version in {pathToModXml}: {ex.Message}",
+                        WMessageLogLevel.LogOnly,
+                        ex
+                    )
+                );
+                return false;
+            }
+        }
+
         private static bool TryParseVersionFromXmlDoc(Mod modRef, XmlDocument doc)
         {
             string versionText = doc.SelectSingleNode("/ModInfo/Version")
