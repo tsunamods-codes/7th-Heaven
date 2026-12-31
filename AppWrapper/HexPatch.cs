@@ -152,6 +152,8 @@ namespace AppWrapper
                             if (
                                 prot == Protection.PAGE_EXECUTE
                                 || prot == Protection.PAGE_EXECUTE_READ
+                                || prot == Protection.PAGE_EXECUTE_READWRITE
+                                || prot == Protection.PAGE_EXECUTE_WRITECOPY
                             )
                                 VirtualProtect(
                                     addr,
